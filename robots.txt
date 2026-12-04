@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://isfaq2828-lab.github.io/arcade-in-Isfaq-/sitemap.xml
