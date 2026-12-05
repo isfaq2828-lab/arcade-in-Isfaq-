@@ -54,6 +54,24 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}button,a{-webkit-
 .stat{border-color:#86caff2b}
 @media(max-width:760px){.hero{min-height:350px;padding:24px 20px}.hero:before{background:linear-gradient(90deg,#080d1a 0%,#080d1ae8 35%,#080d1a88 100%),linear-gradient(0deg,#070b16d9,transparent 70%)}.hero-copy{max-width:90%}.hero h1{font-size:clamp(37px,10vw,50px);letter-spacing:-2.3px}.hero p{font-size:12px;max-width:270px}.hero-meta{gap:8px}.hero-meta span{padding:7px 8px;font-size:8px}.art{height:165px}}
 @media(max-width:420px){.hero{min-height:320px}.hero-copy{max-width:98%}.hero h1{font-size:37px}.art{height:185px}}
+
+/* CSS 3D fallback: remains atmospheric even when WebGL is unavailable */
+.hero.no-webgl .planet-art{right:7%;top:7%;width:310px;height:310px;background:radial-gradient(circle at 29% 24%,#c2f4ff 0%,#6aa8db 13%,#31528e 34%,#14264e 61%,#071126 79%);box-shadow:inset -28px -24px 48px #020817dd,inset 10px 8px 26px #b1f1ff66,0 0 85px #4baaff77,0 0 145px #765aff35;animation:fallback-planet-float 8s ease-in-out infinite}
+.hero.no-webgl .planet-art:before{inset:-12%;border:2px solid #b7dcffbb;transform:rotateX(70deg) rotateZ(-24deg);box-shadow:0 0 25px #8ecaff77,0 0 0 12px #80aaff0c}
+.hero.no-webgl .planet-art:after{left:-22%;top:43%;width:144%;height:25%;border:17px solid #c8e8ffcc;border-top-color:#f1f8ffdd;border-bottom-color:#4b7fbd99;border-radius:50%;transform:rotate(-19deg);filter:drop-shadow(0 0 15px #a5baffbb)}
+.fallback-moon{position:absolute;z-index:2;width:46px;height:46px;right:-12%;top:7%;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffe4f2,#df8ebc 36%,#674a85 75%);box-shadow:0 0 28px #ff8acb88;animation:fallback-moon-orbit 11s linear infinite}
+.fallback-orbit{position:absolute;z-index:1;inset:-22%;border:1px solid #8ceaff66;border-radius:50%;transform:rotateX(68deg) rotateZ(22deg);box-shadow:0 0 18px #64dcff33}
+.fallback-portals{position:absolute;z-index:4;right:-35%;top:5%;width:210px;height:250px;transform-style:preserve-3d;perspective:700px}
+.fallback-portals span{position:absolute;display:block;width:178px;padding:12px 10px;border:1px solid #8ceaff88;border-radius:8px;background:linear-gradient(110deg,#102b45e8,#28204ce8);color:#eafaff;font-size:9px;font-weight:950;letter-spacing:1px;box-shadow:0 0 18px #45cfff33,inset 0 0 16px #75dfff18;backdrop-filter:blur(8px);transform:rotateY(-22deg) rotateX(8deg);animation:fallback-portal-float 5s ease-in-out infinite}
+.fallback-portals span:nth-child(1){top:0;left:0;border-color:#42e5e0}
+.fallback-portals span:nth-child(2){top:60px;left:28px;border-color:#c8ff6a;animation-delay:-1s}
+.fallback-portals span:nth-child(3){top:120px;left:0;border-color:#a88bff;animation-delay:-2s}
+.fallback-portals span:nth-child(4){top:180px;left:28px;border-color:#ff83b7;animation-delay:-3s}
+@keyframes fallback-planet-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(2deg)}}
+@keyframes fallback-moon-orbit{0%{transform:translate(0,0)}50%{transform:translate(-50px,30px)}100%{transform:translate(0,0)}}
+@keyframes fallback-portal-float{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@media(max-width:760px){.hero.no-webgl .planet-art{right:-2%;top:13%;width:205px;height:205px;opacity:.72}.hero.no-webgl .fallback-portals{right:-45%;top:0;transform:scale(.7)}.hero.no-webgl .fallback-moon{width:30px;height:30px}}
+@media(prefers-reduced-motion:reduce){.hero.no-webgl .planet-art,.hero.no-webgl .fallback-moon,.hero.no-webgl .fallback-portals span{animation:none!important}}
 </style>
 </head>
 <body>
@@ -83,7 +101,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}button,a{-webkit-
 
   <section class="hero" aria-labelledby="featured-title">
     <canvas class="hero-world" id="hero-world" aria-hidden="true"></canvas>
-    <div class="planet-art" aria-hidden="true"></div>
+    <div class="planet-art" aria-hidden="true"><span class="fallback-moon"></span><span class="fallback-orbit"></span><div class="fallback-portals"><span>01 · PLANET CLIMB</span><span>02 · ZOMBIE SURVIVAL</span><span>03 · SPACE SHOOTING</span><span>04 · DEEP SPACE</span></div></div>
     <div class="hero-copy"><div class="eyebrow"><i></i> FEATURED GAME · BIKE RACING</div><h1 id="featured-title">ENTER THE<br><span>GAMEVERSE</span></h1><p>A universe of original browser games. Choose your next world, launch instantly, and make every session legendary.</p><div class="hero-meta"><span><b>04</b> WORLDS TO PLAY</span><span><b>FREE</b> BROWSER ARCADE</span></div><a class="primary play-link" data-game="planet-climb-racing" href="https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/planet-climb-racing/" target="_blank" rel="noopener noreferrer">▶ PLAY FEATURED GAME</a></div>
   </section>
 
