@@ -167,7 +167,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}button,a{-webkit-
   renderHistory();
 })();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (() => {
   'use strict';
@@ -182,7 +182,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}button,a{-webkit-
     renderer.outputEncoding=THREE.sRGBEncoding;
     scene=new THREE.Scene();
     camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(0,0,10);
-    const group=new THREE.Group();scene.add(group);
+    const group=new THREE.Group();group.position.x=2.0;scene.add(group);
     const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.62,5),new THREE.MeshStandardMaterial({color:0x344c89,metalness:.72,roughness:.22,emissive:0x182b65,emissiveIntensity:.7}));
     group.add(core);
     const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(1.7,2),new THREE.MeshBasicMaterial({color:0x89eaff,wireframe:true,transparent:true,opacity:.22}));group.add(wire);
@@ -194,7 +194,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}button,a{-webkit-
     const starCount=450,positions=new Float32Array(starCount*3);for(let i=0;i<starCount;i++){positions[i*3]=(Math.random()-.5)*17;positions[i*3+1]=(Math.random()-.5)*9;positions[i*3+2]=(Math.random()-.5)*8-2;}
     const starGeo=new THREE.BufferGeometry();starGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xc4d8ff,size:.025,transparent:true,opacity:.8}));scene.add(stars);
     scene.add(new THREE.AmbientLight(0x9ab8ff,1.05));const key=new THREE.PointLight(0x62eaff,3.2,30);key.position.set(3,4,6);scene.add(key);const fill=new THREE.PointLight(0xa16cff,2.5,25);fill.position.set(-4,-2,4);scene.add(fill);
-    const resize=()=>{const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
+    const resize=()=>{const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();group.position.x=w<600?1.35:2.0;};
     const ro=new ResizeObserver(resize);ro.observe(canvas);resize();
     const pointer={x:0,y:0};canvas.parentElement.addEventListener('pointermove',e=>{const r=canvas.parentElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width-.5);pointer.y=((e.clientY-r.top)/r.height-.5);},{passive:true});
     document.addEventListener('visibilitychange',()=>{active=!document.hidden;if(active&&!reduced)animate();});
