@@ -169,10 +169,12 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}button,a{-webkit-
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script>
+window.addEventListener('load',()=>{
 (() => {
   'use strict';
   const canvas=document.getElementById('hero-world');
-  if(!canvas||!window.THREE) return;
+  if(!canvas) return;
+  if(!window.THREE){canvas.parentElement.classList.add('no-webgl');return;}
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let renderer,scene,camera,frame=0,raf=0,active=true;
   try {
@@ -201,8 +203,9 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}button,a{-webkit-
     function animate(){if(!active||reduced||raf)return;const tick=()=>{raf=0;if(!active)return;frame+=.006;group.rotation.y=frame*.32+pointer.x*.18;group.rotation.x=Math.sin(frame*.55)*.08+pointer.y*.08;ringA.rotation.z+=.0015;ringB.rotation.y-=.001;stars.rotation.y=frame*.012;renderer.render(scene,camera);raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);}
     if(reduced){renderer.render(scene,camera);}else animate();
     window.addEventListener('pagehide',()=>{if(raf)cancelAnimationFrame(raf);ro.disconnect();renderer.dispose();},{once:true});
-  } catch(error){console.warn('3D hero unavailable; CSS fallback remains active.',error);if(renderer)renderer.dispose();}
+  } catch(error){console.warn('3D hero unavailable; CSS fallback remains active.',error);if(renderer)renderer.dispose();canvas.parentElement.classList.add('no-webgl');}
 })();
+},{once:true});
 </script>
 </body>
 </html>
