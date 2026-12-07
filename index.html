@@ -368,7 +368,7 @@ body:before{opacity:.17;background-image:radial-gradient(1px 1px at 12% 18%,#d6f
       'No games found. Try another search.':'لم يتم العثور على ألعاب. جرّب بحثاً آخر.','Just now':'الآن','min ago':'دقيقة مضت','hr ago':'ساعة مضت','days ago':'أيام مضت','PLAY ↗':'العب ↗','Privacy Policy':'سياسة الخصوصية','Terms':'الشروط'
     }
   };
-  const languageSelect = $('#site-language');
+  const languageSelect = document.querySelector('#site-language');
   const originalTextNodes = new WeakMap();
   function t(value) { return (translations[currentLanguage] && translations[currentLanguage][value]) || value; }
   let currentLanguage = 'en';
