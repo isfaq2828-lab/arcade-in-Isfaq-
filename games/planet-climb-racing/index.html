@@ -405,7 +405,7 @@ const txt=(t,x,y,f,c,a)=>{ctx.font=f;ctx.fillStyle=c||'#fff';ctx.textAlign=a||'c
 function bg(){ctx.fillStyle='#181c24';ctx.fillRect(0,0,LW,LH)}
 
 function drawPlayHUD(){
-ctx.fillStyle='#0008';rr(12,10,190,84,12);ctx.fill();txt('Dist: '+dist+' m',24,36,'bold 20px sans-serif','#fff','left');txt('Coins: '+coinsRun,24,62,'bold 20px sans-serif','#ffd43b','left');txt('Best: '+max(dist,save.best[save.stage]||0)+' m',24,84,'bold 15px sans-serif','#a5d8ff','left');
+ctx.fillStyle='#0008';rr(12,10,190,84,12);ctx.fill();txt('Dist: '+dist+' m',24,36,'bold 20px sans-serif','#fff','left');txt('🪙 Coins: '+coinsRun,24,62,'bold 20px sans-serif','#ffd43b','left');txt('Best: '+max(dist,save.best[save.stage]||0)+' m',24,84,'bold 15px sans-serif','#a5d8ff','left');
 const pc=max(0,min(1,fuel/100));ctx.fillStyle='#0008';rr(LW-255,10,242,32,10);ctx.fill();ctx.fillStyle=pc>.25?'#40c057':(sin(mt*.25)>0?'#fa5252':'#ffa94d');rr(LW-250,15,232*pc,22,7);ctx.fill();txt(pc<.22?'LOW FUEL!':'FUEL',LW-134,31,'bold 14px sans-serif');
 if(btn(LW/2-45,10,90,36,'PAUSE','#3b5bdb',0,'bold 15px sans-serif'))setPause();txt(sd.n+' • '+(night()>.3?'Night':'Day')+' • '+weather,LW-134,64,'bold 13px sans-serif','#fff');
 if(hint>0&&!isTouch)txt('→ / D = Gas     ← / A = Brake + Reverse (also tilts in air)     P = Pause     R = Retry',LW/2,LH-24,'bold 16px sans-serif','#fff');
@@ -505,7 +505,7 @@ function drawGameplayHUD(){
  // Compact distance and coin readout remains centered and out of the way.
  ctx.fillStyle='rgba(8,12,18,.78)';ctx.beginPath();ctx.roundRect(354,16,252,42,10);ctx.fill();
  ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='bold 14px sans-serif';ctx.fillText(Math.floor(dist)+' m',420,42);
- ctx.fillStyle='#ffd43b';ctx.font='bold 14px sans-serif';ctx.fillText('● '+coinsRun,540,42);
+ ctx.fillStyle='#ffd43b';ctx.font='bold 14px sans-serif';ctx.fillText('🪙 '+coinsRun,540,42);
  // Real pause control in the top-right; it is clickable as well as visual.
  const px=LW-48,py=43,hover=mouse.x>LW-82&&mouse.x<LW-14&&mouse.y>9&&mouse.y<77;
  if(hover)hoverAny=true;
@@ -542,20 +542,20 @@ function drawGameplayHUD(){
 function render(){ctx.setTransform(K,0,0,K,0,0);hoverAny=false;mt++;
 if(state==='start'){bg();sd=STG[0];txt('PLANET BIKE CLIMB',LW/2,230,'900 62px sans-serif','#fcc419');txt('Bike Edition V21 - Landscape Auto View',LW/2,275,'bold 22px sans-serif','#a5d8ff');txt(isTouch?'TAP TO START':'CLICK OR PRESS ENTER TO START',LW/2,360,'bold 24px sans-serif');if(click){click=null;state='menu'}}
 else if(state==='menu'){sd=STG[save.stage];vd=VEH[save.vehicle];cam=mt*3;camY=0;B={x:0,y:0,a:0};flo=[];chunks.clear();world2();
-txt('PLANET BIKE CLIMB',LW/2,100,'900 60px sans-serif','#fcc419');txt('Coins: '+save.coins,LW/2,146,'bold 22px sans-serif','#ffd43b');
+txt('PLANET BIKE CLIMB',LW/2,100,'900 60px sans-serif','#fcc419');txt('🪙 Coins: '+save.coins,LW/2,146,'bold 22px sans-serif','#ffd43b');
 ctx.save();ctx.translate(LW/2,285+sin(mt*.055)*6);ctx.scale(1.3,1.3);vehicle(vd,mt*.14,0,0);ctx.restore();
 txt(vd.n+'  |  '+sd.n,LW/2,356,'bold 18px sans-serif');
 if(btn(LW/2-145,378,290,60,'START RACE','#2f9e44',0,'bold 28px sans-serif'))startRun();
 if(btn(LW/2-300,452,190,46,'STAGES','#f59f00'))state='stages';if(btn(LW/2-95,452,190,46,'GARAGE','#f59f00'))state='garage';
 if(btn(LW/2+110,452,190,46,'RESET','#868e96',0,'bold 16px sans-serif')&&confirm('Reset all progress?')){localStorage.removeItem(KEY);save=load();store()}
 if(btn(20,16,160,38,'FULLSCREEN','#1971c2',0,'bold 14px sans-serif'))fs();if(btn(LW-160,16,140,38,save.mute?'SOUND OFF':'SOUND ON','#495057',0,'bold 14px sans-serif')){save.mute=!save.mute;store();if(!save.mute){initAudio();if(ac)ac.resume().catch(()=>{})}else if(eg&&ac)eg.gain.setTargetAtTime(0,ac.currentTime,.02)}}
-else if(state==='stages'){bg();const s=STG[sel];txt('SELECT PLANET',LW/2,50,'bold 34px sans-serif');txt('Coins: '+save.coins,LW/2,80,'bold 19px sans-serif','#ffd43b');
+else if(state==='stages'){bg();const s=STG[sel];txt('SELECT PLANET',LW/2,50,'bold 34px sans-serif');txt('🪙 Coins: '+save.coins,LW/2,80,'bold 19px sans-serif','#ffd43b');
 const g=ctx.createLinearGradient(0,110,0,400);g.addColorStop(0,s.s1);g.addColorStop(1,s.s2);ctx.fillStyle=g;rr(LW/2-170,110,340,290,16);ctx.fill();ctx.fillStyle=s.di;ctx.fillRect(LW/2-170,310,340,90);ctx.fillStyle=s.gr;ctx.fillRect(LW/2-170,302,340,12);
 const own=save.stages.includes(sel);txt(s.n,LW/2,160,'bold 30px sans-serif','#fff');txt('Arcade G '+s.g.toFixed(2)+'   Grip '+Math.round(s.fr*100)+'%',LW/2,192,'bold 16px sans-serif','#fff');txt('Coins x'+s.co+'   Best: '+(save.best[sel]||0)+' m',LW/2,218,'bold 15px sans-serif','#fff');if(!own)txt('LOCKED  '+s.p,LW/2,270,'bold 26px sans-serif','#ffd43b');
 if(btn(LW/2-170,340,340,48,own?(save.stage===sel?'SELECTED':'SELECT'):'UNLOCK ('+s.p+')','#2f9e44',!own&&save.coins<s.p)){if(own){save.stage=sel}else{save.coins-=s.p;save.stages.push(sel);save.stage=sel;sfx('buy')}store()}
 if(btn(120,230,70,70,'<','#3b5bdb'))sel=(sel+STG.length-1)%STG.length;if(btn(LW-190,230,70,70,'>','#3b5bdb'))sel=(sel+1)%STG.length;
 if(btn(LW/2-110,440,220,52,'BACK','#e03131'))state='menu'}
-else if(state==='garage'){bg();const keysV=Object.keys(VEH),v=VEH[selV],own=save.owned.includes(selV),u=upg(selV);txt('GARAGE',LW/2,44,'bold 34px sans-serif');txt('Coins: '+save.coins,LW/2,72,'bold 19px sans-serif','#ffd43b');
+else if(state==='garage'){bg();const keysV=Object.keys(VEH),v=VEH[selV],own=save.owned.includes(selV),u=upg(selV);txt('GARAGE',LW/2,44,'bold 34px sans-serif');txt('🪙 Coins: '+save.coins,LW/2,72,'bold 19px sans-serif','#ffd43b');
 ctx.save();ctx.translate(LW/2,170);ctx.scale(1.2,1.2);vehicle(v,mt*.09,0,0);ctx.restore();txt(v.n,LW/2,238,'bold 22px sans-serif');
 if(btn(120,130,70,70,'<','#3b5bdb'))selV=keysV[(keysV.indexOf(selV)+keysV.length-1)%keysV.length];if(btn(LW-190,130,70,70,'>','#3b5bdb'))selV=keysV[(keysV.indexOf(selV)+1)%keysV.length];
 if(own){if(btn(LW/2-100,250,200,40,save.vehicle===selV?'EQUIPPED':'EQUIP','#1971c2',0,'bold 16px sans-serif')){save.vehicle=selV;store()}
@@ -567,7 +567,7 @@ else if(state==='play'||state==='pause'||state==='over'){world();
 if(state==='play'){drawGameplayHUD();}
 else{ctx.fillStyle='#000b';ctx.fillRect(0,0,LW,LH);
 if(state==='pause'){txt('PAUSED',LW/2,120,'bold 52px sans-serif');if(btn(LW/2-110,170,220,52,'RESUME','#2f9e44')){clearInput();state='play'};if(btn(LW/2-110,236,220,52,'RESTART (R)','#f59f00'))startRun();if(btn(LW/2-110,302,220,52,'MENU','#1971c2')){state='menu'}}
-else{txt('RUN OVER',LW/2,90,'bold 46px sans-serif');txt(res.why,LW/2,126,'bold 21px sans-serif','#ff8787');txt('Distance: '+dist+' m',LW/2,180,'21px sans-serif');txt('Coins: '+coinsRun+'   Distance bonus: +'+res.bonus,LW/2,212,'21px sans-serif');txt('Total earned: +'+res.earned,LW/2,252,'bold 26px sans-serif','#ffd43b');
+else{txt('RUN OVER',LW/2,90,'bold 46px sans-serif');txt(res.why,LW/2,126,'bold 21px sans-serif','#ff8787');txt('Distance: '+dist+' m',LW/2,180,'21px sans-serif');txt('🪙 Coins: '+coinsRun+'   Distance bonus: +'+res.bonus,LW/2,212,'21px sans-serif');txt('Total earned: +'+res.earned,LW/2,252,'bold 26px sans-serif','#ffd43b');
 if(btn(LW/2-250,290,230,56,'RETRY (R)','#2f9e44'))startRun();if(btn(LW/2+20,290,230,56,'GARAGE','#f59f00'))state='garage';if(btn(LW/2-110,364,220,50,'MENU','#1971c2'))state='menu'}}}
 if(!isTouch&&state!=='play'||isTouch&&innerHeight>innerWidth){}
 
