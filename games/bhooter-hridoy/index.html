@@ -1,0 +1,4515 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <title>ভূতের হৃদয়</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>
+    :root {
+      --bg: #000;
+      --fg: #e8d9c0;
+      --red: #d8261c;
+    }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      overscroll-behavior: none;
+      background: var(--bg);
+      overflow: hidden;
+      touch-action: none;
+      color: var(--fg);
+      font-family: Georgia, "Noto Sans Bengali", sans-serif;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    canvas {
+      display: block;
+    }
+
+    #game {
+      position: fixed;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+      overflow: hidden;
+      background: #000;
+    }
+
+    #vg, #dng {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    #vg {
+      background: radial-gradient(ellipse at center, transparent 36%, rgba(0, 0, 0, .88) 100%);
+    }
+
+    #dng {
+      background: radial-gradient(ellipse at center, transparent 35%, rgba(170, 0, 0, .6) 100%);
+      opacity: 0;
+    }
+
+    #fx-flash {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, .14) 0%, rgba(160, 10, 10, .65) 75%, rgba(0, 0, 0, .92) 100%);
+      opacity: 0;
+      transition: opacity .12s ease-out;
+    }
+
+    #interact-wrap {
+      position: absolute;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      z-index: 15;
+    }
+
+    #interact-btn {
+      background: rgba(145, 22, 16, .92);
+      color: #f7ebd2;
+      border: 1.5px solid rgba(255, 210, 160, .6);
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 15px;
+      font-family: inherit;
+      box-shadow: 0 0 18px rgba(200, 20, 15, .75);
+      cursor: pointer;
+    }
+
+    #interact-btn:active {
+      transform: scale(.96);
+    }
+
+    #hud {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 10px 18px 0;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+      font-size: 14px;
+      opacity: .85;
+    }
+
+    #msg {
+      position: absolute;
+      left: 15%;
+      right: 15%;
+      top: 26%;
+      text-align: center;
+      font-size: 20px;
+      pointer-events: none;
+      text-shadow: 0 0 8px #000, 0 0 14px #000;
+      opacity: 0;
+      transition: opacity .4s;
+    }
+
+    #ov {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, .88);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      gap: 12px;
+    }
+
+    #ov h1 {
+      margin: 0;
+      color: var(--red);
+      font-size: 28px;
+      text-shadow: 0 0 14px #800;
+    }
+
+    #ov p {
+      margin: 0;
+      max-width: 460px;
+      line-height: 1.55;
+      font-size: 15px;
+      white-space: pre-line;
+    }
+
+    #fl {
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #fl input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--red);
+    }
+
+    button {
+      background: var(--red);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 32px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    #joy {
+      position: absolute;
+      left: 40px;
+      bottom: 26px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, .18);
+      pointer-events: none;
+    }
+
+    #knob {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .25);
+      left: 31px;
+      top: 31px;
+    }
+
+    #paper-note {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(0, 0, 0, .78);
+    }
+
+    #paper-sheet {
+      max-width: 460px;
+      width: 100%;
+      background: linear-gradient(160deg, #ead8b1 0%, #d4b886 58%, #bc9963 100%);
+      color: #241509;
+      border: 2px solid #5e3e1c;
+      border-radius: 8px;
+      padding: 20px 22px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, .85), inset 0 0 28px rgba(82, 46, 14, .28);
+      text-align: left;
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    #paper-sheet h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: #6b110d;
+      border-bottom: 1px dashed rgba(94, 62, 28, .45);
+      padding-bottom: 6px;
+    }
+
+    #paper-sheet ul {
+      margin: 8px 0 14px;
+      padding-left: 20px;
+    }
+
+    #paper-sheet li {
+      margin-bottom: 5px;
+    }
+
+    #paper-close {
+      background: #6b110d;
+      color: #f7ebd2;
+      font-size: 15px;
+      padding: 9px 22px;
+      border-radius: 7px;
+      display: block;
+      margin-left: auto;
+    }
+  </style>
+</head>
+<body>
+  <div id="game">
+    <div id="vg"></div>
+    <div id="dng"></div>
+    <div id="fx-flash"></div>
+    <div id="hud"><span id="lv"></span><span id="ky"></span></div>
+    <div id="msg"></div>
+    <div id="interact-wrap"><button id="interact-btn" type="button">কাঠের পুতুল ভাঙো [E]</button></div>
+    <div id="joy"><div id="knob"></div></div>
+    <div id="ov">
+      <h1 id="t"></h1>
+      <p id="d"></p>
+      <label id="fl"><input type="checkbox" id="fs" checked>ফুল স্ক্রিনে খেলো</label>
+      <button id="b"></button>
+    </div>
+    <div id="paper-note" role="dialog" aria-modal="true" aria-labelledby="paper-title">
+      <div id="paper-sheet">
+        <h2 id="paper-title">পুরনো কাগজ — খেলার নিয়মাবলি</h2>
+        <p style="margin:0 0 6px;">অন্ধকারের ভেতর থেকে এই কাগজটা তোমার হাতে এসেছে:</p>
+        <ul>
+          <li><strong>প্রথম ধাপ (পুতুল খোঁজার সময়):</strong> টেবিলের নিচে লুকানো <strong>কাঠের পুতুল</strong> খুঁজো। এ সময় ভূতের দিকে তাকালেও সে থামবে না—সে ধাক্কা দিতে বা অন্ধকার থেকে জিনিস ছুড়তে পারে।</li>
+          <li><strong>রহস্যচিহ্ন ও পুতুল ভাঙা:</strong> লেভেল ২ থেকে রহস্যঘরগুলোর চিহ্ন সংগ্রহ করলে পুতুলটি ভাঙা যাবে। পুতুল ভাঙলে ভেতর থেকে <strong>গোপন চাবি</strong> বের হবে।</li>
+          <li><strong>দ্বিতীয় ধাপ (চাবি পাওয়ার পর — সাবধান!):</strong> চাবি নেওয়ার পর ভূত মারাত্মক শিকারি হয়ে ওঠে। <strong>সরাসরি ওর দিকে তাকিয়ে থাকলে সে জমে যাবে</strong>, কিন্তু চোখ সরালেই বিদ্যুৎগতিতে আক্রমণ করে মেরে ফেলবে!</li>
+          <li><strong>নিয়ন্ত্রণ:</strong> বাম দিকে জয়স্টিক/WASD দিয়ে হাঁটো, ডান দিকে টেনে বা মাউস/অ্যারো দিয়ে তাকাও, পুতুলের কাছে গিয়ে বোতাম বা <strong>E</strong> চাপো।</li>
+        </ul>
+        <button id="paper-close" type="button">বুঝেছি, খেলি</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
+  <script>
+    // Handle missing Three.js engine gracefully before running game setup.
+    if (!window.THREE) {
+      const title = document.getElementById('t');
+      const desc = document.getElementById('d');
+      const btn = document.getElementById('b');
+      const fs = document.getElementById('fl');
+      title.textContent = '3D Engine লোড হয়নি';
+      desc.textContent = 'Three.js CDN লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করো।';
+      btn.textContent = 'আবার চেষ্টা';
+      btn.onclick = () => location.reload();
+      fs.style.display = 'none';
+    } else {
+      try {
+        const T = THREE;
+        const CS = 3.2; // Cell size in world units
+        const NAMES = [
+          "১. পুরনো বাড়ি",
+          "২. পরিত্যক্ত স্কুল",
+          "৩. কবরস্থান",
+          "৪. হাসপাতাল",
+          "৫. ভূতের রাজ্য"
+        ];
+        const SIZES = [3, 5, 6, 8, 9];
+
+        // Optional external ghost GLB loader with procedural ghost fallback.
+        const GHOST_GLB_URL = 'https://static.poly.pizza/810f60a2-6e45-4c4e-a0d5-da91cd7288bd.glb';
+        let ghostAssetSource = null;
+        let ghostAssetClips = [];
+
+        function loadGhostAsset() {
+          if (!T.GLTFLoader) {
+            console.warn('GLTFLoader unavailable; using procedural ghost.');
+            return;
+          }
+          const loader = new T.GLTFLoader();
+          loader.load(
+            GHOST_GLB_URL,
+            gltf => {
+              ghostAssetSource = gltf.scene;
+              ghostAssetClips = gltf.animations || [];
+              ghostAssetSource.traverse(o => {
+                if (o.isMesh) {
+                  o.castShadow = false;
+                  o.receiveShadow = false;
+                  if (o.material) {
+                    const mats = Array.isArray(o.material) ? o.material : [o.material];
+                    for (const m of mats) {
+                      if (m) m.side = T.DoubleSide;
+                    }
+                  }
+                }
+              });
+              console.info('CC0 Ghost GLB loaded', ghostAssetClips.map(c => c.name));
+            },
+            undefined,
+            error => console.warn('Ghost GLB could not load; procedural fallback remains active.', error)
+          );
+        }
+        loadGhostAsset();
+
+        const $ = id => document.getElementById(id);
+        let R;
+        try {
+          R = new T.WebGLRenderer({
+            antialias: devicePixelRatio < 2,
+            powerPreference: 'high-performance'
+          });
+        } catch (rendererError) {
+          console.error('WebGL renderer initialization failed:', rendererError);
+          throw new Error('WEBGL_INIT_FAILED: ' + (rendererError && rendererError.message || rendererError));
+        }
+
+        let PR = Math.min(devicePixelRatio, 1.25);
+        R.setPixelRatio(PR);
+        $('game').prepend(R.domElement);
+
+        let ROT = false;
+        const cam = new T.PerspectiveCamera(70, 1, .1, 60);
+        cam.rotation.order = 'YXZ';
+
+        // Handle responsive resizing and portrait-to-landscape rotation.
+        function rs() {
+          const p = innerHeight > innerWidth;
+          ROT = p;
+          const gw = p ? innerHeight : innerWidth;
+          const gh = p ? innerWidth : innerHeight;
+          const G = $('game');
+          G.style.width = gw + 'px';
+          G.style.height = gh + 'px';
+          G.style.transform = p ? 'rotate(90deg)' : 'none';
+          G.style.left = p ? innerWidth + 'px' : '0px';
+          R.setSize(gw, gh);
+          cam.aspect = gw / gh;
+          cam.updateProjectionMatrix();
+        }
+        addEventListener('orientationchange', () => setTimeout(rs, 250));
+        addEventListener('resize', rs);
+        rs();
+
+        /* ---------- Procedural Textures ---------- */
+        function tex(w, h, fn, rep) {
+          const c = document.createElement('canvas');
+          c.width = w;
+          c.height = h;
+          fn(c.getContext('2d'), w, h);
+          const t = new T.CanvasTexture(c);
+          t.anisotropy = 4;
+          if (rep) {
+            t.wrapS = t.wrapT = T.RepeatWrapping;
+          }
+          return t;
+        }
+
+        function speck(x, w, h, n, a) {
+          for (let i = 0; i < n; i++) {
+            x.fillStyle = `rgba(0,0,0,${Math.random() * a})`;
+            x.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 3, 1 + Math.random() * 3);
+          }
+        }
+
+        const HAND = tex(64, 64, (x, w, h) => {
+          const g = x.createLinearGradient(0, 0, w, h);
+          g.addColorStop(0, '#d9a98a');
+          g.addColorStop(1, '#b9825f');
+          x.fillStyle = g;
+          x.fillRect(0, 0, w, h);
+          speck(x, w, h, 400, .18);
+          x.strokeStyle = 'rgba(120,60,50,.25)';
+          for (let i = 0; i < 8; i++) {
+            x.beginPath();
+            x.moveTo(Math.random() * w, 0);
+            x.lineTo(Math.random() * w, h);
+            x.stroke();
+          }
+        });
+
+        const DRESS2 = tex(256, 256, (x, w, h) => {
+          x.fillStyle = '#1c1c20';
+          x.fillRect(0, 0, w, h);
+          for (let i = 0; i < 70; i++) {
+            x.fillStyle = `rgba(${Math.random() < .3 ? '70,60,50' : '0,0,0'},${.15 + Math.random() * .3})`;
+            x.fillRect(Math.random() * w, 0, 1 + Math.random() * 5, h);
+          }
+          for (let i = 0; i < 16; i++) {
+            x.fillStyle = `rgba(${60 + Math.random() * 50},0,0,${.2 + Math.random() * .3})`;
+            x.fillRect(Math.random() * w, h * .4 + Math.random() * h * .55, 3 + Math.random() * 12, 10 + Math.random() * 70);
+          }
+          for (let i = 0; i < 20; i++) {
+            x.fillStyle = 'rgba(80,90,80,.12)';
+            x.beginPath();
+            x.ellipse(Math.random() * w, Math.random() * h, 8 + Math.random() * 25, 4 + Math.random() * 14, 0, 0, 7);
+            x.fill();
+          }
+          speck(x, w, h, 3000, .6);
+        });
+
+        const FACE2 = tex(512, 256, (x, w, h) => {
+          const g = x.createLinearGradient(0, 0, 0, h);
+          g.addColorStop(0, '#7c8079');
+          g.addColorStop(1, '#a4a89f');
+          x.fillStyle = g;
+          x.fillRect(0, 0, w, h);
+          speck(x, w, h, 2500, .5);
+          x.strokeStyle = 'rgba(50,60,90,.35)';
+          x.lineWidth = 1;
+          for (let i = 0; i < 26; i++) {
+            x.beginPath();
+            let px = Math.random() * w;
+            let py = Math.random() * h;
+            x.moveTo(px, py);
+            for (let k = 0; k < 4; k++) {
+              px += Math.random() * 14 - 7;
+              py += Math.random() * 14 - 7;
+              x.lineTo(px, py);
+            }
+            x.stroke();
+          }
+          for (const [cx, cy, rr, a] of [[128, 60, 60, .4], [96, 170, 34, .5], [160, 170, 34, .5], [128, 236, 46, .45]]) {
+            const r = x.createRadialGradient(cx, cy, 2, cx, cy, rr);
+            r.addColorStop(0, `rgba(8,4,4,${a})`);
+            r.addColorStop(1, 'rgba(8,4,4,0)');
+            x.fillStyle = r;
+            x.fillRect(cx - rr, cy - rr, rr * 2, rr * 2);
+          }
+          for (const sx of [92, 164]) {
+            const r = x.createRadialGradient(sx, 112, 2, sx, 112, 36);
+            r.addColorStop(0, 'rgba(0,0,0,1)');
+            r.addColorStop(.65, 'rgba(0,0,0,.9)');
+            r.addColorStop(1, 'rgba(0,0,0,0)');
+            x.fillStyle = r;
+            x.fillRect(sx - 38, 74, 76, 76);
+            x.fillStyle = 'rgba(0,0,0,.97)';
+            x.beginPath();
+            x.ellipse(sx, 112, 15, 26, sx < 128 ? .2 : -.2, 0, 7);
+            x.fill();
+          }
+          x.fillStyle = 'rgba(15,6,6,.6)';
+          x.beginPath();
+          x.ellipse(122, 152, 3, 5, 0, 0, 7);
+          x.ellipse(134, 152, 3, 5, 0, 0, 7);
+          x.fill();
+          const mouth = x.createRadialGradient(128, 194, 2, 128, 194, 25);
+          mouth.addColorStop(0, 'rgba(2,1,2,.98)');
+          mouth.addColorStop(.72, 'rgba(12,4,5,.95)');
+          mouth.addColorStop(1, 'rgba(12,4,5,0)');
+          x.fillStyle = mouth;
+          x.beginPath();
+          x.ellipse(128, 194, 13, 31, -.06, 0, Math.PI * 2);
+          x.fill();
+          x.strokeStyle = 'rgba(45,8,12,.85)';
+          x.lineWidth = 2;
+          for (const ex of [94, 160, 103, 153]) {
+            x.beginPath();
+            x.moveTo(ex, 145);
+            x.lineTo(ex + Math.random() * 8 - 4, 232);
+            x.stroke();
+          }
+        });
+
+        const HAIR2 = tex(512, 512, (x, w, h) => {
+          x.clearRect(0, 0, w, h);
+          for (let i = 0; i < 1300; i++) {
+            let px = Math.random() * w;
+            const lw = 1 + Math.random() * 2.4;
+            const c = 3 + Math.random() * 12;
+            x.strokeStyle = `rgb(${c},${c * .85 | 0},${c * .85 | 0})`;
+            x.lineWidth = lw;
+            x.beginPath();
+            x.moveTo(px, 0);
+            for (let y = 30; y <= h - Math.random() * 130; y += 30) {
+              px += Math.sin(y * .04 + i) * 3 + Math.random() * 4 - 2;
+              x.lineTo(px, y);
+            }
+            x.stroke();
+          }
+          x.clearRect(222, 62, 20, 30);
+          x.clearRect(268, 66, 12, 22);
+          for (let i = 0; i < 50; i++) {
+            x.clearRect(Math.random() * w, h - Math.random() * 90, 3 + Math.random() * 7, 100);
+          }
+        });
+
+        const WOOD = tex(128, 256, (x, w, h) => {
+          x.fillStyle = '#3b2616';
+          x.fillRect(0, 0, w, h);
+          for (let c = 0; c < 4; c++) {
+            x.fillStyle = `hsl(25,35%,${14 + Math.random() * 7}%)`;
+            x.fillRect(c * 32 + 1, 0, 30, h);
+          }
+          for (let i = 0; i < 220; i++) {
+            x.strokeStyle = `rgba(0,0,0,${.05 + Math.random() * .2})`;
+            x.beginPath();
+            const px = Math.random() * w;
+            x.moveTo(px, Math.random() * h);
+            x.lineTo(px + Math.random() * 3 - 1.5, Math.random() * h);
+            x.stroke();
+          }
+          x.fillStyle = 'rgba(0,0,0,.55)';
+          for (let c = 1; c < 4; c++) x.fillRect(c * 32 - 1, 0, 2, h);
+          speck(x, w, h, 900, .5);
+          for (let i = 0; i < 5; i++) {
+            x.fillStyle = 'rgba(60,0,0,.2)';
+            x.fillRect(Math.random() * w, h * .3 + Math.random() * h * .6, 2 + Math.random() * 5, 20 + Math.random() * 80);
+          }
+          x.fillStyle = 'rgba(20,12,6,.75)';
+          x.fillRect(0, 40, w, 10);
+          x.fillRect(0, h - 60, w, 10);
+        });
+
+        const BLOODHAND = tex(128, 128, (x, w, h) => {
+          x.clearRect(0, 0, w, h);
+          x.fillStyle = 'rgba(105,5,5,.85)';
+          x.beginPath();
+          x.ellipse(64, 86, 24, 28, 0, 0, 7);
+          x.fill();
+          for (const [dx, dy, r, fw, fl] of [[-20, 64, -.25, 10, 34], [-7, 60, -.08, 10, 40], [7, 60, .06, 10, 42], [20, 64, .22, 9, 36], [-30, 92, -1.1, 11, 26]]) {
+            x.save();
+            x.translate(64 + dx, dy);
+            x.rotate(r);
+            x.fillRect(-fw / 2, -fl, fw, fl);
+            x.restore();
+          }
+          x.fillStyle = 'rgba(105,5,5,.7)';
+          for (let i = 0; i < 6; i++) {
+            x.fillRect(40 + Math.random() * 50, 100 + Math.random() * 10, 3, 10 + Math.random() * 18);
+          }
+        });
+
+        const SCRATCH = tex(128, 128, (x, w, h) => {
+          x.clearRect(0, 0, w, h);
+          for (let i = 0; i < 4; i++) {
+            x.strokeStyle = 'rgba(12,8,8,.9)';
+            x.lineWidth = 3;
+            x.beginPath();
+            x.moveTo(26 + i * 20, 8);
+            x.quadraticCurveTo(30 + i * 20, 60, 18 + i * 20, 120);
+            x.stroke();
+            x.strokeStyle = 'rgba(150,140,130,.25)';
+            x.lineWidth = 1;
+            x.beginPath();
+            x.moveTo(28 + i * 20, 8);
+            x.quadraticCurveTo(32 + i * 20, 60, 20 + i * 20, 120);
+            x.stroke();
+          }
+        });
+
+        const SMEAR = tex(128, 128, (x, w, h) => {
+          x.clearRect(0, 0, w, h);
+          for (let i = 0; i < 7; i++) {
+            const px = 20 + Math.random() * 90;
+            const g = x.createLinearGradient(0, 10, 0, 120);
+            g.addColorStop(0, 'rgba(110,4,4,.85)');
+            g.addColorStop(1, 'rgba(110,4,4,0)');
+            x.fillStyle = g;
+            x.fillRect(px, 10 + Math.random() * 10, 3 + Math.random() * 7, 60 + Math.random() * 50);
+          }
+          x.fillStyle = 'rgba(110,4,4,.8)';
+          x.beginPath();
+          x.ellipse(64, 14, 50, 9, 0, 0, 7);
+          x.fill();
+        });
+
+        const WEB = tex(128, 128, (x, w, h) => {
+          x.clearRect(0, 0, w, h);
+          x.strokeStyle = 'rgba(230,230,230,.55)';
+          x.lineWidth = 1;
+          for (let i = 0; i <= 6; i++) {
+            const a = i / 6 * Math.PI / 2;
+            x.beginPath();
+            x.moveTo(0, 0);
+            x.lineTo(Math.cos(a) * 130, Math.sin(a) * 130);
+            x.stroke();
+          }
+          for (let r = 18; r < 130; r += 18) {
+            x.beginPath();
+            for (let i = 0; i <= 6; i++) {
+              const a = i / 6 * Math.PI / 2;
+              const rr = r * (.9 + Math.random() * .2);
+              const px = Math.cos(a) * rr;
+              const py = Math.sin(a) * rr;
+              if (i) x.lineTo(px, py);
+              else x.moveTo(px, py);
+            }
+            x.stroke();
+          }
+        });
+
+        const CHALK = tex(128, 128, x => {
+          x.fillStyle = '#16221b';
+          x.fillRect(4, 10, 120, 90);
+          x.strokeStyle = '#5b4a30';
+          x.lineWidth = 4;
+          x.strokeRect(4, 10, 120, 90);
+          x.strokeStyle = 'rgba(230,230,220,.55)';
+          x.lineWidth = 2;
+          for (let i = 0; i < 6; i++) {
+            x.beginPath();
+            x.moveTo(14, 26 + i * 13);
+            for (let k = 0; k < 8; k++) {
+              x.lineTo(14 + k * 13, 26 + i * 13 + Math.random() * 7 - 3);
+            }
+            x.stroke();
+          }
+          x.fillStyle = 'rgba(120,0,0,.6)';
+          x.fillRect(60, 40, 30, 4);
+        });
+
+        const CRACK = tex(128, 128, (x, w, h) => {
+          x.clearRect(0, 0, w, h);
+          for (let i = 0; i < 5; i++) {
+            x.strokeStyle = 'rgba(255,40,50,.9)';
+            x.lineWidth = 2;
+            x.beginPath();
+            let px = 64;
+            let py = 0;
+            x.moveTo(px, py);
+            for (let s = 0; s < 8; s++) {
+              px += Math.random() * 30 - 15;
+              py += 16;
+              x.lineTo(px, py);
+            }
+            x.stroke();
+          }
+        });
+
+        const GLOWO = tex(64, 64, x => {
+          const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+          g.addColorStop(0, 'rgba(255,220,120,1)');
+          g.addColorStop(.3, 'rgba(255,150,40,.5)');
+          g.addColorStop(1, 'rgba(255,100,0,0)');
+          x.fillStyle = g;
+          x.fillRect(0, 0, 64, 64);
+        });
+
+        const GLOWB = tex(64, 64, x => {
+          const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+          g.addColorStop(0, 'rgba(190,220,255,1)');
+          g.addColorStop(.3, 'rgba(80,120,255,.5)');
+          g.addColorStop(1, 'rgba(40,60,255,0)');
+          x.fillStyle = g;
+          x.fillRect(0, 0, 64, 64);
+        });
+
+        const GLOW = tex(64, 64, x => {
+          const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+          g.addColorStop(0, 'rgba(255,70,40,1)');
+          g.addColorStop(.25, 'rgba(255,30,10,.55)');
+          g.addColorStop(1, 'rgba(255,0,0,0)');
+          x.fillStyle = g;
+          x.fillRect(0, 0, 64, 64);
+        });
+
+        function mkWall(k) {
+          return tex(256, 256, (x, w, h) => {
+            x.fillStyle = ['#2b2825', '#6f7a72', '#2e3a35', '#9aa8ad', '#171021'][k];
+            x.fillRect(0, 0, w, h);
+            if (k === 0) {
+              for (let c = 0; c < 8; c++) {
+                x.fillStyle = `hsl(25,30%,${12 + Math.random() * 8}%)`;
+                x.fillRect(c * 32 + 1, 0, 30, h);
+              }
+              x.fillStyle = 'rgba(0,0,0,.5)';
+              for (let c = 1; c < 8; c++) x.fillRect(c * 32 - 1, 0, 2, h);
+            } else if (k === 1) {
+              for (let i = 0; i < 30; i++) {
+                x.fillStyle = `rgba(${Math.random() < .5 ? '30,40,30' : '160,170,150'},${.1 + Math.random() * .2})`;
+                x.fillRect(Math.random() * w, Math.random() * h, 10 + Math.random() * 50, 8 + Math.random() * 40);
+              }
+              x.fillStyle = 'rgba(20,30,20,.6)';
+              x.fillRect(0, 170, w, 5);
+            } else if (k === 2) {
+              for (let r = 0; r < 6; r++) {
+                for (let c = -1; c < 3; c++) {
+                  x.fillStyle = `hsl(150,8%,${14 + Math.random() * 10}%)`;
+                  x.fillRect(c * 100 + (r % 2) * 50 + 3, r * 44 + 3, 94, 38);
+                }
+              }
+              for (let i = 0; i < 60; i++) {
+                x.fillStyle = `rgba(40,${70 + Math.random() * 50},40,${.1 + Math.random() * .25})`;
+                x.fillRect(Math.random() * w, Math.random() * h, 6 + Math.random() * 30, 4 + Math.random() * 20);
+              }
+            } else if (k === 3) {
+              x.strokeStyle = 'rgba(60,70,75,.6)';
+              x.lineWidth = 2;
+              for (let i = 0; i <= 8; i++) {
+                x.beginPath();
+                x.moveTo(i * 32, 0);
+                x.lineTo(i * 32, h);
+                x.stroke();
+                x.beginPath();
+                x.moveTo(0, i * 32);
+                x.lineTo(w, i * 32);
+                x.stroke();
+              }
+            } else {
+              for (let i = 0; i < 14; i++) {
+                x.strokeStyle = `rgba(${150 + Math.random() * 100},20,30,${.4 + Math.random() * .4})`;
+                x.lineWidth = 1 + Math.random() * 2;
+                x.beginPath();
+                let px = Math.random() * w;
+                let py = Math.random() * h;
+                x.moveTo(px, py);
+                for (let s = 0; s < 6; s++) {
+                  px += Math.random() * 40 - 20;
+                  py += Math.random() * 40 - 10;
+                  x.lineTo(px, py);
+                }
+                x.stroke();
+              }
+            }
+            speck(x, w, h, 2200, .5);
+            const g = x.createLinearGradient(0, 0, 0, h);
+            g.addColorStop(0, 'rgba(0,0,0,0)');
+            g.addColorStop(1, 'rgba(0,0,0,.4)');
+            x.fillStyle = g;
+            x.fillRect(0, 0, w, h);
+            for (let i = 0; i < (k === 3 ? 10 : 6); i++) {
+              x.fillStyle = `rgba(${k === 3 ? 100 : 70},0,0,${.25 + Math.random() * .3})`;
+              x.fillRect(Math.random() * w, Math.random() * h * .5, 2 + Math.random() * 5, 40 + Math.random() * 120);
+            }
+          });
+        }
+        const WALLS = [0, 1, 2, 3, 4].map(mkWall);
+
+        function mkFloor(k) {
+          return tex(256, 256, (x, w, h) => {
+            if (k === 0) {
+              for (let c = 0; c < 8; c++) {
+                x.fillStyle = `hsl(25,30%,${10 + Math.random() * 8}%)`;
+                x.fillRect(c * 32, 0, 30, h);
+              }
+            } else if (k === 1) {
+              for (let r = 0; r < 4; r++) {
+                for (let c = 0; c < 4; c++) {
+                  x.fillStyle = (r + c) % 2 ? '#3a3f38' : '#242822';
+                  x.fillRect(c * 64, r * 64, 64, 64);
+                }
+              }
+            } else if (k === 2) {
+              x.fillStyle = '#1a1812';
+              x.fillRect(0, 0, w, h);
+              for (let i = 0; i < 90; i++) {
+                x.fillStyle = `rgba(${20 + Math.random() * 30},${20 + Math.random() * 30},15,.5)`;
+                x.beginPath();
+                x.ellipse(Math.random() * w, Math.random() * h, 4 + Math.random() * 14, 3 + Math.random() * 9, 0, 0, 7);
+                x.fill();
+              }
+            } else if (k === 3) {
+              for (let r = 0; r < 4; r++) {
+                for (let c = 0; c < 4; c++) {
+                  x.fillStyle = (r + c) % 2 ? '#6c767a' : '#5a6468';
+                  x.fillRect(c * 64, r * 64, 63, 63);
+                }
+              }
+            } else {
+              x.fillStyle = '#120a18';
+              x.fillRect(0, 0, w, h);
+              for (let r = 0; r < 4; r++) {
+                for (let c = 0; c < 4; c++) {
+                  x.fillStyle = `hsl(280,25%,${8 + Math.random() * 7}%)`;
+                  x.fillRect(c * 64 + 2, r * 64 + 2, 60, 60);
+                }
+              }
+            }
+            speck(x, w, h, 2000, .5);
+            if (k === 3 || k === 1) {
+              x.fillStyle = 'rgba(90,0,0,.35)';
+              for (let i = 0; i < 4; i++) {
+                x.beginPath();
+                x.ellipse(Math.random() * w, Math.random() * h, 6 + Math.random() * 16, 4 + Math.random() * 10, 0, 0, 7);
+                x.fill();
+              }
+            }
+          }, 1);
+        }
+        const FLOORS = [0, 1, 2, 3, 4].map(mkFloor);
+
+        const THEMES = [
+          { amb: [0x2a2a3a, .22], fog: 0x000000, decals: [BLOODHAND, SMEAR, WEB, SCRATCH], mix: ['barrel', 'crate', 'candle', 'bones', 'chain', 'barrel'], dust: 0xb8b0a0, flame: GLOWO },
+          { amb: [0x2a3430, .24], fog: 0x010302, decals: [SCRATCH, CHALK, SMEAR, WEB, CHALK], mix: ['desk', 'locker', 'crate', 'candle', 'chain', 'desk'], dust: 0xc0c4b0, flame: GLOWO },
+          { amb: [0x1c2a3a, .26], fog: 0x02050a, decals: [WEB, SMEAR, SCRATCH], mix: ['tomb', 'skull', 'bones', 'chain', 'tomb', 'candle'], dust: 0x9fb0b8, flame: GLOWO },
+          { amb: [0x34424f, .3], fog: 0x03060a, decals: [BLOODHAND, SMEAR, SCRATCH, BLOODHAND], mix: ['bed', 'iv', 'crate', 'candle', 'bed', 'chain'], dust: 0xcfd8dc, flame: GLOWO },
+          { amb: [0x2a1030, .3], fog: 0x08010a, decals: [CRACK, BLOODHAND, SMEAR, CRACK], mix: ['skull', 'bones', 'chain', 'tomb', 'candle', 'skull'], dust: 0xff8090, flame: GLOWB }
+        ];
+
+        /* ---------- Scene Resource Management & Props ---------- */
+        const KEEP = new Set();
+        const keep = o => (KEEP.add(o), o);
+        const _v = new T.Vector3();
+        const _camWorldPos = new T.Vector3();
+        const _ghostHeadPos = new T.Vector3();
+        const DOORBACK = keep(new T.MeshBasicMaterial({ color: 0xfff0c8, fog: false }));
+        let DGc = null;
+        const DG = () => DGc || (DGc = {
+          side: keep(new T.BoxGeometry(.3, 3.2, .77)),
+          head: keep(new T.BoxGeometry(.3, .72, 1.66)),
+          back: keep(new T.PlaneGeometry(CS * .92, 3))
+        });
+
+        const PG = {};
+        const pg = (k, f) => PG[k] || (PG[k] = keep(f()));
+        const decMats = new Map();
+        function decMat(tx) {
+          let m = decMats.get(tx);
+          if (!m) {
+            m = keep(new T.MeshStandardMaterial({
+              map: tx,
+              transparent: true,
+              depthWrite: false,
+              roughness: 1,
+              polygonOffset: true,
+              polygonOffsetFactor: -2,
+              emissive: tx === CRACK ? 0xff2233 : 0,
+              emissiveMap: tx === CRACK ? tx : null
+            }));
+            decMats.set(tx, m);
+          }
+          return m;
+        }
+
+        let props = [];
+        let chains = [];
+        let candles = [];
+        let dust = null;
+        let lastNear = 99;
+        let tintL = null;
+        let doorX = 0;
+        let doorBlock = true;
+        let dfr = 0;
+        let lfOut = 0;
+        let lfCool = 12;
+        let lfNext = 22;
+        let pfA = 0;
+        let pfN = 0;
+
+        const hitProp = (x, z, r) => {
+          for (const p of props) {
+            if (Math.hypot(x - p[0], z - p[1]) < p[2] + r) return true;
+          }
+          return false;
+        };
+
+        function disposeScene(s) {
+          if (!s) return;
+          s.traverse(o => {
+            if (o.isMesh || o.isPoints) {
+              if (o.geometry && !KEEP.has(o.geometry)) o.geometry.dispose();
+              for (const m of (Array.isArray(o.material) ? o.material : [o.material])) {
+                if (m && !KEEP.has(m)) m.dispose();
+              }
+            } else if (o.isSprite && o.material && !KEEP.has(o.material)) {
+              o.material.dispose();
+            }
+            if (o.isInstancedMesh) o.dispose();
+          });
+        }
+
+        function perf(dt) {
+          pfA += dt;
+          pfN++;
+          if (pfN >= 120) {
+            const avg = pfA / pfN;
+            pfA = 0;
+            pfN = 0;
+            if (avg > .024 && PR > .72) {
+              PR = Math.max(.72, PR - .12);
+              R.setPixelRatio(PR);
+              rs();
+            } else if (avg < .016 && PR < Math.min(devicePixelRatio, 1.25)) {
+              PR = Math.min(Math.min(devicePixelRatio, 1.25), PR + .04);
+              R.setPixelRatio(PR);
+              rs();
+            }
+          }
+        }
+
+        function addDecor(lv) {
+          props = [];
+          chains = [];
+          candles = [];
+          dust = null;
+          tintL = null;
+          chains = [];
+          candles = [];
+          dust = null;
+          tintL = null;
+
+          const th = THEMES[lv];
+          const cells = [];
+          for (let y = 1; y < W - 1; y++) {
+            for (let x = 1; x < W - 1; x++) {
+              if (map[y][x] === 0 && !(x <= 2 && y <= 2) && !(x >= W - 3 && y >= W - 3)) {
+                cells.push([x, y]);
+              }
+            }
+          }
+          if (!cells.length) return;
+
+          const pk = () => cells[Math.random() * cells.length | 0];
+          const wd = (x, y) => DIRS.filter(d => !openC(x + d[0], y + d[1]));
+          const geo = pg('dec', () => new T.PlaneGeometry(.9, .9));
+
+          for (let k = 0; k < W * 1.6; k++) {
+            const c = pk();
+            const w = wd(c[0], c[1]);
+            if (!w.length) continue;
+            const d = w[Math.random() * w.length | 0];
+            const tx = th.decals[Math.random() * th.decals.length | 0];
+            const web = tx === WEB;
+            const board = tx === CHALK;
+            const m = new T.Mesh(geo, decMat(tx));
+            m.position.set(
+              cc(c[0]) + d[0] * (CS / 2 - .02) + (d[1] ? (Math.random() - .5) * 1.6 : 0),
+              web ? 2.55 : board ? 1.5 : 1 + Math.random() * .9,
+              cc(c[1]) + d[1] * (CS / 2 - .02) + (d[0] ? (Math.random() - .5) * 1.6 : 0)
+            );
+            m.rotation.y = Math.atan2(-d[0], -d[1]);
+            m.scale.setScalar(web ? 1.4 : board ? 1.6 : .8 + Math.random() * .6);
+            sc.add(m);
+          }
+
+          const wm = pg('wm', () => new T.MeshStandardMaterial({ map: WOOD, roughness: .9 }));
+          const mm = pg('mm', () => new T.MeshStandardMaterial({ color: 0x3a3a3a, metalness: .7, roughness: .5 }));
+          const bone = pg('bone', () => new T.MeshStandardMaterial({ color: 0xcfc8b0, roughness: .8 }));
+          const stone = pg('stone', () => new T.MeshStandardMaterial({ color: 0x4a4f4c, roughness: 1 }));
+          const white = pg('white', () => new T.MeshStandardMaterial({ color: 0xcfd4d6, roughness: .7 }));
+          const dark = pg('dark', () => new T.MeshBasicMaterial({ color: 0 }));
+          const metal2 = pg('metal2', () => new T.MeshStandardMaterial({ color: 0x56626a, metalness: .5, roughness: .6 }));
+          const blood = pg('blood', () => new T.MeshStandardMaterial({ color: 0x6a1a1a, roughness: 1 }));
+
+          const addBones = (g, n) => {
+            for (let j = 0; j < n; j++) {
+              const bn = new T.Mesh(pg('gBn', () => new T.CylinderGeometry(.012, .012, .3, 5)), bone);
+              bn.rotation.set(Math.PI / 2, 0, Math.random() * 3);
+              bn.position.set((Math.random() - .5) * .5, .015, (Math.random() - .5) * .5);
+              g.add(bn);
+            }
+          };
+
+          const nP = Math.max(5, W);
+          for (let k = 0; k < nP; k++) {
+            const c = pk();
+            const w = wd(c[0], c[1]);
+            if (!w.length) continue;
+            const d = w[Math.random() * w.length | 0];
+            const off = CS / 2 - .5;
+            const ty = th.mix[Math.random() * th.mix.length | 0];
+            const x = cc(c[0]) + d[0] * off + (d[1] ? (Math.random() - .5) * 1.4 : 0);
+            const z = cc(c[1]) + d[1] * off + (d[0] ? (Math.random() - .5) * 1.4 : 0);
+            const g = new T.Group();
+            g.position.set(x, 0, z);
+            g.rotation.y = Math.atan2(-d[0], -d[1]);
+
+            if (ty === 'barrel') {
+              const b = new T.Mesh(pg('gBar', () => new T.CylinderGeometry(.3, .26, .8, 10)), wm);
+              b.position.y = .4;
+              g.add(b);
+              for (const y of [.2, .6]) {
+                const t = new T.Mesh(pg('gBand', () => new T.TorusGeometry(.29, .02, 5, 12)), mm);
+                t.rotation.x = Math.PI / 2;
+                t.position.y = y;
+                g.add(t);
+              }
+              props.push([x, z, .34]);
+            } else if (ty === 'crate') {
+              const bx = pg('gCr', () => new T.BoxGeometry(.6, .6, .6));
+              const b = new T.Mesh(bx, wm);
+              b.position.y = .3;
+              b.rotation.y = Math.random() * 3;
+              g.add(b);
+              if (Math.random() < .5) {
+                const b2 = new T.Mesh(bx, wm);
+                b2.scale.setScalar(.7);
+                b2.position.set(.1, .81, .05);
+                b2.rotation.y = Math.random() * 3;
+                g.add(b2);
+              }
+              props.push([x, z, .42]);
+            } else if (ty === 'desk') {
+              const tp = new T.Mesh(pg('gDk', () => new T.BoxGeometry(.8, .05, .55)), wm);
+              tp.position.y = .72;
+              g.add(tp);
+              for (const sx of [-.35, .35]) {
+                for (const sz of [-.22, .22]) {
+                  const lg = new T.Mesh(pg('gLg', () => new T.BoxGeometry(.04, .7, .04)), mm);
+                  lg.position.set(sx, .35, sz);
+                  g.add(lg);
+                }
+              }
+              props.push([x, z, .45]);
+            } else if (ty === 'locker') {
+              const lk = new T.Mesh(pg('gLo', () => new T.BoxGeometry(.55, 1.9, .5)), metal2);
+              lk.position.y = .95;
+              g.add(lk);
+              props.push([x, z, .4]);
+            } else if (ty === 'tomb') {
+              const s = new T.Mesh(pg('gTb', () => new T.BoxGeometry(.55, .9, .16)), stone);
+              s.position.y = .45;
+              s.rotation.z = (Math.random() - .5) * .15;
+              g.add(s);
+              props.push([x, z, .32]);
+            } else if (ty === 'skull') {
+              const sg = pg('gSk', () => new T.SphereGeometry(.1, 8, 7));
+              const se = pg('gSE', () => new T.SphereGeometry(.022, 5, 5));
+              for (let j = 0; j < 4; j++) {
+                const s = new T.Mesh(sg, bone);
+                s.position.set((j % 2 - .5) * .18 + (Math.random() - .5) * .04, .1 + (j > 1 ? .14 : 0), (j >> 1) * .12 - .06);
+                s.scale.set(1, .9, 1.1);
+                g.add(s);
+                if (j < 2) {
+                  for (const e of [-1, 1]) {
+                    const q = new T.Mesh(se, dark);
+                    q.position.set(s.position.x + e * .04, s.position.y + .02, s.position.z + .095);
+                    g.add(q);
+                  }
+                }
+              }
+              addBones(g, 3);
+              props.push([x, z, .3]);
+            } else if (ty === 'bones') {
+              addBones(g, 5);
+              props.push([x, z, .24]);
+            } else if (ty === 'bed') {
+              g.rotation.y += Math.PI / 2;
+              const bb = new T.Mesh(pg('gBed', () => new T.BoxGeometry(.8, .42, 1.8)), white);
+              bb.position.y = .35;
+              g.add(bb);
+              const bl = new T.Mesh(pg('gBlk', () => new T.BoxGeometry(.84, .1, 1.1)), blood);
+              bl.position.set(0, .6, .3);
+              g.add(bl);
+              props.push([x - d[1] * .55, z + d[0] * .55, .5], [x + d[1] * .55, z - d[0] * .55, .5]);
+            } else if (ty === 'iv') {
+              const pl = new T.Mesh(pg('gIv', () => new T.CylinderGeometry(.015, .015, 1.7, 6)), metal2);
+              pl.position.y = .85;
+              g.add(pl);
+              const bg = new T.Mesh(pg('gIb', () => new T.BoxGeometry(.1, .18, .04)), white);
+              bg.position.y = 1.6;
+              g.add(bg);
+              props.push([x, z, .12]);
+            } else if (ty === 'candle') {
+              const cn = new T.Mesh(pg('gCn', () => new T.CylinderGeometry(.04, .045, .18, 8)), bone);
+              cn.position.y = .09;
+              g.add(cn);
+              const fl = new T.Sprite(pg('fl' + (th.flame === GLOWB ? 'B' : 'O'), () => new T.SpriteMaterial({
+                map: th.flame,
+                blending: T.AdditiveBlending,
+                transparent: true,
+                depthWrite: false,
+                fog: false
+              })));
+              fl.scale.set(.35, .4, 1);
+              fl.position.y = .25;
+              g.add(fl);
+              const cd = { fl, l: null, ph: Math.random() * 6 };
+              if (!candles.some(q => q.l)) {
+                const l = new T.PointLight(th.flame === GLOWB ? 0x4466ff : 0xff9933, .5, 6);
+                l.position.y = .3;
+                g.add(l);
+                cd.l = l;
+              }
+              candles.push(cd);
+            } else if (ty === 'chain') {
+              const ch = new T.Group();
+              ch.position.set(cc(c[0]) + (Math.random() - .5), 3.2, cc(c[1]) + (Math.random() - .5));
+              for (let j = 0; j < 7; j++) {
+                const lk = new T.Mesh(pg('gLk', () => new T.TorusGeometry(.05, .012, 5, 8)), mm);
+                lk.position.y = -j * .11;
+                lk.rotation.y = j % 2 ? Math.PI / 2 : 0;
+                ch.add(lk);
+              }
+              ch.userData.ph = Math.random() * 6;
+              sc.add(ch);
+              chains.push(ch);
+              continue;
+            }
+            sc.add(g);
+          }
+
+          const n = 90;
+          const pos = new Float32Array(n * 3);
+          const vel = new Float32Array(n * 3);
+          for (let i = 0; i < n; i++) {
+            pos[i * 3] = cc(1) + (Math.random() - .5) * 12;
+            pos[i * 3 + 1] = Math.random() * 3;
+            pos[i * 3 + 2] = cc(1) + (Math.random() - .5) * 12;
+            vel[i * 3] = (Math.random() - .5) * .15;
+            vel[i * 3 + 1] = (Math.random() - .6) * .06;
+            vel[i * 3 + 2] = (Math.random() - .5) * .15;
+          }
+          const dg = new T.BufferGeometry();
+          dg.setAttribute('position', new T.BufferAttribute(pos, 3));
+          dust = new T.Points(dg, new T.PointsMaterial({
+            color: th.dust,
+            size: .035,
+            transparent: true,
+            opacity: .5,
+            depthWrite: false
+          }));
+          dust.userData.v = vel;
+          dust.frustumCulled = false;
+          sc.add(dust);
+
+          if (lv === 4) {
+            const a = new T.PointLight(0xff1a2a, .5, 9);
+            const b = new T.PointLight(0x2a50ff, .5, 9);
+            sc.add(a, b);
+            tintL = [a, b];
+          }
+        }
+
+        function updDecor(dt, t) {
+          for (const c of chains) {
+            c.rotation.z = Math.sin(t * .8 + c.userData.ph) * .07;
+          }
+          for (const c of candles) {
+            const f = .85 + Math.sin(t * 11 + c.ph) * .1 + Math.random() * .1;
+            c.fl.scale.set(.35 * f, .4 * f, 1);
+            if (c.l) c.l.intensity = .5 * f;
+          }
+          if (tintL) {
+            tintL[0].position.set(P.x + Math.sin(t * .4) * 3, 2.4, P.z + Math.cos(t * .3) * 3);
+            tintL[1].position.set(P.x - Math.sin(t * .35) * 3, 2.4, P.z - Math.cos(t * .45) * 3);
+            tintL[0].intensity = .5 + Math.sin(t * 3) * .15;
+            tintL[1].intensity = .5 + Math.sin(t * 2.3 + 1) * .15;
+          }
+          if (dust && (dfr ^= 1)) {
+            const dd = dt * 2;
+            const at = dust.geometry.attributes.position;
+            const p = at.array;
+            const v = dust.userData.v;
+            for (let i = 0; i < p.length; i += 3) {
+              p[i] += v[i] * dd;
+              p[i + 1] += v[i + 1] * dd;
+              p[i + 2] += v[i + 2] * dd;
+              if (p[i + 1] < 0) p[i + 1] = 3;
+              else if (p[i + 1] > 3) p[i + 1] = 0;
+              if (p[i] > P.x + 6) p[i] -= 12;
+              else if (p[i] < P.x - 6) p[i] += 12;
+              if (p[i + 2] > P.z + 6) p[i + 2] -= 12;
+              else if (p[i + 2] < P.z - 6) p[i + 2] += 12;
+            }
+            at.needsUpdate = true;
+          }
+        }
+
+        /* ---------- Ghost Rig & Archetypes ---------- */
+        let GH = null;
+        function ghParts() {
+          if (GH) return GH;
+          const pts = [[0, 1.34], [.1, 1.32], [.125, 1.22], [.11, 1.05], [.085, .88], [.12, .7], [.2, .45], [.3, .2], [.36, .04]].map(p => new T.Vector2(p[0], p[1]));
+          const dg = new T.LatheGeometry(pts, 18);
+          const pos = dg.attributes.position;
+          for (let i = 0; i < pos.count; i++) {
+            const y = pos.getY(i);
+            if (y < .3) {
+              pos.setY(i, y - ((i * 37) % 13) / 13 * .26);
+              const s = 1 + ((i * 17) % 7) / 7 * .12;
+              pos.setX(i, pos.getX(i) * s);
+              pos.setZ(i, pos.getZ(i) * s);
+            }
+          }
+          dg.computeVertexNormals();
+          GH = {
+            dress: keep(dg),
+            dm: keep(new T.MeshStandardMaterial({ map: DRESS2, roughness: 1, side: T.DoubleSide, emissive: 0x050507 })),
+            skin: keep(new T.MeshStandardMaterial({ color: 0xb4b2aa, roughness: .85 })),
+            head: keep(new T.MeshStandardMaterial({ map: FACE2, roughness: .8, emissive: 0x0a0a0a })),
+            hairM: keep(new T.MeshStandardMaterial({ map: HAIR2, alphaTest: .4, side: T.DoubleSide, roughness: .9 })),
+            lockM: keep(new T.MeshStandardMaterial({ color: 0x060505, roughness: 1 })),
+            nail: keep(new T.MeshStandardMaterial({ color: 0x1a1210, roughness: .35, metalness: .3 })),
+            eyeM: keep(new T.MeshBasicMaterial({ color: 0xff001e, fog: false })),
+            gHead: keep(new T.SphereGeometry(.13, 14, 12)),
+            gEye: keep(new T.SphereGeometry(.014, 6, 5)),
+            gNeck: keep(new T.CylinderGeometry(.026, .034, .24, 8)),
+            gHair: keep(new T.CylinderGeometry(.17, .33, 1.15, 22, 1, true)),
+            gLock: keep(new T.CylinderGeometry(.012, .003, .55, 4)),
+            gStrip: keep(new T.PlaneGeometry(.11, .45)),
+            gUp: keep(new T.CylinderGeometry(.022, .017, .4, 6)),
+            gFore: keep(new T.CylinderGeometry(.017, .012, .42, 6)),
+            gPalm: keep(new T.BoxGeometry(.05, .08, .012)),
+            gFing: keep(new T.CylinderGeometry(.006, .005, .075, 5)),
+            gClaw: keep(new T.ConeGeometry(.009, .16, 5))
+          };
+          GH.gClaw.rotateX(Math.PI);
+          GH.gClaw.translate(0, -.055, 0);
+          return GH;
+        }
+
+        function mkGhost() {
+          const Q = ghParts();
+          const g = new T.Group();
+          const m = new T.Group();
+          const bd = new T.Group();
+          const up = new T.Group();
+          const u = g.userData;
+          g.add(m);
+          m.add(bd);
+          bd.add(up);
+
+          const cloakGeo = new T.LatheGeometry([
+            new T.Vector2(0, 1.48),
+            new T.Vector2(.105, 1.44),
+            new T.Vector2(.15, 1.27),
+            new T.Vector2(.18, .98),
+            new T.Vector2(.23, .66),
+            new T.Vector2(.31, .30),
+            new T.Vector2(.39, .035)
+          ].map(p => new T.Vector2(p[0], p[1])), 32);
+          const cloakMat = keep(new T.MeshStandardMaterial({
+            color: 0x111318,
+            emissive: 0x08090d,
+            emissiveIntensity: .42,
+            roughness: .96,
+            metalness: 0,
+            side: T.DoubleSide
+          }));
+          const cloak = new T.Mesh(cloakGeo, cloakMat);
+          cloak.position.y = -.01;
+          bd.add(cloak);
+
+          const hemMat = keep(new T.MeshStandardMaterial({
+            color: 0x0b0c10,
+            emissive: 0x050609,
+            emissiveIntensity: .25,
+            roughness: 1,
+            side: T.DoubleSide
+          }));
+          for (let i = 0; i < 9; i++) {
+            const a = i / 9 * Math.PI * 2;
+            const panel = new T.Mesh(new T.ConeGeometry(.12, .48, 5, 1, true), hemMat);
+            panel.position.set(Math.sin(a) * .25, .12, Math.cos(a) * .25);
+            panel.rotation.z = (Math.random() - .5) * .12;
+            panel.rotation.y = a;
+            bd.add(panel);
+          }
+
+          const neck = new T.Mesh(Q.gNeck, Q.skin);
+          neck.position.y = 1.43;
+          bd.add(neck);
+          up.position.y = 1.49;
+
+          const faceMat = keep(new T.MeshStandardMaterial({ color: 0xd9d8d1, roughness: .92, metalness: 0 }));
+          const head = new T.Mesh(new T.SphereGeometry(.155, 24, 20), faceMat);
+          head.position.set(0, .15, 0);
+          head.scale.set(.92, 1.32, .82);
+          up.add(head);
+
+          const socketMat = keep(new T.MeshBasicMaterial({ color: 0x020203 }));
+          const socketGeo = keep(new T.SphereGeometry(.052, 14, 10));
+          const e1 = new T.Mesh(socketGeo, socketMat);
+          const e2 = new T.Mesh(socketGeo, socketMat);
+          e1.position.set(-.064, .205, .112);
+          e2.position.set(.064, .205, .112);
+          e1.scale.set(1, 1.35, .42);
+          e2.scale.copy(e1.scale);
+          up.add(e1, e2);
+
+          const mouthPivot = new T.Group();
+          mouthPivot.position.set(0, .035, .112);
+          up.add(mouthPivot);
+
+          const mouth = new T.Mesh(new T.SphereGeometry(1, 18, 14), socketMat);
+          mouth.position.set(0, -.01, .004);
+          mouth.scale.set(.068, .075, .032);
+          mouthPivot.add(mouth);
+
+          const jawMesh = new T.Mesh(
+            new T.SphereGeometry(.095, 14, 10),
+            faceMat
+          );
+          jawMesh.position.set(0, -.045, -.015);
+          jawMesh.scale.set(.74, .75, .72);
+          mouthPivot.add(jawMesh);
+
+          const toothMat = keep(new T.MeshStandardMaterial({ color: 0xd8d4c8, roughness: .8 }));
+          const upperTeeth = [];
+          const lowerTeeth = [];
+          for (let row = 0; row < 2; row++) {
+            for (let j = 0; j < 5; j++) {
+              const tooth = new T.Mesh(new T.BoxGeometry(.017, .028, .012), toothMat);
+              tooth.position.set((j - 2) * .024, (row === 0 ? .058 : -.068), .028);
+              tooth.rotation.z = (j - 2) * -.06;
+              mouthPivot.add(tooth);
+              if (row === 0) upperTeeth.push(tooth);
+              else lowerTeeth.push(tooth);
+            }
+          }
+
+          const crackMat = keep(new T.MeshBasicMaterial({ color: 0x66645e }));
+          const crackPaths = [
+            [[.018, .34, .105], [.004, .29, .12], [.02, .25, .125], [-.005, .21, .13]],
+            [[-.105, .16, .075], [-.075, .13, .115], [-.09, .09, .12]],
+            [[.105, .14, .075], [.08, .11, .115], [.095, .075, .12]]
+          ];
+          for (const path of crackPaths) {
+            const curve = new T.CatmullRomCurve3(path.map(v => new T.Vector3(...v)));
+            up.add(new T.Mesh(new T.TubeGeometry(curve, 10, .003, 4, false), crackMat));
+          }
+
+          const hairMat = keep(new T.MeshStandardMaterial({ color: 0x020304, roughness: 1, side: T.DoubleSide }));
+          const cap = new T.Mesh(new T.SphereGeometry(.17, 18, 14, 0, Math.PI * 2, 0, Math.PI * .62), hairMat);
+          cap.position.set(0, .235, -.005);
+          cap.scale.set(1.02, 1.18, .98);
+          up.add(cap);
+
+          const locks = [];
+          for (let k = 0; k < 18; k++) {
+            const side = k < 9 ? -1 : 1;
+            const idx = k % 9;
+            const spread = (idx - 4) * .018;
+            const strand = new T.Mesh(new T.CylinderGeometry(.009, .004, 1.28 + (idx % 4) * .08, 5), hairMat);
+            strand.position.set(side * (.105 + Math.abs(spread) * .35), -.62 - (idx % 3) * .035, -.005 + spread);
+            strand.userData.b = side * (.10 + idx * .018);
+            strand.rotation.z = strand.userData.b;
+            strand.rotation.x = (idx - 4) * .018;
+            up.add(strand);
+            locks.push(strand);
+          }
+
+          const fing = [];
+          const arms = [];
+          const fores = [];
+          const hands = [];
+          for (const side of [-1, 1]) {
+            const arm = new T.Group();
+            arm.position.set(side * .16, 1.25, 0);
+            arm.rotation.z = side * .06;
+            const upper = new T.Mesh(Q.gUp, Q.skin);
+            upper.position.y = -.2;
+            arm.add(upper);
+
+            const fore = new T.Group();
+            fore.position.y = -.4;
+            fore.rotation.x = -.18;
+            arm.add(fore);
+
+            const lower = new T.Mesh(Q.gFore, Q.skin);
+            lower.position.y = -.21;
+            fore.add(lower);
+
+            const hand = new T.Group();
+            hand.position.y = -.43;
+            fore.add(hand);
+
+            const palm = new T.Mesh(Q.gPalm, Q.skin);
+            palm.position.y = -.04;
+            hand.add(palm);
+
+            for (let f = 0; f < 5; f++) {
+              const finger = new T.Group();
+              finger.position.set((f - 2) * .011, -.08, 0);
+              finger.rotation.z = (f - 2) * .09;
+              const segment = new T.Mesh(Q.gFing, Q.skin);
+              segment.position.y = -.0375;
+              finger.add(segment);
+              const claw = new T.Mesh(Q.gClaw, Q.nail);
+              claw.position.y = -.075;
+              finger.add(claw);
+              hand.add(finger);
+              fing.push(finger);
+            }
+            bd.add(arm);
+            arms.push(arm);
+            fores.push(fore);
+            hands.push(hand);
+          }
+
+          const eyeGlowMat = new T.SpriteMaterial({
+            map: GLOW,
+            color: 0xff001e,
+            blending: T.AdditiveBlending,
+            transparent: true,
+            depthWrite: false,
+            fog: false,
+            opacity: .95
+          });
+          const eyeGlows = [];
+          const pupils = [];
+          const pupilMat = keep(new T.MeshBasicMaterial({ color: 0xff2238, fog: false }));
+          const pupilGeo = keep(new T.SphereGeometry(.016, 8, 6));
+          for (const x of [-.064, .064]) {
+            const pupil = new T.Mesh(pupilGeo, pupilMat);
+            pupil.position.set(x, .205, .134);
+            up.add(pupil);
+            pupils.push(pupil);
+            const halo = new T.Sprite(eyeGlowMat.clone());
+            halo.position.set(x, .205, .145);
+            halo.scale.set(.34, .28, 1);
+            up.add(halo);
+            eyeGlows.push(halo);
+          }
+
+          const eyeLight = new T.PointLight(0xff001e, 2.4, 3.8, 1.7);
+          eyeLight.position.set(0, .205, .23);
+          up.add(eyeLight);
+
+          const gl = new T.Sprite(new T.SpriteMaterial({
+            map: GLOW,
+            blending: T.AdditiveBlending,
+            transparent: true,
+            depthWrite: false,
+            fog: false,
+            opacity: .22
+          }));
+          gl.scale.set(.18, .1, 1);
+          gl.position.set(0, .19, .15);
+          up.add(gl);
+
+          const rl = new T.PointLight(0x160000, .35, 4);
+          rl.position.set(0, 1.55, .1);
+          m.add(rl);
+
+          const strips = [];
+          Object.assign(u, {
+            m, bd, up, gl,
+            mouthPivot, mouth, jawMesh, upperTeeth, lowerTeeth,
+            eyes: [e1, e2],
+            pupils,
+            eyeGlows,
+            eyeLight,
+            arms,
+            fores,
+            hands,
+            fing,
+            locks,
+            strips,
+            rl,
+            ph: Math.random() * 6.28,
+            dir: null,
+            tg: null,
+            off: 0,
+            tilt: .18,
+            lt: 2,
+            look: false,
+            animState: 'IDLE',
+            mouthOpen: 0,
+            gesturePhase: 0,
+            homeX: 0,
+            homeZ: 0,
+            disturbState: null,
+            disturbTimer: 0,
+            disturbCooldown: 4 + Math.random() * 5,
+            attackCooldown: 0
+          });
+          return g;
+        }
+
+        function setGhostArchetype(g, variant) {
+          const u = g.userData;
+          u.variant = variant;
+          const darkMat = keep(new T.MeshStandardMaterial({
+            color: 0x010203,
+            roughness: 1,
+            transparent: true,
+            opacity: .78,
+            side: T.DoubleSide
+          }));
+          if (variant === 1) {
+            g.scale.set(1.12, .92, 1.08);
+            u.bd.rotation.z = .28;
+            for (let i = 0; i < 6; i++) {
+              const strand = new T.Mesh(new T.CylinderGeometry(.012, .003, 1.55 + (i % 3) * .12, 5), u.locks[0].material);
+              strand.position.set((i - 2.5) * .07, -.73, .02);
+              strand.rotation.z = (i - 2.5) * .07;
+              strand.userData.b = (i - 2.5) * .07;
+              u.up.add(strand);
+              u.locks.push(strand);
+            }
+          } else if (variant === 2) {
+            g.scale.set(.88, 1.28, .92);
+            const crownMat = keep(new T.MeshStandardMaterial({ color: 0x171719, roughness: 1 }));
+            for (let i = 0; i < 9; i++) {
+              const a = i / 9 * Math.PI * 2;
+              const spike = new T.Mesh(new T.ConeGeometry(.035, .34 + (i % 3) * .08, 5), crownMat);
+              spike.position.set(Math.cos(a) * .13, .42, Math.sin(a) * .12);
+              spike.rotation.z = Math.cos(a) * .45;
+              spike.rotation.x = Math.sin(a) * .45;
+              u.up.add(spike);
+            }
+          } else if (variant === 3) {
+            g.scale.set(1.06, 1.08, .94);
+            u.bd.rotation.x = .22;
+            const chainMat = keep(new T.MeshStandardMaterial({ color: 0x34383b, metalness: .65, roughness: .5 }));
+            for (const side of [-1, 1]) {
+              const chain = new T.Group();
+              for (let j = 0; j < 7; j++) {
+                const link = new T.Mesh(new T.TorusGeometry(.045, .009, 5, 8), chainMat);
+                link.position.y = -j * .13;
+                link.rotation.x = j % 2 ? Math.PI / 2 : 0;
+                chain.add(link);
+              }
+              chain.position.set(side * .27, .95, .02);
+              u.bd.add(chain);
+              u.strips.push(chain);
+            }
+          } else if (variant >= 4) {
+            g.scale.set(1.18, 1.12, 1.08);
+            for (const side of [-1, 1]) {
+              const shadow = new T.Mesh(new T.ConeGeometry(.31, 1.65, 9, 1, true), darkMat);
+              shadow.position.set(side * .34, .77, -.16);
+              shadow.rotation.z = side * .16;
+              u.m.add(shadow);
+              u.strips.push(shadow);
+            }
+          }
+          u.variant = variant;
+        }
+
+        function animGhost(g, u, mv, fz, t, dt) {
+          // Determine explicit animation state from game phase and ghost behavior
+          let st = u.animState || 'IDLE';
+          if (state === 'dead' && st === 'DEATH_ATTACK') {
+            st = 'DEATH_ATTACK';
+          } else if (u.disturbState === 'FACE_JUMPSCARE') {
+            st = 'FACE_JUMPSCARE';
+          } else if (u.disturbState === 'KNOCKBACK_APPROACH' || u.disturbState === 'KNOCKBACK_STRIKE') {
+            st = u.disturbState === 'KNOCKBACK_STRIKE' ? 'KNOCKBACK_ATTACK' : 'AGGRESSIVE_APPROACH';
+          } else if (u.disturbState === 'SUDDEN_APPEAR') {
+            st = 'SUDDEN_APPEARANCE';
+          } else if (fz) {
+            st = 'FROZEN_WATCHED';
+          } else if (hasKey) {
+            st = 'AGGRESSIVE_APPROACH';
+          } else if (mv && u.mode !== 's') {
+            st = 'STALKING';
+          } else {
+            st = 'IDLE';
+          }
+          u.animState = st;
+
+          const ch = (st === 'AGGRESSIVE_APPROACH' || st === 'KNOCKBACK_ATTACK' || st === 'DEATH_ATTACK');
+          const screaming = (st === 'FACE_JUMPSCARE' || st === 'DEATH_ATTACK' || st === 'SCREAMING');
+          const k = Math.min(1, dt * (fz ? 9.5 : screaming ? 18 : 9));
+
+          if (fz) {
+            u.frozenTime = (u.frozenTime || 0) + dt;
+          } else {
+            u.frozenTime = 0;
+          }
+
+          const floatAmp = fz ? 0.0025 : screaming ? 0.015 : mv ? 0.038 : 0.014;
+          const floatSpd = fz ? 1.1 : ch ? 7.5 : 2.1;
+          g.position.y = .05 + Math.sin(t * floatSpd + u.ph) * floatAmp;
+
+          let sw = 0, lean = .1;
+          if (st === 'FROZEN_WATCHED') {
+            u.gesturePhase = (u.gesturePhase || 0) + dt;
+            sw = Math.sin(u.gesturePhase * 1.1 + u.ph) * .045 + Math.sin(t * 28) * .006;
+            lean = .14 + Math.sin(u.gesturePhase * .75) * .05;
+          } else if (st === 'FACE_JUMPSCARE' || st === 'DEATH_ATTACK') {
+            sw = Math.sin(t * 28) * .08;
+            lean = .26;
+          } else if (st === 'KNOCKBACK_ATTACK') {
+            sw = -.18;
+            lean = .42;
+          } else if (ch) {
+            sw = Math.sin(t * 10 + u.ph) * .06;
+            lean = .32 + Math.sin(t * 14 + u.ph) * .035;
+          } else if (st === 'STALKING') {
+            sw = Math.sin(t * 3.4 + u.ph) * .07;
+            lean = .16;
+          } else {
+            sw = Math.sin(t * 1.1 + u.ph) * .025;
+            lean = .1;
+          }
+
+          const variantLean = u.variant === 1 ? .18 : u.variant === 3 ? .12 : 0;
+          u.bd.rotation.z += (sw + variantLean - u.bd.rotation.z) * k;
+          u.bd.rotation.x += (lean + (u.variant === 3 ? .16 : 0) - u.bd.rotation.x) * k;
+          u.bd.position.x = (ch || screaming)
+            ? (Math.random() - .5) * .045
+            : fz
+              ? Math.sin(t * 34) * .005
+              : u.bd.position.x * .82;
+
+          let hz = .18, hy = 0, hx = 0;
+          const ang = Math.atan2(P.x - g.position.x, P.z - g.position.z) - g.rotation.y;
+          const da = Math.max(-1.35, Math.min(1.35, Math.atan2(Math.sin(ang), Math.cos(ang))));
+
+          if (st === 'FROZEN_WATCHED') {
+            u.tilt = Math.min(.95, u.tilt + dt * 1.6);
+            hz = .48 + Math.sin(t * 1.3 + u.ph) * .26 * u.tilt;
+            hy = da;
+            hx = .11 + Math.sin(t * 1.5) * .05;
+          } else if (screaming) {
+            hz = Math.sin(t * 24) * .22;
+            hy = da * .95;
+            hx = -.14;
+          } else {
+            u.tilt = Math.max(.15, u.tilt - dt * .8);
+            u.lt -= dt;
+            if (u.lt <= 0) {
+              u.lt = 1.2 + Math.random() * 3;
+              u.look = !u.look && !hasKey;
+            }
+            if (ch) {
+              hz = .22 + Math.sin(t * 20 + u.ph) * .16;
+              hy = da * .75 + Math.sin(t * 11) * .15;
+              hx = .18;
+            } else if (u.look) {
+              hz = .38;
+              hy = da;
+              hx = .05;
+            } else if (st === 'IDLE') {
+              hz = .18 + Math.sin(t * .9 + u.ph) * .14;
+              hy = Math.sin(t * .6 + u.ph) * .45;
+            } else {
+              hz = .18 + Math.sin(t * 2 + u.ph) * .06;
+              hy = Math.sin(t * 1.7) * .12;
+            }
+          }
+
+          const hk = Math.min(1, dt * (fz ? 15 : screaming ? 18 : 8));
+          u.up.rotation.z += (hz - u.up.rotation.z) * hk;
+          u.up.rotation.y += (hy - u.up.rotation.y) * hk;
+          u.up.rotation.x += (hx - u.up.rotation.x) * hk;
+
+          let targetMouth = .08;
+          if (screaming) {
+            targetMouth = 1.0;
+          } else if (st === 'FROZEN_WATCHED') {
+            targetMouth = .76 + .22 * (0.5 + 0.5 * Math.sin(t * 2.2 + u.ph));
+          } else if (ch) {
+            targetMouth = .46 + Math.sin(t * 15) * .14;
+          } else if (st === 'SUDDEN_APPEARANCE') {
+            targetMouth = .65;
+          }
+          u.mouthOpen = (u.mouthOpen || 0) + (targetMouth - (u.mouthOpen || 0)) * Math.min(1, dt * (fz ? 14 : screaming ? 22 : 6));
+          if (u.mouthPivot && u.mouth) {
+            const mo = u.mouthOpen;
+            u.mouth.scale.set(.068 + mo * .034, .062 + mo * .145, .032 + mo * .022);
+            u.mouth.position.y = -.008 - mo * .052;
+            if (u.jawMesh) {
+              u.jawMesh.position.y = -.042 - mo * .098;
+              u.jawMesh.rotation.x = mo * .48;
+            }
+            if (u.lowerTeeth) {
+              for (let j = 0; j < u.lowerTeeth.length; j++) {
+                u.lowerTeeth[j].position.y = -.064 - mo * .108;
+              }
+            }
+          }
+
+          const sp = ch ? 16 : mv ? 4 : 1.2;
+          const amp = fz ? .035 : ch ? .3 : mv ? .14 : .04;
+          for (let i = 0; i < 2; i++) {
+            const side = i === 0 ? -1 : 1;
+            const p = u.arms[i];
+            const fore = u.fores && u.fores[i];
+            const hand = u.hands && u.hands[i];
+            let baseX = -.05;
+            let baseZ = side * .06;
+            let foreX = -.18;
+            if (st === 'FROZEN_WATCHED') {
+              const raise = 0.5 + 0.5 * Math.sin(t * 1.4 + i * 1.6);
+              baseX = -.78 - raise * .38;
+              baseZ = side * (.24 + raise * .16);
+              foreX = -.34 - raise * .22;
+            } else if (st === 'FACE_JUMPSCARE' || st === 'DEATH_ATTACK') {
+              baseX = -1.18 + Math.sin(t * 26 + i) * .12;
+              baseZ = side * .26;
+              foreX = -.35;
+            } else if (st === 'KNOCKBACK_ATTACK') {
+              baseX = i === 1 ? -1.35 : -.45;
+              baseZ = side * .22;
+              foreX = -.2;
+            } else if (ch) {
+              baseX = -.62;
+              baseZ = side * .12;
+              foreX = -.28;
+            }
+            p.rotation.x += ((baseX + Math.sin(t * sp + i * 3 + u.ph) * amp) - p.rotation.x) * k;
+            p.rotation.z += (baseZ - p.rotation.z) * k;
+            if (fore) fore.rotation.x += (foreX - fore.rotation.x) * k;
+            if (hand) hand.rotation.z = Math.sin(t * (fz ? 2.4 : 8) + i) * (fz ? .18 : .12);
+          }
+
+          for (let i = 0; i < u.fing.length; i++) {
+            const f = u.fing[i];
+            const tg = (screaming || ch)
+              ? -.06 + Math.sin(t * 20 + i) * .14
+              : (fz ? .08 + Math.sin(t * 3.8 + i * .9) * .16 : -.45 + Math.sin(t * 2 + i) * .1);
+            f.rotation.x += (tg - f.rotation.x) * k;
+          }
+
+          const hs = screaming ? 12 : ch ? 6 : 1.8;
+          const ha = (screaming ? .28 : ch ? .2 : .07) * (fz ? .22 : 1);
+          for (let i = 0; i < u.locks.length; i++) {
+            const l = u.locks[i];
+            l.rotation.z = l.userData.b + Math.sin(t * hs + i) * ha;
+            l.rotation.x = Math.sin(t * hs * .8 + i * 2) * ha * .5;
+          }
+          for (let i = 0; i < u.strips.length; i++) {
+            const item = u.strips[i];
+            if (item.isObject3D) {
+              item.rotation.x = Math.sin(t * (ch ? 7 : 2) + i) * (ch ? .4 : .15) * (fz ? .18 : 1);
+            }
+          }
+
+          const pulse = 0.5 + 0.5 * Math.sin(t * 9 + u.ph);
+          const es = screaming ? 2.4 : fz ? (2.15 + pulse * .25) : ch ? 2.0 : 1.7;
+          u.eyes[0].scale.setScalar(es);
+          u.eyes[1].scale.setScalar(es);
+          if (u.pupils) {
+            const ps = screaming ? 1.55 : fz ? (1.65 + pulse * .2) : ch ? 1.3 : 1.2;
+            u.pupils[0].scale.setScalar(ps);
+            u.pupils[1].scale.setScalar(ps);
+          }
+          u.gl.material.opacity = screaming ? .88 : fz ? (.85 + pulse * .15) : ch ? .65 : .45;
+          if (u.eyeGlows) {
+            for (const glow of u.eyeGlows) {
+              glow.material.opacity = screaming ? 1 : fz ? 1 : ch ? .92 : .78;
+              const gw = screaming ? .56 : fz ? (.54 + pulse * .08) : ch ? .44 : .32;
+              const gh = screaming ? .44 : fz ? (.42 + pulse * .06) : ch ? .35 : .26;
+              glow.scale.set(gw, gh, 1);
+            }
+            u.eyeLight.intensity = screaming ? 4.2 : fz ? (4.4 + pulse * .8) : ch ? 2.8 : 2.1;
+            u.eyeLight.distance = fz ? 5.2 : 3.8;
+          }
+          u.rl.intensity = (fz ? 1.35 : hasKey ? .85 : .45) + Math.random() * .15;
+        }
+
+        /* ---------- Lantern & Audio FX ---------- */
+        function lampFx(dt) {
+          lfCool -= dt;
+          lfNext -= dt;
+          const danger = hasKey ? Math.max(0, 1 - lastNear / 9) : Math.max(0, 1 - lastNear / 5) * .4;
+          if (lfOut > 0) {
+            lfOut -= dt;
+            return .02;
+          }
+          if (lfNext <= 0 || (danger > .55 && lfCool <= 0)) {
+            lfOut = .35 + Math.random() * .25;
+            lfNext = 20 + Math.random() * 25;
+            lfCool = 9;
+            if (AC) {
+              tone(65, 32, .55, 'sine', .5);
+              noise(.25, .12, 250);
+            }
+            return .02;
+          }
+          let m = 1;
+          if (danger > .15 && Math.random() < .1 + danger * .35) {
+            m = .15 + Math.random() * .4;
+          }
+          return m;
+        }
+
+        function breath(pan, v) {
+          if (!AC) return;
+          const t = AC.currentTime;
+          const s = AC.createBufferSource();
+          const f = AC.createBiquadFilter();
+          const g = AC.createGain();
+          s.buffer = nbuf;
+          s.loop = true;
+          f.type = 'bandpass';
+          f.frequency.value = 700;
+          f.Q.value = .8;
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(v, t + .7);
+          g.gain.linearRampToValueAtTime(v * .2, t + 1);
+          g.gain.linearRampToValueAtTime(v * .8, t + 1.7);
+          g.gain.linearRampToValueAtTime(0, t + 2.5);
+          s.connect(f);
+          f.connect(g);
+          out(g, pan);
+          s.start(t);
+          s.stop(t + 2.6);
+        }
+
+        /* ---------- Exit Door & Ambience ---------- */
+        function mkDoor() {
+          const d = new T.Group();
+          const u = d.userData;
+          const dw = 1.3;
+          const dh = 2.3;
+          const fm = new T.MeshStandardMaterial({ color: 0x2a1b10, roughness: .9 });
+          const lm = new T.MeshStandardMaterial({ map: WOOD, roughness: .85 });
+          const mm = new T.MeshStandardMaterial({ color: 0x6b5a3a, metalness: .7, roughness: .4 });
+
+          const L = new T.Mesh(new T.BoxGeometry(.18, dh + .18, .26), fm);
+          L.position.set(-(dw / 2 + .09), (dh + .18) / 2, .13);
+          const Rr = L.clone();
+          Rr.position.x = dw / 2 + .09;
+          const Tp = new T.Mesh(new T.BoxGeometry(dw + .36, .18, .26), fm);
+          Tp.position.set(0, dh + .09, .13);
+          d.add(L, Rr, Tp);
+
+          const light = new T.Mesh(new T.PlaneGeometry(dw, dh), new T.MeshBasicMaterial({ color: 0xfff0c8, fog: false }));
+          light.position.set(0, dh / 2, .02);
+          light.visible = false;
+          d.add(light);
+
+          const halo = new T.Sprite(new T.SpriteMaterial({
+            map: GLOWO,
+            blending: T.AdditiveBlending,
+            transparent: true,
+            depthWrite: false,
+            fog: false,
+            opacity: 0
+          }));
+          halo.scale.set(3.4, 3.4, 1);
+          halo.position.set(0, 1.2, .4);
+          halo.visible = false;
+          d.add(halo);
+
+          const pivot = new T.Group();
+          pivot.position.set(-dw / 2, 0, .12);
+          d.add(pivot);
+
+          const leaf = new T.Mesh(new T.BoxGeometry(dw - .02, dh - .02, .09), lm);
+          leaf.position.set(dw / 2, dh / 2, 0);
+          pivot.add(leaf);
+
+          const hd = new T.Mesh(new T.SphereGeometry(.05, 10, 8), mm);
+          hd.position.set(dw - .15, 1.1, .09);
+          pivot.add(hd);
+
+          const hd2 = hd.clone();
+          hd2.position.z = -.09;
+          pivot.add(hd2);
+
+          const pl = new T.Mesh(new T.BoxGeometry(.08, .2, .015), mm);
+          pl.position.set(dw - .15, 1.1, .047);
+          pivot.add(pl);
+
+          for (const y of [.35, 1.15, 1.95]) {
+            const h = new T.Mesh(new T.CylinderGeometry(.03, .03, .14, 8), mm);
+            h.position.set(.02, y, .05);
+            pivot.add(h);
+          }
+
+          const strip = new T.Mesh(new T.PlaneGeometry(dw, .03), new T.MeshBasicMaterial({ color: 0x6a5030, fog: false }));
+          strip.position.set(0, .015, .19);
+          d.add(strip);
+
+          Object.assign(u, { pivot, light, halo, strip, open: 0, opening: false, snd: false });
+          return d;
+        }
+
+        function updDoor(dt) {
+          const u = door.userData;
+          if (hasKey && !u.opening && Math.abs(P.x - door.position.x) < 4 && Math.abs(P.z - door.position.z) < 3) {
+            u.opening = true;
+            if (AC && !u.snd) {
+              u.snd = true;
+              sfxCreak();
+            }
+          }
+          if (u.opening && u.open < 1) {
+            u.open = Math.min(1, u.open + dt / 2.4);
+            u.pivot.rotation.y = -1.75 * u.open;
+            u.halo.visible = true;
+            if (u.back) u.back.visible = true;
+            if (u.open > .85) doorBlock = false;
+            u.halo.material.opacity = u.open * .8;
+          }
+        }
+
+        function sfxCreak() {
+          if (!AC) return;
+          const t = AC.currentTime;
+          const s = AC.createBufferSource();
+          const f = AC.createBiquadFilter();
+          const g = AC.createGain();
+          s.buffer = nbuf;
+          s.loop = true;
+          f.type = 'bandpass';
+          f.Q.value = 7;
+          f.frequency.setValueAtTime(160, t);
+          f.frequency.linearRampToValueAtTime(420, t + 1.5);
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(.18, t + .3);
+          g.gain.linearRampToValueAtTime(.05, t + 1.2);
+          g.gain.linearRampToValueAtTime(0, t + 1.6);
+          s.connect(f);
+          f.connect(g);
+          out(g, 0);
+          s.start(t);
+          s.stop(t + 1.7);
+          setTimeout(() => {
+            tone(90, 40, .35, 'sine', .3);
+            noise(.2, .1, 300);
+          }, 1500);
+        }
+
+        function sfxUnlock() {
+          tone(1200, 800, .07, 'triangle', .12);
+          setTimeout(() => tone(700, 500, .1, 'triangle', .12), 130);
+        }
+
+        function ambient2() {
+          const r = Math.random();
+          const pan = Math.random() * 1.6 - .8;
+          if (r < .22) {
+            for (const [f, v] of [[196, .07], [392, .04], [587, .025], [738, .015]]) {
+              tone(f, f * .995, 3.2, 'sine', v, pan);
+            }
+          } else if (r < .42) {
+            const nt = [392, 466, 523, 622, 784];
+            const seq = [0, 2, 1, 3, 2, 4, 3, 1, 0];
+            seq.forEach((n, k) => setTimeout(() => {
+              tone(nt[n], nt[n] * .998, .9, 'sine', .035, pan);
+              tone(nt[n] * 2, nt[n] * 2, .5, 'sine', .012, pan);
+            }, k * 430));
+          } else if (r < .6) {
+            const t = AC.currentTime;
+            const s = AC.createBufferSource();
+            const f = AC.createBiquadFilter();
+            const g = AC.createGain();
+            s.buffer = nbuf;
+            s.loop = true;
+            f.type = 'lowpass';
+            f.frequency.value = 180;
+            g.gain.setValueAtTime(0, t);
+            g.gain.linearRampToValueAtTime(.35, t + .5);
+            g.gain.linearRampToValueAtTime(.12, t + 1.3);
+            g.gain.linearRampToValueAtTime(.2, t + 1.9);
+            g.gain.linearRampToValueAtTime(0, t + 4);
+            s.connect(f);
+            f.connect(g);
+            out(g, pan);
+            s.start(t);
+            s.stop(t + 4.1);
+          } else if (r < .78) {
+            noise(.5, .1, 3500, 'highpass', pan);
+            setTimeout(() => noise(.25, .06, 4500, 'highpass', pan), 260);
+            setTimeout(() => tone(150, 70, .2, 'sine', .15, pan), 120);
+          } else {
+            const t = AC.currentTime;
+            const s = AC.createBufferSource();
+            const f = AC.createBiquadFilter();
+            const g = AC.createGain();
+            s.buffer = nbuf;
+            s.loop = true;
+            f.type = 'bandpass';
+            f.Q.value = 8;
+            f.frequency.setValueAtTime(150, t);
+            f.frequency.linearRampToValueAtTime(380, t + 1.6);
+            g.gain.setValueAtTime(0, t);
+            g.gain.linearRampToValueAtTime(.07, t + .4);
+            g.gain.linearRampToValueAtTime(0, t + 1.8);
+            s.connect(f);
+            f.connect(g);
+            out(g, pan);
+            s.start(t);
+            s.stop(t + 1.9);
+          }
+        }
+
+        /* ---------- Apparitions, Bugs, Moths & Turn Scares ---------- */
+        const pdAt = (x, y) => pd && pd[y] && pd[y][x] >= 0 ? pd[y][x] : 99;
+        const TH = () => lvl === 0 ? [2, 3, 5] : lvl === 1 ? [3, 4, 6] : [3, 5, 7];
+        let wch = null;
+        let evT = 6;
+        let bugs = [];
+        let trapPull = null;
+        let lastPlayerYaw = 0;
+        let turnScaresLeft = 0;
+        let turnScareCooldown = 0;
+        let turnScareGhost = null;
+
+        function away(g) {
+          const gx = Math.floor(g.position.x / CS);
+          const gz = Math.floor(g.position.z / CS);
+          const cur = pdAt(gx, gz);
+          let bd = null;
+          let bv = cur;
+          for (const d of DIRS) {
+            const X = gx + d[0];
+            const Y = gz + d[1];
+            if (openC(X, Y)) {
+              const v = pdAt(X, Y);
+              if (v > bv && v < 99) {
+                bv = v;
+                bd = d;
+              }
+            }
+          }
+          if (!bd) return false;
+          g.userData.dir = bd;
+          g.userData.tg = [cc(gx + bd[0]), cc(gz + bd[1])];
+          return true;
+        }
+
+        function relocate(g) {
+          const cs = [];
+          for (let y = 1; y < W - 1; y++) {
+            for (let x = 1; x < W - 1; x++) {
+              if (map[y][x] === 0 && pdAt(x, y) < 99) {
+                cs.push([x, y, pdAt(x, y)]);
+              }
+            }
+          }
+          cs.sort((a, b) => b[2] - a[2]);
+          const c = cs[Math.random() * Math.max(1, cs.length * .25) | 0];
+          g.position.x = cc(c[0]);
+          g.position.z = cc(c[1]);
+          g.userData.mode = 'w';
+          g.userData.dir = null;
+          pick(g);
+        }
+
+        function shy(g, dt, dc) {
+          const u = g.userData;
+          const th = TH();
+          u.mode = u.mode || 'w';
+          if (u.mode !== 'f' && dc >= 0 && dc <= th[0]) {
+            u.mode = 'f';
+            if (!away(g)) {
+              relocate(g);
+              return true;
+            }
+          }
+          if (u.mode === 's') {
+            u.wait -= dt;
+            turn(g, Math.atan2(P.x - g.position.x, P.z - g.position.z), dt);
+            if (u.wait <= 0) {
+              u.mode = 'w';
+              pick(g);
+            }
+            return true;
+          }
+          if (u.mode === 'f' && dc >= th[2]) {
+            u.mode = 'w';
+            pick(g);
+          }
+          const dx = u.tg[0] - g.position.x;
+          const dz = u.tg[1] - g.position.z;
+          const h = Math.hypot(dx, dz);
+          turn(g, Math.atan2(dx, dz), dt * (u.mode === 'f' ? 2 : 1));
+          const sp = (u.mode === 'f' ? 5.2 : 2.8 + .15 * lvl) * dt;
+          if (h <= sp + .02) {
+            g.position.x = u.tg[0];
+            g.position.z = u.tg[1];
+            if (u.mode === 'f') {
+              if (!away(g)) relocate(g);
+            } else if (dc >= th[1] && Math.random() < .25) {
+              u.mode = 's';
+              u.wait = 2 + Math.random() * 3;
+            } else {
+              pick(g);
+            }
+          } else {
+            g.position.x += dx / h * sp;
+            g.position.z += dz / h * sp;
+          }
+          return true;
+        }
+
+        function spawnWatcher() {
+          cam.getWorldDirection(fw);
+          const l = Math.hypot(fw.x, fw.z) || 1;
+          const ux = fw.x / l;
+          const uz = fw.z / l;
+          let d = 2;
+          while (d < 40 && !wall(P.x + ux * d, P.z + uz * d)) d += .5;
+          d -= 1.2;
+          if (d < 8) return false;
+          const dd = 8 + Math.random() * (d - 8);
+          const grp = new T.Group();
+          const model = mkGhost();
+          grp.add(model);
+          grp.userData.model = model;
+          grp.userData.modelMixer = null;
+          grp.position.set(P.x + ux * dd, 0, P.z + uz * dd);
+          grp.rotation.y = Math.atan2(P.x - grp.position.x, P.z - grp.position.z);
+          sc.add(grp);
+          wch = { g: grp, t: 0, ux, uz, dash: false, dt: 0 };
+          return true;
+        }
+
+        function triggerBackTurnScare() {
+          if (turnScaresLeft <= 0 || turnScareCooldown > 0 || turnScareGhost || state !== 'play') return;
+          const g = mkGhost();
+          setGhostArchetype(g, Math.min(4, lvl));
+          const fx = -Math.sin(yaw);
+          const fz = -Math.cos(yaw);
+          g.position.set(P.x + fx * 1.35, .02, P.z + fz * 1.35);
+          g.rotation.y = Math.atan2(P.x - g.position.x, P.z - g.position.z);
+          g.scale.multiplyScalar(1.18);
+          sc.add(g);
+          turnScareGhost = { g, time: 0 };
+          turnScaresLeft--;
+          turnScareCooldown = 7 + Math.random() * 5;
+          say('তোমার ঠিক সামনেই সে দাঁড়িয়ে আছে…', 1100);
+          heartbeat(.28);
+        }
+
+        function updateBackTurnScare(dt) {
+          turnScareCooldown = Math.max(0, turnScareCooldown - dt);
+          const delta = Math.atan2(Math.sin(yaw - lastPlayerYaw), Math.cos(yaw - lastPlayerYaw));
+          if (Math.abs(delta) > 1.85) triggerBackTurnScare();
+          lastPlayerYaw = yaw;
+          if (turnScareGhost) {
+            const q = turnScareGhost;
+            q.time += dt;
+            if (q.g.userData && q.g.userData.m) {
+              animGhost(q.g, q.g.userData, 1, false, q.time * 4, dt);
+            }
+            q.g.position.y = .02 + Math.sin(q.time * 22) * .025;
+            if (q.time > .72) {
+              sc.remove(q.g);
+              turnScareGhost = null;
+            }
+          }
+        }
+
+        function updWatcher(dt) {
+          if (!wch) return;
+          const w = wch;
+          w.t += dt;
+          if (w.g.userData.modelMixer) w.g.userData.modelMixer.update(dt);
+          const d = Math.hypot(P.x - w.g.position.x, P.z - w.g.position.z);
+          w.g.visible = !((w.t % 1.4) < .12);
+          if (!w.dash && (w.t > 2.6 || d < 5.5)) w.dash = true;
+          if (w.dash) {
+            w.dt += dt;
+            w.g.position.x += w.ux * 14 * dt;
+            w.g.position.z += w.uz * 14 * dt;
+            if (wall(w.g.position.x + w.ux * .5, w.g.position.z + w.uz * .5) || w.dt > .7) {
+              sc.remove(w.g);
+              wch = null;
+            }
+          }
+        }
+
+        function mkBugs() {
+          bugs = [];
+          const geo = new T.SphereGeometry(1, 8, 6);
+          const mat = new T.MeshStandardMaterial({ color: 0x2a1608, roughness: .4, metalness: .2 });
+          for (let i = 0; i < 16; i++) {
+            const m = new T.Mesh(geo, mat);
+            m.scale.set(.05, .018, .085);
+            let x, y;
+            do {
+              x = 1 + (Math.random() * (W - 2) | 0);
+              y = 1 + (Math.random() * (W - 2) | 0);
+            } while (map[y][x] !== 0);
+            m.position.set(cc(x) + (Math.random() - .5) * CS * .7, .02, cc(y) + (Math.random() - .5) * CS * .7);
+            m.userData = { a: Math.random() * 6.28, sp: 0, t: Math.random() * 3 };
+            sc.add(m);
+            bugs.push(m);
+          }
+        }
+
+        function updBugs(dt) {
+          for (const b of bugs) {
+            const u = b.userData;
+            u.t -= dt;
+            const d = Math.hypot(b.position.x - P.x, b.position.z - P.z);
+            if (u.t <= 0) {
+              u.t = .4 + Math.random() * 2.2;
+              u.sp = Math.random() < .4 ? 0 : .3 + Math.random() * .4;
+              u.a += Math.random() * 1.6 - .8;
+            }
+            let sp = u.sp;
+            if (d < 1.8) {
+              sp = 2.2;
+              u.a = Math.atan2(b.position.x - P.x, b.position.z - P.z);
+            }
+            if (sp > 0) {
+              const nx = b.position.x + Math.sin(u.a) * sp * dt;
+              const nz = b.position.z + Math.cos(u.a) * sp * dt;
+              if (wall(nx, nz)) {
+                u.a += Math.PI * (.5 + Math.random());
+                u.t = .2;
+              } else {
+                b.position.x = nx;
+                b.position.z = nz;
+              }
+            }
+            b.rotation.y = u.a;
+          }
+        }
+
+        /* ---------- Web Audio & External Audio Cues ---------- */
+        let AC, mix, nbuf, drone, stO1, stO2, stG, hbT = 0, moanT = 8, ambT = 6;
+
+        const ghostBreathAudio = new Audio('https://opengameart.org/sites/default/files/ghostbreath.flac');
+        ghostBreathAudio.loop = true;
+        ghostBreathAudio.preload = 'auto';
+        ghostBreathAudio.volume = 0;
+
+        const horrorScreamAudio = new Audio('https://opengameart.org/sites/default/files/scream_horror1_0.mp3');
+        horrorScreamAudio.preload = 'auto';
+        horrorScreamAudio.volume = .78;
+
+        function startExternalHorrorAudio() {
+          try {
+            ghostBreathAudio.pause();
+            ghostBreathAudio.currentTime = 0;
+            ghostBreathAudio.volume = .035;
+            const p = ghostBreathAudio.play();
+            if (p && p.catch) p.catch(() => {});
+          } catch (e) {}
+        }
+
+        function updateExternalHorrorAudio(distance) {
+          if (!ghostBreathAudio) return;
+          const danger = hasKey ? Math.max(0, 1 - distance / 15) : Math.max(0, 1 - distance / 9) * .3;
+          ghostBreathAudio.volume = Math.max(0, Math.min(.18, .018 + danger * .14));
+        }
+
+        function stopExternalHorrorAudio() {
+          try {
+            ghostBreathAudio.pause();
+            ghostBreathAudio.currentTime = 0;
+          } catch (e) {}
+        }
+
+        function playHorrorScream() {
+          try {
+            horrorScreamAudio.pause();
+            horrorScreamAudio.currentTime = 0;
+            const p = horrorScreamAudio.play();
+            if (p && p.catch) p.catch(() => {});
+          } catch (e) {}
+        }
+
+        function aInit() {
+          if (AC) {
+            if (AC.state === 'suspended') AC.resume().catch(() => {});
+            return;
+          }
+          try {
+            AC = new (window.AudioContext || window.webkitAudioContext)();
+          } catch (e) {
+            return;
+          }
+          mix = AC.createGain();
+          mix.gain.value = .9;
+          mix.connect(AC.destination);
+
+          const rv = AC.createConvolver();
+          const rb = AC.createBuffer(2, AC.sampleRate * 2.4, AC.sampleRate);
+          for (let c = 0; c < 2; c++) {
+            const d = rb.getChannelData(c);
+            for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 2.5);
+          }
+          rv.buffer = rb;
+          const rg = AC.createGain();
+          rg.gain.value = .4;
+          mix.connect(rv);
+          rv.connect(rg);
+          rg.connect(AC.destination);
+
+          nbuf = AC.createBuffer(1, AC.sampleRate, AC.sampleRate);
+          const d = nbuf.getChannelData(0);
+          for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+
+          drone = AC.createGain();
+          drone.gain.value = .05;
+          const lp = AC.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.value = 130;
+          for (const f of [41, 61.5]) {
+            const o = AC.createOscillator();
+            o.type = 'triangle';
+            o.frequency.value = f;
+            o.connect(lp);
+            o.start();
+          }
+          lp.connect(drone);
+          drone.connect(mix);
+
+          stG = AC.createGain();
+          stG.gain.value = 0;
+          const bp = AC.createBiquadFilter();
+          bp.type = 'lowpass';
+          bp.frequency.value = 420;
+          const o3 = AC.createOscillator();
+          o3.type = 'sine';
+          o3.frequency.value = 55.3;
+          o3.connect(bp);
+          o3.start();
+
+          stO1 = AC.createOscillator();
+          stO2 = AC.createOscillator();
+          stO1.type = stO2.type = 'sine';
+          stO1.frequency.value = 110;
+          stO2.frequency.value = 82.4;
+          stO1.connect(bp);
+          stO2.connect(bp);
+          bp.connect(stG);
+          stG.connect(mix);
+          stO1.start();
+          stO2.start();
+        }
+
+        function out(n, pan) {
+          if (pan && AC.createStereoPanner) {
+            const p = AC.createStereoPanner();
+            p.pan.value = Math.max(-1, Math.min(1, pan));
+            n.connect(p);
+            p.connect(mix);
+          } else {
+            n.connect(mix);
+          }
+        }
+
+        function env(g, v, dur, a = .01) {
+          const t = AC.currentTime;
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(v, t + a);
+          g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+        }
+
+        function tone(f0, f1, dur, type, v, pan = 0) {
+          if (!AC) return;
+          const o = AC.createOscillator();
+          const g = AC.createGain();
+          const t = AC.currentTime;
+          o.type = type;
+          o.frequency.setValueAtTime(f0, t);
+          o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+          env(g, v, dur);
+          o.connect(g);
+          out(g, pan);
+          o.start(t);
+          o.stop(t + dur + .05);
+        }
+
+        function noise(dur, v, fq, type = 'lowpass', pan = 0) {
+          if (!AC) return;
+          const s = AC.createBufferSource();
+          const f = AC.createBiquadFilter();
+          const g = AC.createGain();
+          s.buffer = nbuf;
+          f.type = type;
+          f.frequency.value = fq;
+          env(g, v, dur);
+          s.connect(f);
+          f.connect(g);
+          out(g, pan);
+          s.start();
+          s.stop(AC.currentTime + dur + .05);
+        }
+
+        function whisper(pan, v) {
+          noise(1.8, v * .9, 3200, 'bandpass', pan);
+          setTimeout(() => noise(1.2, v * .6, 2400, 'bandpass', pan), 700);
+        }
+
+        function ambient() {
+          if (!AC) return;
+          if (Math.random() < .45) {
+            ambient2();
+            return;
+          }
+          const r = Math.random();
+          const pan = Math.random() * 1.8 - .9;
+          if (r < .2) {
+            const n = 6 + (Math.random() * 6 | 0);
+            let p = pan;
+            for (let i = 0; i < n; i++) {
+              setTimeout(() => {
+                noise(.1, .07, 260, 'lowpass', p);
+                tone(75, 48, .09, 'sine', .05, p);
+                p += (Math.random() - .4) * .05;
+              }, i * (520 + Math.random() * 80));
+            }
+          } else if (r < .35) {
+            const n = 3 + (Math.random() * 3 | 0);
+            for (let i = 0; i < n; i++) {
+              setTimeout(() => tone(1500 + Math.random() * 400, 700, .09, 'sine', .05, pan), i * (700 + Math.random() * 500));
+            }
+          } else if (r < .5) {
+            const n = 4 + (Math.random() * 4 | 0);
+            let p = pan;
+            for (let i = 0; i < n; i++) {
+              setTimeout(() => {
+                noise(.11, .09, 320, 'lowpass', p);
+                tone(85, 52, .1, 'sine', .07, p);
+              }, i * (620 + Math.random() * 120));
+            }
+          } else if (r < .65) {
+            let p = -.8;
+            for (let i = 0; i < 8; i++) {
+              setTimeout(() => {
+                p += .2;
+                noise(.1, .08, 280, 'lowpass', p);
+                tone(80, 50, .1, 'sine', .06, p);
+              }, i * (480 + Math.random() * 60));
+            }
+          } else if (r < .8) {
+            for (let i = 0; i < 3; i++) {
+              setTimeout(() => {
+                tone(120, 50, .18, 'sine', .22, pan);
+                noise(.12, .1, 300, 'lowpass', pan);
+              }, i * 260);
+            }
+          } else if (r < .9) {
+            tone(90, 35, .35, 'sine', .35, pan);
+            noise(.3, .2, 400, 'lowpass', pan);
+          } else {
+            const t = AC.currentTime;
+            const s = AC.createBufferSource();
+            const f = AC.createBiquadFilter();
+            const g = AC.createGain();
+            s.buffer = nbuf;
+            s.loop = true;
+            f.type = 'bandpass';
+            f.Q.value = .7;
+            f.frequency.setValueAtTime(300, t);
+            f.frequency.linearRampToValueAtTime(700, t + 2.5);
+            f.frequency.linearRampToValueAtTime(250, t + 5);
+            g.gain.setValueAtTime(0, t);
+            g.gain.linearRampToValueAtTime(.1, t + 2.2);
+            g.gain.linearRampToValueAtTime(0, t + 5);
+            s.connect(f);
+            f.connect(g);
+            out(g, pan);
+            s.start(t);
+            s.stop(t + 5.2);
+          }
+        }
+
+        function heartbeat(v) {
+          tone(62, 38, .16, 'sine', v);
+          setTimeout(() => tone(58, 36, .18, 'sine', v * .7), 210);
+        }
+
+        function sfxBreak() {
+          tone(130, 32, 1, 'sine', .7);
+          noise(.5, .3, 2500, 'highpass');
+          noise(1, .25, 200);
+        }
+
+        function sfxDoor() {
+          tone(70, 160, 1.3, 'sawtooth', .12);
+          setTimeout(() => {
+            tone(523, 523, 1.4, 'sine', .15);
+            tone(659, 659, 1.4, 'sine', .12);
+          }, 500);
+        }
+
+        function sfxDie() {
+          noise(.9, .5, 2000, 'bandpass');
+          tone(90, 30, 1.2, 'sine', .7);
+          tone(60, 35, 1, 'sine', .5);
+        }
+
+        function sfxGhostTeleport() {
+          if (!AC) return;
+          noise(.28, .22, 1800, 'bandpass');
+          tone(280, 75, .28, 'sawtooth', .16);
+        }
+
+        function sfxGhostAppear() {
+          if (!AC) return;
+          noise(.35, .32, 950, 'bandpass');
+          tone(190, 48, .42, 'sawtooth', .24);
+          tone(440, 210, .25, 'sine', .16);
+        }
+
+        function sfxThrowImpact() {
+          if (!AC) return;
+          noise(.22, .28, 620, 'lowpass');
+          tone(150, 46, .24, 'triangle', .28);
+        }
+
+        function sfxKnockback() {
+          if (!AC) return;
+          noise(.36, .42, 420, 'lowpass');
+          tone(115, 28, .45, 'sine', .55);
+          tone(180, 52, .3, 'sawtooth', .22);
+        }
+
+        function sfxWoodCrack() {
+          if (!AC) return;
+          noise(.14, .34, 2400, 'bandpass');
+          tone(340, 110, .14, 'square', .22);
+          setTimeout(() => {
+            noise(.16, .38, 2800, 'bandpass');
+            tone(290, 90, .16, 'square', .24);
+          }, 150);
+        }
+
+        function sfxDollShatter() {
+          if (!AC) return;
+          noise(.32, .45, 2200, 'bandpass');
+          noise(.45, .32, 520, 'lowpass');
+          tone(220, 48, .42, 'sawtooth', .3);
+          for (let i = 0; i < 4; i++) {
+            setTimeout(() => {
+              noise(.08, .22, 1800 + i * 350, 'bandpass');
+              tone(310 - i * 35, 110, .09, 'triangle', .15);
+            }, 90 + i * 75);
+          }
+        }
+
+        function sfxKeyReveal() {
+          if (!AC) return;
+          tone(784, 784, .16, 'sine', .16);
+          setTimeout(() => tone(1046, 1046, .24, 'sine', .18), 110);
+          setTimeout(() => tone(1318, 1318, .35, 'triangle', .16), 220);
+        }
+
+        /* ---------- World, Maze, Puzzle Rooms & Ghost AI ---------- */
+        let sc, map, W, pd, pc = [-1, -1], gs = [], heart, dollObj = null, door, lamp, lan, hasKey, lvl = 0, state = 'menu', doorMsgT = 0, lastStep = 0;
+        let gamePhaseState = 'SEARCHING_DOLL';
+        let phase2GraceTimer = 0;
+        let keyCollectBusy = false;
+        const activeLevelTimers = new Set();
+        function scheduleLevelTimer(fn, ms) {
+          const id = setTimeout(() => {
+            activeLevelTimers.delete(id);
+            fn();
+          }, ms);
+          activeLevelTimers.add(id);
+          return id;
+        }
+        function clearLevelTimers() {
+          for (const id of activeLevelTimers) clearTimeout(id);
+          activeLevelTimers.clear();
+        }
+        let deathSequence = {
+          active: false,
+          timer: 0,
+          duration: 0.9,
+          ghost: null,
+          title: '',
+          desc: '',
+          btn: '',
+          onConfirm: null
+        };
+        let thrownObjects = [];
+        let woodFragments = [];
+        let playerImpact = {
+          active: false,
+          mode: 'NONE', // 'KNOCKBACK' | 'KNOCKDOWN' | 'RECOVERING'
+          timer: 0,
+          duration: 0,
+          vx: 0,
+          vz: 0,
+          shake: 0,
+          fallPitch: 0,
+          fallRoll: 0,
+          fallHeight: 0,
+          flash: 0
+        };
+        let phase1Event = {
+          active: false,
+          type: null,
+          ghost: null,
+          timer: 0,
+          cooldown: 7,
+          hitApplied: false
+        };
+        let roomCenters = [], puzzleSigils = [], puzzleCount = 0, puzzleNeeded = 0, puzzleReady = true, roomHudIndex = -1;
+        let yaw = 0, pitch = 0, tyaw = 0, tpitch = 0, vx = 0, vz = 0, bob = 0;
+        const P = new T.Vector3();
+        const fw = new T.Vector3();
+        const rt = new T.Vector3();
+
+        function gen(n) {
+          const w = 2 * n + 1;
+          const m = Array.from({ length: w }, () => Array(w).fill(1));
+          const st = [[1, 1]];
+          m[1][1] = 0;
+          while (st.length) {
+            const [x, y] = st[st.length - 1];
+            const d = [[2, 0], [-2, 0], [0, 2], [0, -2]].filter(([a, b]) => {
+              const X = x + a;
+              const Y = y + b;
+              return X > 0 && Y > 0 && X < w - 1 && Y < w - 1 && m[Y][X];
+            });
+            if (!d.length) {
+              st.pop();
+              continue;
+            }
+            const [a, b] = d[Math.random() * d.length | 0];
+            m[y + b / 2][x + a / 2] = 0;
+            m[y + b][x + a] = 0;
+            st.push([x + a, y + b]);
+          }
+          for (let i = 0; i < n * 2; i++) {
+            const x = 1 + (Math.random() * (w - 2) | 0);
+            const y = 1 + (Math.random() * (w - 2) | 0);
+            if (m[y][x] && (x % 2 + y % 2) === 1) m[y][x] = 0;
+          }
+          return m;
+        }
+
+        function bfs(sx, sy) {
+          const d = Array.from({ length: W }, () => Array(W).fill(-1));
+          d[sy][sx] = 0;
+          const q = [[sx, sy]];
+          for (let i = 0; i < q.length; i++) {
+            const [x, y] = q[i];
+            for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+              const X = x + a;
+              const Y = y + b;
+              if (map[Y] && map[Y][X] === 0 && d[Y][X] < 0) {
+                d[Y][X] = d[y][x] + 1;
+                q.push([X, Y]);
+              }
+            }
+          }
+          return d;
+        }
+
+        const cc = c => (c + .5) * CS;
+        function wall(x, z) {
+          const c = Math.floor(x / CS);
+          const r = Math.floor(z / CS);
+          return !map[r] || map[r][c] !== 0;
+        }
+
+        function blockedByMainDoorWall(x, z, r) {
+          const dz = cc(W - 2);
+          const inDoorway = Math.abs(z - dz) < .62;
+          const openEnough = door && door.userData && door.userData.open > .85 && !doorBlock;
+          if (!openEnough && x + r > doorX - .14 && x - r < doorX + .22 && Math.abs(z - dz) < 1.55) return true;
+          if (!inDoorway && x + r > doorX - .14 && x - r < doorX + .22 && Math.abs(z - dz) < CS * .55) return true;
+          const backX = W * CS;
+          if (x + r > backX - .14 && (!openEnough || !inDoorway)) return true;
+          return false;
+        }
+
+        function canMove(x, z, r = .35) {
+          if (wall(x - r, z - r) || wall(x + r, z - r) || wall(x - r, z + r) || wall(x + r, z + r) || hitProp(x, z, r) || blockedByMainDoorWall(x, z, r)) {
+            return false;
+          }
+          return true;
+        }
+
+        const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+        const openC = (x, y) => map[y] && map[y][x] === 0;
+
+        function preparePuzzleRooms(level) {
+          roomCenters = [];
+          puzzleSigils = [];
+          puzzleCount = 0;
+          puzzleNeeded = level >= 1 ? 3 : 0;
+          puzzleReady = level < 1;
+          roomHudIndex = -1;
+          trapPull = null;
+          if (level < 1) return;
+
+          const dist = bfs(1, 1);
+          const candidates = [];
+          for (let y = 2; y < W - 2; y++) {
+            for (let x = 2; x < W - 2; x++) {
+              if (map[y][x] === 0 && dist[y][x] > 3 && !(x >= W - 3 && y >= W - 3)) {
+                candidates.push([x, y, dist[y][x]]);
+              }
+            }
+          }
+
+          const chosen = [];
+          while (chosen.length < 3 && candidates.length) {
+            let best = null;
+            let score = -1;
+            for (const c of candidates) {
+              const sep = chosen.length ? Math.min(...chosen.map(q => Math.hypot(c[0] - q[0], c[1] - q[1]))) : c[2];
+              const v = chosen.length ? sep + c[2] * .06 : c[2];
+              if (v > score) {
+                score = v;
+                best = c;
+              }
+            }
+            if (!best) break;
+            chosen.push(best);
+            candidates.splice(candidates.indexOf(best), 1);
+          }
+
+          const labels = ['পুরনো শয়নকক্ষ', 'রক্তের প্রার্থনাকক্ষ', 'আয়নার ঘর'];
+          const original = map.map(row => row.slice());
+          for (let i = 0; i < chosen.length; i++) {
+            const [x, y] = chosen[i];
+            for (let yy = y - 1; yy <= y + 1; yy++) {
+              for (let xx = x - 1; xx <= x + 1; xx++) {
+                if (xx > 0 && yy > 0 && xx < W - 1 && yy < W - 1) map[yy][xx] = 0;
+              }
+            }
+            roomCenters.push({ x, y, label: labels[i], index: i });
+          }
+
+          puzzleNeeded = roomCenters.length;
+          puzzleReady = puzzleNeeded === 0;
+
+          for (const room of roomCenters) {
+            const sides = DIRS.slice().sort(() => Math.random() - .5);
+            const available = sides.filter(([dx, dy]) => room.x + dx * 2 > 0 && room.y + dy * 2 > 0 && room.x + dx * 2 < W - 1 && room.y + dy * 2 < W - 1);
+            const validCount = Math.min(available.length, Math.random() < .5 ? 2 : 3);
+            const validSet = new Set(available.slice(0, validCount).map(([dx, dy]) => dx + ',' + dy));
+            room.exits = [];
+            for (let j = 0; j < 4; j++) {
+              const [dx, dy] = sides[j];
+              let valid = validSet.has(dx + ',' + dy);
+              const wallX = room.x + dx;
+              const wallY = room.y + dy;
+              if (wallX > 0 && wallY > 0 && wallX < W - 1 && wallY < W - 1) map[wallY][wallX] = 0;
+              if (valid) {
+                const ox = room.x + dx * 2;
+                const oy = room.y + dy * 2;
+                if (ox <= 0 || oy <= 0 || ox >= W - 1 || oy >= W - 1) {
+                  valid = false;
+                } else {
+                  let target = null;
+                  let best = 1e9;
+                  for (let yy = 1; yy < W - 1; yy++) {
+                    for (let xx = 1; xx < W - 1; xx++) {
+                      if (original[yy][xx] === 0 && !(Math.abs(xx - room.x) <= 1 && Math.abs(yy - room.y) <= 1)) {
+                        const d = Math.abs(xx - ox) + Math.abs(yy - oy);
+                        if (d < best) {
+                          best = d;
+                          target = [xx, yy];
+                        }
+                      }
+                    }
+                  }
+                  if (target) {
+                    let cx = ox;
+                    let cy = oy;
+                    map[cy][cx] = 0;
+                    while (cx !== target[0]) {
+                      cx += Math.sign(target[0] - cx);
+                      map[cy][cx] = 0;
+                    }
+                    while (cy !== target[1]) {
+                      cy += Math.sign(target[1] - cy);
+                      map[cy][cx] = 0;
+                    }
+                  } else {
+                    valid = false;
+                  }
+                }
+              }
+              room.exits.push({ dx, dy, valid, phase: j, room: room.index });
+            }
+          }
+        }
+
+        function buildPuzzleRooms() {
+          if (!puzzleNeeded) return;
+          const crystalMat = keep(new T.MeshStandardMaterial({ color: 0x8d001b, emissive: 0xff002b, emissiveIntensity: 2, metalness: .35, roughness: .2 }));
+          const ringMat = keep(new T.MeshStandardMaterial({ color: 0x5b101a, emissive: 0x9d001e, emissiveIntensity: 1, metalness: .7, roughness: .3 }));
+
+          roomCenters.forEach((room, i) => {
+            const group = new T.Group();
+            group.position.set(cc(room.x), 0, cc(room.y));
+            const shard = new T.Mesh(new T.OctahedronGeometry(.28, 0), crystalMat);
+            shard.position.y = 1.05;
+            shard.rotation.z = .25;
+            group.add(shard);
+            const ring = new T.Mesh(new T.TorusGeometry(.43, .025, 7, 24), ringMat);
+            ring.position.y = 1.05;
+            ring.rotation.x = Math.PI / 2;
+            group.add(ring);
+            const light = new T.PointLight(0xff002b, 1.35, 5);
+            light.position.y = 1.1;
+            group.add(light);
+            const marker = new T.Group();
+            marker.add(group);
+            sc.add(marker);
+            puzzleSigils.push({ root: marker, shard, ring, light, room, i, got: false, lureTriggered: false, phase: i * 2.1 });
+          });
+        }
+
+        function updatePuzzleRooms(dt, t) {
+          if (!puzzleNeeded) return;
+          let nearest = 0;
+          let best = Infinity;
+          roomCenters.forEach((r, i) => {
+            const d = Math.hypot(P.x - cc(r.x), P.z - cc(r.y));
+            if (d < best) {
+              best = d;
+              nearest = i;
+            }
+          });
+          if (nearest !== roomHudIndex) {
+            roomHudIndex = nearest;
+            $('lv').textContent = NAMES[lvl] + ' · রুম ' + (nearest + 1) + '/' + roomCenters.length + ' · ' + roomCenters[nearest].label;
+            $('ky').textContent = 'চিহ্ন: ' + puzzleCount + '/' + puzzleNeeded + ' · হৃদয়: ' + (hasKey ? '✓' : '✗');
+          }
+
+          for (const s of puzzleSigils) {
+            if (s.got) continue;
+            s.shard.rotation.y += dt * 1.6;
+            s.shard.rotation.x = Math.sin(t * 1.3 + s.phase) * .18;
+            s.ring.rotation.z += dt * .7;
+            s.root.position.y = .12 + Math.sin(t * 2 + s.phase) * .08;
+            const distSigil = Math.hypot(P.x - cc(s.room.x), P.z - cc(s.room.y));
+            if (!s.lureTriggered && distSigil < 1.35 && distSigil >= .85 && Math.random() < .35) {
+              s.lureTriggered = true;
+              triggerFalseDarkPull(s.room, s.i);
+            }
+            if (distSigil < .85) {
+              s.got = true;
+              s.root.visible = false;
+              puzzleCount++;
+              $('ky').textContent = 'চিহ্ন: ' + puzzleCount + '/' + puzzleNeeded + ' · হৃদয়: ✗';
+              sfxUnlock();
+              say('রহস্যচিহ্ন পাওয়া গেছে · ' + puzzleCount + '/' + puzzleNeeded, 1800);
+            }
+          }
+
+          if (!puzzleReady && puzzleCount >= puzzleNeeded) {
+            puzzleReady = true;
+            if (dollObj && dollObj.glow) dollObj.glow.visible = true;
+            $('ky').textContent = 'সব চিহ্ন মিলেছে · পুতুল ভাঙো';
+            say('তিনটি ঘরের রহস্য খুলেছে… টেবিলের নিচের কাঠের পুতুলটি এখন ভাঙা যাবে!', 3400);
+          }
+        }
+
+        function triggerFalseDarkPull(room, sigilIndex) {
+          if (trapPull || state !== 'play' || hasKey || phase1Event.active || playerImpact.active) return;
+          const rx = cc(room.x) - P.x;
+          const rz = cc(room.y) - P.z;
+          const len = Math.hypot(rx, rz) || 1;
+          const dx = rx / len;
+          const dy = rz / len;
+          const g = mkGhost();
+          setGhostArchetype(g, 4);
+          g.scale.multiplyScalar(1.15);
+          const nx = P.x + dx * 1.1;
+          const nz = P.z + dy * 1.1;
+          g.position.set(nx, .02, nz);
+          g.rotation.y = Math.atan2(P.x - nx, P.z - nz);
+          sc.add(g);
+          trapPull = { ghost: g, time: 0, dx, dy, originX: P.x, originZ: P.z, sigilIndex };
+          say('অন্ধকারের ভেতর থেকে কিছু একটা তোমাকে টেনে ধরেছে!', 2600);
+          playHorrorScream();
+        }
+
+        function updateTrapPull(dt, t) {
+          if (!trapPull) return;
+          const q = trapPull;
+          q.time += dt;
+          if (q.ghost) {
+            q.ghost.position.x += (P.x - q.ghost.position.x) * Math.min(1, dt * 2.4);
+            q.ghost.position.z += (P.z - q.ghost.position.z) * Math.min(1, dt * 2.4);
+            q.ghost.rotation.y = Math.atan2(P.x - q.ghost.position.x, P.z - q.ghost.position.z);
+            if (q.ghost.userData && q.ghost.userData.m) {
+              animGhost(q.ghost, q.ghost.userData, 1, false, t, dt);
+            }
+          }
+          if (q.time < 1.15) {
+            const tx = q.originX + q.dx * .72;
+            const tz = q.originZ + q.dy * .72;
+            const nx = P.x + (tx - P.x) * Math.min(1, dt * 1.8);
+            const nz = P.z + (tz - P.z) * Math.min(1, dt * 1.8);
+            if (canMove(nx, P.z)) P.x = nx;
+            if (canMove(P.x, nz)) P.z = nz;
+          }
+          if (q.time > 2.2) {
+            if (q.ghost) sc.remove(q.ghost);
+            trapPull = null;
+          }
+        }
+
+        function pick(g) {
+          const u = g.userData;
+          const gx = Math.floor(g.position.x / CS);
+          const gz = Math.floor(g.position.z / CS);
+          let o = DIRS.filter(d => openC(gx + d[0], gz + d[1]));
+          if (!hasKey && pd) {
+            const far = o.filter(d => pdAt(gx + d[0], gz + d[1]) >= TH()[1]);
+            if (far.length) o = far;
+          }
+          const rev = u.dir ? [-u.dir[0], -u.dir[1]] : null;
+          const same = (a, b) => a && b && a[0] === b[0] && a[1] === b[1];
+          const fwd = u.dir && o.find(d => same(d, u.dir));
+          let d;
+          if (fwd && Math.random() < .7) {
+            d = fwd;
+          } else {
+            const nr = o.filter(x => !same(x, rev));
+            d = (Math.random() < .12 || !nr.length) ? (o.find(x => same(x, rev)) || o[0]) : nr[Math.random() * nr.length | 0];
+          }
+          u.dir = d;
+          u.tg = [cc(gx + d[0]), cc(gz + d[1])];
+        }
+
+        function turn(g, a, dt) {
+          let d = a - g.rotation.y;
+          d = Math.atan2(Math.sin(d), Math.cos(d));
+          g.rotation.y += d * Math.min(1, dt * 6);
+        }
+
+        /* ---------- Lantern & Player Hand ---------- */
+        function mkLantern() {
+          const l = new T.Group();
+          const metal = new T.MeshStandardMaterial({ color: 0x2a2a2a, metalness: .6, roughness: .5 });
+          const glass = new T.Mesh(new T.CylinderGeometry(.062, .062, .2, 12), new T.MeshBasicMaterial({ color: 0xffb04a, fog: false }));
+          const flame = new T.Mesh(new T.SphereGeometry(.03, 8, 6), new T.MeshBasicMaterial({ color: 0xfff0b0, fog: false }));
+          flame.scale.y = 1.6;
+          l.add(glass, flame);
+
+          for (let i = 0; i < 4; i++) {
+            const a = i * Math.PI / 2 + Math.PI / 4;
+            const bar = new T.Mesh(new T.CylinderGeometry(.006, .006, .21, 5), metal);
+            bar.position.set(Math.cos(a) * .064, 0, Math.sin(a) * .064);
+            l.add(bar);
+          }
+
+          const top = new T.Mesh(new T.ConeGeometry(.09, .07, 12), metal);
+          top.position.y = .14;
+          const bot = new T.Mesh(new T.CylinderGeometry(.075, .08, .04, 12), metal);
+          bot.position.y = -.12;
+          const bar = new T.Mesh(new T.CylinderGeometry(.008, .008, .17, 6), metal);
+          bar.rotation.z = Math.PI / 2;
+          bar.position.y = .25;
+          const l1 = new T.Mesh(new T.CylinderGeometry(.005, .005, .12, 5), metal);
+          const l2 = l1.clone();
+          l1.position.set(-.07, .19, 0);
+          l1.rotation.z = .25;
+          l2.position.set(.07, .19, 0);
+          l2.rotation.z = -.25;
+          l.add(top, bot, bar, l1, l2);
+
+          const hm = new T.MeshStandardMaterial({ map: HAND, roughness: .65 });
+          const palm = new T.Mesh(new T.BoxGeometry(.1, .035, .1), hm);
+          palm.position.set(0, .3, .07);
+          l.add(palm);
+
+          for (let i = 0; i < 4; i++) {
+            const x = -.036 + i * .024;
+            const len = .05 + (i % 3 === 1 ? .008 : 0);
+            const f1 = new T.Mesh(new T.CylinderGeometry(.011, .011, .075, 8), hm);
+            f1.rotation.x = Math.PI / 2;
+            f1.position.set(x, .298, .0);
+            const f2 = new T.Mesh(new T.CylinderGeometry(.01, .009, .07, 8), hm);
+            f2.position.set(x, .26, -.038);
+            const f3 = new T.Mesh(new T.CylinderGeometry(.009, .008, len, 8), hm);
+            f3.rotation.x = Math.PI / 2.2;
+            f3.position.set(x, .225, -.01);
+            l.add(f1, f2, f3);
+          }
+
+          const th = new T.Mesh(new T.CylinderGeometry(.012, .012, .08, 8), hm);
+          th.rotation.set(1.1, 0, .9);
+          th.position.set(.06, .275, .04);
+          l.add(th);
+
+          const wrist = new T.Vector3(0, .31, .14);
+          const dir = new T.Vector3(.35, -.22, .9).normalize();
+          const arm = new T.Mesh(new T.CylinderGeometry(.036, .044, .8, 12), hm);
+          arm.position.copy(wrist).addScaledVector(dir, .4);
+          arm.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), dir);
+
+          const slv = new T.Mesh(new T.CylinderGeometry(.052, .062, .65, 12), new T.MeshStandardMaterial({ color: 0x23232a, roughness: 1 }));
+          slv.position.copy(wrist).addScaledVector(dir, .5);
+          slv.quaternion.copy(arm.quaternion);
+
+          const cuff = new T.Mesh(new T.TorusGeometry(.05, .012, 6, 14), new T.MeshStandardMaterial({ color: 0x15151a, roughness: 1 }));
+          cuff.position.copy(wrist).addScaledVector(dir, .18);
+          cuff.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), dir);
+          l.add(arm, slv, cuff);
+
+          const pl = new T.PointLight(0xffaa55, .75, 10, 1.6);
+          pl.position.set(0, .08, .12);
+          l.add(pl);
+
+          l.userData = { lamp: pl, flame, glass, pull: 0 };
+          l.position.set(.34, -.32, -.66);
+          l.rotation.set(.1, -.12, 0);
+          return l;
+        }
+
+        /* ---------- UI & Level Lifecycle ---------- */
+        function say(s, ms = 2200) {
+          const m = $('msg');
+          m.textContent = s;
+          m.style.opacity = 1;
+          clearTimeout(say.t);
+          say.t = setTimeout(() => m.style.opacity = 0, ms);
+        }
+
+        function ov(t, d, b, fn) {
+          state = 'menu';
+          paperPaused = false;
+          if ($('paper-note')) $('paper-note').style.display = 'none';
+          stopExternalHorrorAudio();
+          $('t').textContent = t;
+          $('d').textContent = d;
+          $('b').textContent = b;
+          $('b').onclick = fn;
+          $('ov').style.display = 'flex';
+        }
+
+        function goFS() {
+          if (!$('fs').checked) return;
+          try {
+            const e = document.documentElement;
+            const p = e.requestFullscreen && e.requestFullscreen();
+            if (p && p.then) {
+              p.then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape')).catch(() => {});
+            }
+          } catch (e) {}
+        }
+
+        function startCore(i) {
+          clearLevelTimers();
+          phase2GraceTimer = 0;
+          keyCollectBusy = false;
+          deathSequence.active = false;
+          goFS();
+          aInit();
+          disposeScene(sc);
+
+          lvl = i;
+          turnScaresLeft = 2 + Math.floor(Math.random() * 2);
+          turnScareCooldown = 4;
+          turnScareGhost = null;
+          lastPlayerYaw = 0;
+
+          const n = SIZES[i];
+          map = gen(n);
+          W = map.length;
+          map[W - 2][W - 1] = 0;
+          preparePuzzleRooms(i);
+          doorX = cc(W - 1);
+          doorBlock = true;
+          hasKey = false;
+
+          sc = new T.Scene();
+          const TH0 = THEMES[i];
+          sc.background = new T.Color(TH0.fog);
+          sc.fog = new T.Fog(TH0.fog, 1, 11 - i * .6);
+          sc.add(new T.AmbientLight(TH0.amb[0], TH0.amb[1]));
+
+          cam.clear();
+          lan = mkLantern();
+          lamp = lan.userData.lamp;
+          cam.add(lan);
+          sc.add(cam);
+
+          let cnt = 0;
+          map.forEach(r => r.forEach(v => v && cnt++));
+          const im = new T.InstancedMesh(new T.BoxGeometry(CS, 3.2, CS), new T.MeshStandardMaterial({ map: WALLS[i], roughness: .95 }), cnt);
+          const o = new T.Object3D();
+          let k = 0;
+          for (let y = 0; y < W; y++) {
+            for (let x = 0; x < W; x++) {
+              if (map[y][x]) {
+                o.position.set(cc(x), 1.6, cc(y));
+                o.updateMatrix();
+                im.setMatrixAt(k++, o.matrix);
+              }
+            }
+          }
+          sc.add(im);
+
+          const size = W * CS;
+          FLOORS[i].repeat.set(W, W);
+          const fl = new T.Mesh(new T.PlaneGeometry(size, size), new T.MeshStandardMaterial({ map: FLOORS[i], roughness: 1 }));
+          fl.rotation.x = -Math.PI / 2;
+          fl.position.set(size / 2, 0, size / 2);
+          sc.add(fl);
+
+          const ce = new T.Mesh(new T.PlaneGeometry(size, size), new T.MeshStandardMaterial({ color: 0x0b0b0e }));
+          ce.rotation.x = Math.PI / 2;
+          ce.position.set(size / 2, 3.2, size / 2);
+          sc.add(ce);
+
+          const ds = bfs(1, 1);
+          const dd = bfs(W - 2, W - 2);
+          const maxd = ds[W - 2][W - 2];
+          let best = -1;
+          let hc = [1, 1];
+          const cand = [];
+          for (let y = 1; y < W - 1; y++) {
+            for (let x = 1; x < W - 1; x++) {
+              if (ds[y][x] < 0) continue;
+              const m = Math.min(ds[y][x], dd[y][x]);
+              if (m > best) {
+                best = m;
+                hc = [x, y];
+              }
+              if (ds[y][x] > maxd * .45) cand.push([x, y]);
+            }
+          }
+
+          // Build a sturdy old wooden table and conceal the creepy wooden doll underneath it
+          const tableGroup = new T.Group();
+          const tx = cc(hc[0]);
+          const tz = cc(hc[1]);
+          tableGroup.position.set(tx, 0, tz);
+
+          const tblWoodMat = keep(new T.MeshStandardMaterial({ map: WOOD, color: 0x6b472b, roughness: .92 }));
+          const tblDarkMat = keep(new T.MeshStandardMaterial({ color: 0x26170d, roughness: .95 }));
+          const tableTop = new T.Mesh(new T.BoxGeometry(1.38, .08, .92), tblWoodMat);
+          tableTop.position.y = .78;
+          tableGroup.add(tableTop);
+
+          const apronF = new T.Mesh(new T.BoxGeometry(1.24, .11, .04), tblDarkMat);
+          apronF.position.set(0, .69, .38);
+          const apronB = apronF.clone();
+          apronB.position.z = -.38;
+          tableGroup.add(apronF, apronB);
+
+          for (const lx of [-.58, .58]) {
+            for (const lz of [-.36, .36]) {
+              const leg = new T.Mesh(new T.BoxGeometry(.075, .76, .075), tblDarkMat);
+              leg.position.set(lx, .38, lz);
+              tableGroup.add(leg);
+            }
+          }
+          // Draped torn cloth partially concealing the space beneath the table
+          const clothMat = keep(new T.MeshStandardMaterial({ color: 0x271e1a, roughness: 1, side: T.DoubleSide }));
+          const clothBack = new T.Mesh(new T.PlaneGeometry(1.28, .52), clothMat);
+          clothBack.position.set(0, .52, -.45);
+          const clothLeft = new T.Mesh(new T.PlaneGeometry(.84, .46), clothMat);
+          clothLeft.rotation.y = Math.PI / 2;
+          clothLeft.position.set(-.68, .55, 0);
+          tableGroup.add(clothBack, clothLeft);
+          sc.add(tableGroup);
+          const tablePropEntry = [tx, tz, .48];
+
+          // Creepy Wooden Doll placed underneath the table
+          heart = new T.Group();
+          heart.position.set(tx - .08, .22, tz - .06);
+          heart.rotation.set(-.22, .48, .18);
+
+          const dollWoodMat = new T.MeshStandardMaterial({ map: WOOD, color: 0x9b7450, roughness: .86 });
+          const dollCrackMat = new T.MeshStandardMaterial({ color: 0x2a140c, roughness: 1 });
+          const dollDressMat = new T.MeshStandardMaterial({ color: 0x4b1818, roughness: .95 });
+          const dollEyeMat = new T.MeshBasicMaterial({ color: 0x110505 });
+          const dollButtonEyeMat = new T.MeshStandardMaterial({ color: 0x151210, roughness: .4, metalness: .3 });
+
+          const dollTorso = new T.Mesh(new T.CylinderGeometry(.075, .105, .24, 10), dollDressMat);
+          const dollChest = new T.Mesh(new T.CylinderGeometry(.068, .076, .11, 10), dollWoodMat);
+          dollChest.position.y = .13;
+
+          const dollHeadGroup = new T.Group();
+          dollHeadGroup.position.set(0, .26, .01);
+          dollHeadGroup.rotation.z = .24;
+          const dollHead = new T.Mesh(new T.SphereGeometry(.082, 14, 12), dollWoodMat);
+          dollHead.scale.set(.94, 1.12, .92);
+          dollHeadGroup.add(dollHead);
+
+          // Damaged uneven eyes & stitched mouth on the doll
+          const dEyeL = new T.Mesh(new T.SphereGeometry(.016, 8, 6), dollEyeMat);
+          dEyeL.position.set(-.03, .015, .072);
+          const dEyeR = new T.Mesh(new T.CylinderGeometry(.02, .02, .008, 10), dollButtonEyeMat);
+          dEyeR.rotation.x = Math.PI / 2;
+          dEyeR.position.set(.032, .01, .073);
+          const dMouth = new T.Mesh(new T.BoxGeometry(.048, .012, .012), dollCrackMat);
+          dMouth.position.set(0, -.032, .072);
+          dMouth.rotation.z = -.12;
+          const dCrack = new T.Mesh(new T.BoxGeometry(.007, .085, .008), dollCrackMat);
+          dCrack.position.set(-.022, .03, .074);
+          dCrack.rotation.z = .32;
+          dollHeadGroup.add(dEyeL, dEyeR, dMouth, dCrack);
+
+          const dollArmL = new T.Mesh(new T.CylinderGeometry(.018, .014, .21, 7), dollWoodMat);
+          dollArmL.position.set(-.105, .07, .02);
+          dollArmL.rotation.set(-.35, 0, .42);
+
+          const dollArmR = new T.Mesh(new T.CylinderGeometry(.018, .014, .18, 7), dollWoodMat);
+          dollArmR.position.set(.105, .06, .03);
+          dollArmR.rotation.set(.25, 0, -.58);
+
+          const dollLegL = new T.Mesh(new T.CylinderGeometry(.022, .017, .23, 7), dollWoodMat);
+          dollLegL.position.set(-.042, -.17, .06);
+          dollLegL.rotation.set(-1.15, .15, .1);
+
+          const dollLegR = new T.Mesh(new T.CylinderGeometry(.022, .017, .23, 7), dollWoodMat);
+          dollLegR.position.set(.048, -.17, .05);
+          dollLegR.rotation.set(-1.05, -.2, -.16);
+
+          // Hidden exit key concealed inside the wooden doll's torso
+          const hiddenKeyGroup = new T.Group();
+          const keyMat = new T.MeshStandardMaterial({
+            color: 0xffcf56,
+            emissive: 0xd98a14,
+            emissiveIntensity: 1.1,
+            metalness: .85,
+            roughness: .25
+          });
+          const keyBow = new T.Mesh(new T.TorusGeometry(.032, .008, 7, 14), keyMat);
+          keyBow.position.y = .045;
+          const keyShaft = new T.Mesh(new T.CylinderGeometry(.006, .006, .095, 6), keyMat);
+          keyShaft.position.y = -.015;
+          const keyBit = new T.Mesh(new T.BoxGeometry(.024, .018, .006), keyMat);
+          keyBit.position.set(.012, -.048, 0);
+          hiddenKeyGroup.add(keyBow, keyShaft, keyBit);
+          hiddenKeyGroup.position.set(tx - .08, .16, tz - .06);
+          hiddenKeyGroup.visible = false;
+          sc.add(hiddenKeyGroup);
+
+          const dollGlow = new T.PointLight(0xff4422, .65, 3.6);
+          dollGlow.position.set(0, .18, .12);
+          dollGlow.visible = puzzleReady;
+
+          heart.add(dollTorso, dollChest, dollHeadGroup, dollArmL, dollArmR, dollLegL, dollLegR, dollGlow);
+          sc.add(heart);
+
+          dollObj = {
+            root: heart,
+            table: tableGroup,
+            torso: dollTorso,
+            chest: dollChest,
+            head: dollHeadGroup,
+            armL: dollArmL,
+            armR: dollArmR,
+            legL: dollLegL,
+            legR: dollLegR,
+            glow: dollGlow,
+            keyMesh: hiddenKeyGroup,
+            state: 'INTACT', // 'INTACT' | 'BREAKING' | 'BROKEN_KEY_REVEALED' | 'COLLECTED'
+            breakTimer: 0,
+            x: tx - .08,
+            z: tz - .06
+          };
+
+          buildPuzzleRooms();
+
+          door = mkDoor();
+          door.position.set(doorX + .13, 0, cc(W - 2));
+          door.rotation.y = -Math.PI / 2;
+          sc.add(door);
+          {
+            const dz = cc(W - 2);
+            const g2 = DG();
+            for (const s of [-1, 1]) {
+              const b = new T.Mesh(g2.side, im.material);
+              b.position.set(doorX, 1.6, dz + s * 1.215);
+              sc.add(b);
+            }
+            const hb = new T.Mesh(g2.head, im.material);
+            hb.position.set(doorX, 2.84, dz);
+            sc.add(hb);
+            const bk = new T.Mesh(g2.back, DOORBACK);
+            bk.rotation.y = -Math.PI / 2;
+            bk.position.set(W * CS - .06, 1.5, dz);
+            bk.visible = false;
+            sc.add(bk);
+            door.userData.back = bk;
+          }
+
+          gs = [];
+          pd = bfs(1, 1);
+          wch = null;
+          evT = 8;
+          for (let j = 0; j < (i >= 3 ? 2 : 1); j++) {
+            const c = cand[Math.random() * cand.length | 0] || [W - 2, 1];
+            const g = mkGhost();
+            setGhostArchetype(g, Math.min(4, i + j));
+            g.position.x = cc(c[0]);
+            g.position.z = cc(c[1]);
+            g.userData.homeX = g.position.x;
+            g.userData.homeZ = g.position.z;
+            g.userData.frozen = false;
+            g.userData.disturbState = null;
+            g.userData.disturbTimer = 0;
+            g.userData.disturbCooldown = 5 + Math.random() * 6;
+            pick(g);
+            sc.add(g);
+            gs.push(g);
+          }
+
+          mkBugs();
+          addDecor(i);
+          if (tablePropEntry) props.push(tablePropEntry);
+
+          P.set(cc(1), 1.3, cc(1));
+          yaw = tyaw = Math.PI;
+          pitch = tpitch = 0;
+          pc = [-1, -1];
+          vx = vz = 0;
+          moanT = 6;
+          hbT = 0;
+
+          gamePhaseState = 'SEARCHING_DOLL';
+          thrownObjects = [];
+          woodFragments = [];
+          playerImpact = {
+            active: false, mode: 'NONE', timer: 0, duration: 0,
+            vx: 0, vz: 0, shake: 0, fallPitch: 0, fallRoll: 0, fallHeight: 0, flash: 0
+          };
+          phase1Event = { active: false, type: null, ghost: null, timer: 0, cooldown: 6.5, hitApplied: false };
+          $('interact-wrap').style.display = 'none';
+          $('fx-flash').style.opacity = '0';
+
+          if (drone) drone.gain.value = .05;
+          $('lv').textContent = NAMES[i] + (puzzleNeeded ? ' · রুম ১/' + roomCenters.length + ' · ' + roomCenters[0].label : '');
+          $('ky').textContent = puzzleNeeded ? 'চিহ্ন: 0/' + puzzleNeeded + ' · পুতুল: ✗' : 'কাঠের পুতুল খুঁজো';
+          state = 'play';
+          $('ov').style.display = 'none';
+          startExternalHorrorAudio();
+          say(puzzleNeeded ? 'প্রতিটি ঘরে লুকানো রহস্যচিহ্ন খুঁজে বের করো…' : 'টেবিলের নিচে লুকানো কাঠের পুতুলটি খুঁজে বের করো…', 3200);
+          if (i === 0 && !shownPaperOnce) {
+            shownPaperOnce = true;
+            openRulesPaper();
+          }
+        }
+
+        let shownPaperOnce = false;
+        let paperPaused = false;
+        function openRulesPaper() {
+          const note = $('paper-note');
+          if (!note) return;
+          paperPaused = true;
+          note.style.display = 'flex';
+        }
+        function closeRulesPaper() {
+          const note = $('paper-note');
+          if (note) note.style.display = 'none';
+          paperPaused = false;
+          last = performance.now();
+        }
+        $('paper-close').onclick = closeRulesPaper;
+
+        function start(i) {
+          try {
+            startCore(i);
+          } catch (err) {
+            console.error('Game start failed:', err);
+            state = 'menu';
+            if (AC) {
+              try {
+                if (drone) drone.gain.setTargetAtTime(0, AC.currentTime, .05);
+                AC.suspend().catch(() => {});
+              } catch (e) {}
+            }
+            const detail = (err && err.message || 'অজানা ত্রুটি').toString().slice(0, 180);
+            ov('গেম শুরু করা যায়নি', 'শুরু করার সময় সমস্যা হয়েছে। আবার চেষ্টা করো।\nত্রুটি: ' + detail, 'আবার চেষ্টা', () => start(i));
+          }
+        }
+
+        function seen(g) {
+          if (!g || !g.visible) return false;
+          cam.updateMatrixWorld();
+          cam.getWorldPosition(_camWorldPos);
+          _ghostHeadPos.set(g.position.x, g.position.y + 1.35, g.position.z);
+
+          const dx = _ghostHeadPos.x - _camWorldPos.x;
+          const dy = _ghostHeadPos.y - _camWorldPos.y;
+          const dz = _ghostHeadPos.z - _camWorldPos.z;
+          const d = Math.hypot(dx, dy, dz);
+          if (d < 0.05 || d > 18) return false;
+
+          _v.set(dx / d, dy / d, dz / d);
+          cam.getWorldDirection(fw);
+          const dot3D = fw.dot(_v);
+
+          const hDist = Math.hypot(dx, dz);
+          const fwFlatLen = Math.hypot(fw.x, fw.z) || 1;
+          const dot2D = hDist > 0.05
+            ? ((fw.x / fwFlatLen) * (dx / hDist) + (fw.z / fwFlatLen) * (dz / hDist))
+            : 1;
+
+          if (dot3D < 0.42 || dot2D < 0.46) return false;
+
+          if (hDist > 0.35) {
+            const ux = dx / hDist;
+            const uz = dz / hDist;
+            for (let s = 0.25; s < hDist - 0.18; s += 0.2) {
+              if (wall(_camWorldPos.x + ux * s, _camWorldPos.z + uz * s)) return false;
+            }
+          }
+          return true;
+        }
+
+        function findSafeGhostSpawn(prefX, prefZ, minDist = 5.0) {
+          const distMap = bfs(Math.floor(P.x / CS), Math.floor(P.z / CS));
+          const candidates = [];
+          for (let y = 1; y < W - 1; y++) {
+            for (let x = 1; x < W - 1; x++) {
+              if (!openC(x, y)) continue;
+              const wx = cc(x);
+              const wz = cc(y);
+              if (hitProp(wx, wz, .28) || blockedByMainDoorWall(wx, wz, .28)) continue;
+              const dEuclid = Math.hypot(wx - P.x, wz - P.z);
+              const dBfs = (distMap[y] && distMap[y][x] >= 0) ? distMap[y][x] : -1;
+              if (dBfs < 0 || dEuclid < minDist) continue;
+              candidates.push({ x: wx, z: wz, score: Math.hypot(wx - prefX, wz - prefZ) });
+            }
+          }
+          if (candidates.length > 0) {
+            candidates.sort((a, b) => a.score - b.score);
+            return { x: candidates[0].x, z: candidates[0].z };
+          }
+          let bestFallback = { x: prefX, z: prefZ, d: -1 };
+          for (let y = 1; y < W - 1; y++) {
+            for (let x = 1; x < W - 1; x++) {
+              if (!openC(x, y)) continue;
+              const wx = cc(x);
+              const wz = cc(y);
+              if (hitProp(wx, wz, .22)) continue;
+              const dEuclid = Math.hypot(wx - P.x, wz - P.z);
+              if (dEuclid > bestFallback.d) bestFallback = { x: wx, z: wz, d: dEuclid };
+            }
+          }
+          return { x: bestFallback.x, z: bestFallback.z };
+        }
+
+        function hasClearCatchPath(g) {
+          if (!g || !g.visible) return false;
+          const dx = P.x - g.position.x;
+          const dz = P.z - g.position.z;
+          const dist = Math.hypot(dx, dz);
+          if (dist >= 0.86) return false;
+          const steps = Math.max(1, Math.ceil(dist / 0.18));
+          for (let s = 1; s <= steps; s++) {
+            const k = s / steps;
+            const px = g.position.x + dx * k;
+            const pz = g.position.z + dz * k;
+            if (wall(px, pz) || hitProp(px, pz, .2)) return false;
+          }
+          return true;
+        }
+
+        function findGhostNextTarget(g, gc, pdv) {
+          if (gc[0] === pc[0] && gc[1] === pc[1]) {
+            return [P.x, P.z];
+          }
+          let bestX = P.x;
+          let bestZ = P.z;
+          let bestVal = (pdv >= 0) ? pdv : 9999;
+          let foundStep = false;
+
+          for (const [a2, b2] of DIRS) {
+            const X = gc[0] + a2;
+            const Y = gc[1] + b2;
+            if (!openC(X, Y)) continue;
+            const wx = cc(X);
+            const wz = cc(Y);
+            if (hitProp(wx, wz, .26) || blockedByMainDoorWall(wx, wz, .26)) continue;
+            const v = (pd[Y] && pd[Y][X] >= 0) ? pd[Y][X] : 9999;
+            if (v < bestVal) {
+              bestVal = v;
+              bestX = wx;
+              bestZ = wz;
+              foundStep = true;
+            }
+          }
+
+          if (!foundStep) {
+            let bestEuclid = Infinity;
+            for (const [a2, b2] of DIRS) {
+              const X = gc[0] + a2;
+              const Y = gc[1] + b2;
+              if (!openC(X, Y)) continue;
+              const wx = cc(X);
+              const wz = cc(Y);
+              const ed = Math.hypot(P.x - wx, P.z - wz);
+              if (ed < bestEuclid) {
+                bestEuclid = ed;
+                bestX = wx;
+                bestZ = wz;
+              }
+            }
+          }
+          return [bestX, bestZ];
+        }
+
+        /* ---------- Wooden Doll Breaking, Player Impact & Two-Phase Ghost AI ---------- */
+        function triggerPlayerImpact(mode, dirX, dirZ, power) {
+          if (state !== 'play') return;
+          if (playerImpact.active && playerImpact.mode === 'KNOCKDOWN') return;
+          const len = Math.hypot(dirX, dirZ) || 1;
+          const ux = dirX / len;
+          const uz = dirZ / len;
+          playerImpact.active = true;
+          playerImpact.mode = mode; // 'KNOCKBACK' | 'KNOCKDOWN'
+          playerImpact.timer = 0;
+          playerImpact.duration = mode === 'KNOCKDOWN' ? 1.35 : 0.62;
+          playerImpact.vx = ux * power;
+          playerImpact.vz = uz * power;
+          playerImpact.shake = mode === 'KNOCKDOWN' ? .075 : .045;
+          playerImpact.fallPitch = mode === 'KNOCKDOWN' ? -.42 : -.14;
+          playerImpact.fallRoll = (Math.random() < .5 ? -1 : 1) * (mode === 'KNOCKDOWN' ? .36 : .15);
+          playerImpact.fallHeight = mode === 'KNOCKDOWN' ? -.62 : -.16;
+          playerImpact.flash = mode === 'KNOCKDOWN' ? .85 : .55;
+          gamePhaseState = mode === 'KNOCKDOWN' ? 'PLAYER_KNOCKED_DOWN' : 'PHASE1_DISTURBANCE';
+          sfxKnockback();
+        }
+
+        function updatePlayerImpact(dt) {
+          const flEl = $('fx-flash');
+          if (playerImpact.flash > 0) {
+            playerImpact.flash = Math.max(0, playerImpact.flash - dt * 1.9);
+            if (flEl) flEl.style.opacity = playerImpact.flash.toFixed(2);
+          }
+
+          if (!playerImpact.active) return false;
+          playerImpact.timer += dt;
+
+          if (playerImpact.mode === 'KNOCKBACK' || playerImpact.mode === 'KNOCKDOWN') {
+            const p = Math.min(1, playerImpact.timer / playerImpact.duration);
+            const ease = 1 - p;
+            // Slide player with strict wall collision checks
+            const stepX = playerImpact.vx * ease * dt;
+            const stepZ = playerImpact.vz * ease * dt;
+            if (canMove(P.x + stepX, P.z, .36)) P.x += stepX;
+            if (canMove(P.x, P.z + stepZ, .36)) P.z += stepZ;
+
+            const curve = Math.sin(p * Math.PI);
+            const camY = 1.3 + playerImpact.fallHeight * curve + (Math.random() - .5) * playerImpact.shake * ease;
+            const camX = P.x + (Math.random() - .5) * playerImpact.shake * ease;
+            const camZ = P.z + (Math.random() - .5) * playerImpact.shake * ease;
+            cam.position.set(camX, Math.max(.55, camY), camZ);
+            cam.rotation.set(
+              pitch + playerImpact.fallPitch * curve,
+              yaw,
+              playerImpact.fallRoll * curve
+            );
+
+            if (playerImpact.timer >= playerImpact.duration) {
+              if (playerImpact.mode === 'KNOCKDOWN') {
+                playerImpact.mode = 'RECOVERING';
+                playerImpact.timer = 0;
+                playerImpact.duration = 0.85;
+                gamePhaseState = 'PLAYER_RECOVERING';
+              } else {
+                playerImpact.active = false;
+                playerImpact.mode = 'NONE';
+                cam.rotation.z = 0;
+                if (!hasKey && state === 'play') gamePhaseState = 'SEARCHING_DOLL';
+              }
+            }
+            return true;
+          }
+
+          if (playerImpact.mode === 'RECOVERING') {
+            const p = Math.min(1, playerImpact.timer / playerImpact.duration);
+            const rem = 1 - p;
+            cam.position.set(P.x, 1.3 - .24 * rem, P.z);
+            cam.rotation.set(pitch - .14 * rem, yaw, playerImpact.fallRoll * .25 * rem);
+            if (playerImpact.timer >= playerImpact.duration) {
+              playerImpact.active = false;
+              playerImpact.mode = 'NONE';
+              cam.rotation.z = 0;
+              if (!hasKey && state === 'play') gamePhaseState = 'SEARCHING_DOLL';
+            }
+            return true;
+          }
+          return false;
+        }
+
+        function spawnWoodFragments(x, z) {
+          const fragGeo = new T.BoxGeometry(.075, .022, .035);
+          const fragMat = new T.MeshStandardMaterial({ map: WOOD, color: 0x8c623d, roughness: .9 });
+          for (let i = 0; i < 16; i++) {
+            const m = new T.Mesh(fragGeo, fragMat);
+            m.position.set(x + (Math.random() - .5) * .12, .24 + Math.random() * .1, z + (Math.random() - .5) * .12);
+            const a = Math.random() * Math.PI * 2;
+            const sp = .7 + Math.random() * 1.4;
+            sc.add(m);
+            woodFragments.push({
+              mesh: m,
+              vx: Math.cos(a) * sp,
+              vy: 1.1 + Math.random() * 1.3,
+              vz: Math.sin(a) * sp,
+              rx: (Math.random() - .5) * 12,
+              rz: (Math.random() - .5) * 12,
+              settled: false
+            });
+          }
+        }
+
+        function updateWoodFragments(dt) {
+          for (const f of woodFragments) {
+            if (f.settled) continue;
+            f.vy -= 6.8 * dt;
+            const nx = f.mesh.position.x + f.vx * dt;
+            const nz = f.mesh.position.z + f.vz * dt;
+            if (!wall(nx, nz)) {
+              f.mesh.position.x = nx;
+              f.mesh.position.z = nz;
+            }
+            f.mesh.position.y += f.vy * dt;
+            f.mesh.rotation.x += f.rx * dt;
+            f.mesh.rotation.z += f.rz * dt;
+            if (f.mesh.position.y <= .018) {
+              f.mesh.position.y = .018;
+              f.settled = true;
+            }
+          }
+        }
+
+        function interactWithDoll() {
+          if (!dollObj || state !== 'play' || hasKey) return;
+          if (!puzzleReady) {
+            say('পুতুলটি অভিশপ্ত বন্ধনে আটকানো! আগে সব রহস্যচিহ্ন সংগ্রহ করো।', 2400);
+            return;
+          }
+          const dist = Math.hypot(P.x - dollObj.x, P.z - dollObj.z);
+          if (dist > 1.75) return;
+
+          if (dollObj.state === 'INTACT') {
+            dollObj.state = 'BREAKING';
+            dollObj.breakTimer = 0;
+            gamePhaseState = 'DOLL_BREAKING';
+            $('interact-wrap').style.display = 'none';
+            sfxWoodCrack();
+            say('কাঠের পুতুলটি ফাটতে শুরু করেছে…!', 1600);
+          } else if (dollObj.state === 'BROKEN_KEY_REVEALED') {
+            collectRevealedKey();
+          }
+        }
+
+        function collectRevealedKey() {
+          if (!dollObj || dollObj.state === 'COLLECTED' || hasKey || keyCollectBusy) return;
+          keyCollectBusy = true;
+          try {
+            dollObj.state = 'COLLECTED';
+            hasKey = true;
+            phase2GraceTimer = 1.8;
+            gamePhaseState = 'KEY_COLLECTED_GRACE';
+            if (dollObj.keyMesh) dollObj.keyMesh.visible = false;
+            if (dollObj.glow) dollObj.glow.intensity = 0;
+            $('interact-wrap').style.display = 'none';
+            $('dng').style.opacity = '0';
+            if (door && door.userData && door.userData.strip && door.userData.strip.material) {
+              door.userData.strip.material.color.set(0xfff0c8);
+            }
+
+            // Clear active Phase 1 disturbances, thrown projectiles & knockback state
+            phase1Event.active = false;
+            phase1Event.type = null;
+            phase1Event.ghost = null;
+            phase1Event.timer = 0;
+            phase1Event.hitApplied = false;
+            for (const o of thrownObjects) {
+              if (o && o.mesh && sc) sc.remove(o.mesh);
+            }
+            thrownObjects = [];
+            if (playerImpact.active) {
+              playerImpact.active = false;
+              playerImpact.mode = 'NONE';
+              cam.rotation.z = 0;
+            }
+
+            // Reposition every ghost to a safe, wall- and prop-clear spot away from the player
+            for (const g of gs) {
+              const u = g.userData;
+              u.disturbState = null;
+              u.disturbTimer = 0;
+              u.animState = 'IDLE';
+              u.frozen = false;
+              u.frozenTime = 0;
+              u.mode = 'hunt';
+              u.attackCooldown = 0.85;
+              u.stuckTimer = 0;
+              u.dir = null;
+              u.tg = null;
+              g.visible = true;
+
+              const curDist = Math.hypot(g.position.x - P.x, g.position.z - P.z);
+              const homeDist = (typeof u.homeX === 'number' && typeof u.homeZ === 'number')
+                ? Math.hypot(u.homeX - P.x, u.homeZ - P.z)
+                : 0;
+
+              let safeSpot = null;
+              if (curDist >= 7.0 && !wall(g.position.x, g.position.z) && !hitProp(g.position.x, g.position.z, .28) && !blockedByMainDoorWall(g.position.x, g.position.z, .28)) {
+                safeSpot = { x: g.position.x, z: g.position.z };
+              } else if (homeDist >= 7.0 && !wall(u.homeX, u.homeZ) && !hitProp(u.homeX, u.homeZ, .28) && !blockedByMainDoorWall(u.homeX, u.homeZ, .28)) {
+                safeSpot = { x: u.homeX, z: u.homeZ };
+              } else {
+                safeSpot = findSafeGhostSpawn(g.position.x, g.position.z, 7.2);
+              }
+
+              g.position.x = safeSpot.x;
+              g.position.z = safeSpot.z;
+              g.position.y = .05;
+              g.rotation.y = Math.atan2(P.x - g.position.x, P.z - g.position.z);
+            }
+
+            sfxUnlock();
+            $('ky').textContent = 'চাবি: ✓ · দরজায় যাও!';
+            say('পুতুলের ভেতর থেকে চাবি পাওয়া গেছে! সাবধান—এখন ভূতের দিকে তাকিয়ে থাকো, চোখ সরালেই মৃত্যু!', 4200);
+          } finally {
+            keyCollectBusy = false;
+          }
+        }
+
+        function updateWoodenDoll(dt, t) {
+          if (!dollObj) return;
+          const dist = Math.hypot(P.x - dollObj.x, P.z - dollObj.z);
+          const wrap = $('interact-wrap');
+          const btn = $('interact-btn');
+
+          if (dollObj.state === 'INTACT') {
+            // Subtle eerie twitching of the wooden doll under the table
+            dollObj.head.rotation.z = .24 + Math.sin(t * 2.1) * .06;
+            if (dist < 1.65 && !hasKey) {
+              wrap.style.display = 'flex';
+              btn.textContent = puzzleReady ? 'কাঠের পুতুল টেনে ভাঙো [E]' : 'অভিশপ্ত পুতুল (আগে চিহ্ন খুঁজো)';
+            } else {
+              wrap.style.display = 'none';
+            }
+          } else if (dollObj.state === 'BREAKING') {
+            dollObj.breakTimer += dt;
+            const p = Math.min(1, dollObj.breakTimer / 0.85);
+            // Violent shudder, cracks widening, limbs & head separating
+            dollObj.root.position.x = dollObj.x + (Math.random() - .5) * .045;
+            dollObj.root.position.z = dollObj.z + (Math.random() - .5) * .045;
+            dollObj.head.position.y = .26 + p * .12;
+            dollObj.head.rotation.z = .24 + p * 1.1;
+            dollObj.armL.position.x = -.105 - p * .16;
+            dollObj.armL.rotation.z = .42 + p * .9;
+            dollObj.armR.position.x = .105 + p * .16;
+            dollObj.armR.rotation.z = -.58 - p * .9;
+            dollObj.torso.scale.set(1 + p * .25, 1 - p * .2, 1 + p * .25);
+
+            if (p >= 1) {
+              dollObj.state = 'BROKEN_KEY_REVEALED';
+              dollObj.root.visible = false;
+              spawnWoodFragments(dollObj.x, dollObj.z);
+              sfxDollShatter();
+              scheduleLevelTimer(() => { if (state === 'play') sfxKeyReveal(); }, 260);
+              if (dollObj.keyMesh) {
+                dollObj.keyMesh.visible = true;
+              }
+              say('পুতুল ভেঙে টুকরো হয়ে গেছে! ভেতরে একটি গোপন চাবি দেখা যাচ্ছে!', 2600);
+            }
+          } else if (dollObj.state === 'BROKEN_KEY_REVEALED') {
+            if (dollObj.keyMesh) {
+              dollObj.keyMesh.rotation.y += dt * 2.4;
+              dollObj.keyMesh.position.y = .18 + Math.sin(t * 4.5) * .03;
+            }
+            if (dist < 1.55) {
+              wrap.style.display = 'flex';
+              btn.textContent = 'গোপন চাবি নাও [E]';
+            } else {
+              wrap.style.display = 'none';
+            }
+          } else {
+            wrap.style.display = 'none';
+          }
+        }
+
+        function spawnThrownDarkObject(g) {
+          // Find a dark corridor position with clear line of sight to throw an object toward the player
+          let sx = g.position.x;
+          let sz = g.position.z;
+          const dx0 = P.x - sx;
+          const dz0 = P.z - sz;
+          const d0 = Math.hypot(dx0, dz0);
+          if (d0 < 2.2 || d0 > 14) {
+            // Pick a dark corridor spot 5-9 units away with clear path
+            for (let tries = 0; tries < 10; tries++) {
+              const ang = Math.random() * Math.PI * 2;
+              const dist = 5.5 + Math.random() * 3.5;
+              const tx = P.x + Math.cos(ang) * dist;
+              const tz = P.z + Math.sin(ang) * dist;
+              if (wall(tx, tz)) continue;
+              let blocked = false;
+              for (let s = .4; s < dist; s += .35) {
+                if (wall(P.x + Math.cos(ang) * s, P.z + Math.sin(ang) * s)) {
+                  blocked = true;
+                  break;
+                }
+              }
+              if (!blocked) {
+                sx = tx;
+                sz = tz;
+                break;
+              }
+            }
+          }
+
+          const dx = P.x - sx;
+          const dz = P.z - sz;
+          const dist = Math.hypot(dx, dz) || 1;
+          // Ensure path isn't blocked by solid walls
+          for (let s = .4; s < dist - .3; s += .35) {
+            if (wall(sx + (dx / dist) * s, sz + (dz / dist) * s)) return false;
+          }
+
+          const objMesh = new T.Mesh(
+            new T.DodecahedronGeometry(.14, 0),
+            new T.MeshStandardMaterial({ map: WOOD, color: 0x3a2618, roughness: .9 })
+          );
+          objMesh.position.set(sx, 1.25, sz);
+          sc.add(objMesh);
+
+          const speed = 8.4;
+          thrownObjects.push({
+            mesh: objMesh,
+            vx: (dx / dist) * speed,
+            vy: .65,
+            vz: (dz / dist) * speed,
+            life: 2.2
+          });
+          sfxThrowImpact();
+          return true;
+        }
+
+        function updateThrownObjects(dt) {
+          for (let i = thrownObjects.length - 1; i >= 0; i--) {
+            const o = thrownObjects[i];
+            o.life -= dt;
+            o.vy -= 3.2 * dt;
+            const nx = o.mesh.position.x + o.vx * dt;
+            const nz = o.mesh.position.z + o.vz * dt;
+            o.mesh.position.y += o.vy * dt;
+            o.mesh.rotation.x += 9 * dt;
+            o.mesh.rotation.z += 7 * dt;
+
+            const hitWall = wall(nx, nz) || o.mesh.position.y <= .08;
+            const hitPlayer = Math.hypot(nx - P.x, nz - P.z) < .58 && !hasKey;
+
+            if (hitPlayer) {
+              sfxThrowImpact();
+              triggerPlayerImpact('KNOCKBACK', o.vx, o.vz, 4.4);
+              sc.remove(o.mesh);
+              thrownObjects.splice(i, 1);
+              continue;
+            }
+            if (hitWall || o.life <= 0) {
+              if (hitWall) sfxThrowImpact();
+              sc.remove(o.mesh);
+              thrownObjects.splice(i, 1);
+              continue;
+            }
+            o.mesh.position.set(nx, o.mesh.position.y, nz);
+          }
+        }
+
+        function triggerPhase1HorrorEvent(g) {
+          if (phase1Event.active || hasKey || state !== 'play' || playerImpact.active || trapPull) return false;
+          const dist = Math.hypot(P.x - g.position.x, P.z - g.position.z);
+          if (dist > 13) return false;
+
+          const roll = Math.random();
+          let type = 'SUDDEN_KNOCKBACK';
+          if (roll < .34) type = 'SUDDEN_KNOCKBACK';
+          else if (roll < .68) type = 'THROW_OBJECT';
+          else type = 'FACE_JUMPSCARE';
+
+          if (type === 'THROW_OBJECT') {
+            if (!spawnThrownDarkObject(g)) return false;
+            phase1Event.active = true;
+            phase1Event.type = 'THROW_OBJECT';
+            phase1Event.ghost = g;
+            phase1Event.timer = 1.2;
+            phase1Event.cooldown = 7.5 + Math.random() * 5.5;
+            gamePhaseState = 'PHASE1_DISTURBANCE';
+            say('অন্ধকার করিডোর থেকে কিছু একটা ছুড়ে মারা হয়েছে!', 1800);
+            return true;
+          }
+
+          if (type === 'FACE_JUMPSCARE') {
+            // Ghost vanishes from current spot and suddenly appears right in front of the player's face
+            const fx = -Math.sin(yaw);
+            const fz = -Math.cos(yaw);
+            const jx = P.x + fx * .88;
+            const jz = P.z + fz * .88;
+            if (wall(jx, jz)) return false;
+            sfxGhostTeleport();
+            g.position.set(jx, .04, jz);
+            g.rotation.y = Math.atan2(P.x - jx, P.z - jz);
+            g.visible = true;
+            g.userData.disturbState = 'FACE_JUMPSCARE';
+            g.userData.disturbTimer = 0;
+
+            phase1Event.active = true;
+            phase1Event.type = 'FACE_JUMPSCARE';
+            phase1Event.ghost = g;
+            phase1Event.timer = 0.95;
+            phase1Event.cooldown = 9.0 + Math.random() * 6.0;
+            gamePhaseState = 'PHASE1_DISTURBANCE';
+            playerImpact.flash = .7;
+            sfxGhostAppear();
+            playHorrorScream();
+            return true;
+          }
+
+          // SUDDEN_KNOCKBACK / KNOCKDOWN: Ghost aggressively rushes even if looked at, knocks player down/back, then retreats home
+          const fx = -Math.sin(yaw);
+          const fz = -Math.cos(yaw);
+          const ax = P.x + fx * 2.4;
+          const az = P.z + fz * 2.4;
+          if (!wall(ax, az)) {
+            g.position.set(ax, .04, az);
+          }
+          g.visible = true;
+          g.userData.disturbState = 'KNOCKBACK_APPROACH';
+          g.userData.disturbTimer = 0;
+
+          phase1Event.active = true;
+          phase1Event.type = 'SUDDEN_KNOCKBACK';
+          phase1Event.ghost = g;
+          phase1Event.timer = 1.5;
+          phase1Event.hitApplied = false;
+          phase1Event.cooldown = 8.5 + Math.random() * 6.0;
+          gamePhaseState = 'PHASE1_DISTURBANCE';
+          sfxGhostAppear();
+          return true;
+        }
+
+        function returnGhostToHome(g) {
+          const u = g.userData;
+          u.disturbState = null;
+          u.disturbTimer = 0;
+          if (u.homeX && u.homeZ && !wall(u.homeX, u.homeZ)) {
+            g.position.x = u.homeX;
+            g.position.z = u.homeZ;
+          } else {
+            relocate(g);
+          }
+          g.visible = true;
+          u.mode = 'w';
+          pick(g);
+          sfxGhostTeleport();
+        }
+
+        function updatePhase1Ghost(g, dt, t, pdv) {
+          const u = g.userData;
+          // Phase 1: Looking at the ghost NEVER freezes it!
+          if (u.disturbState === 'FACE_JUMPSCARE') {
+            u.disturbTimer += dt;
+            const fx = -Math.sin(yaw);
+            const fz = -Math.cos(yaw);
+            const jx = P.x + fx * .82;
+            const jz = P.z + fz * .82;
+            if (!wall(jx, jz)) {
+              g.position.x = jx;
+              g.position.z = jz;
+            }
+            g.rotation.y = Math.atan2(P.x - g.position.x, P.z - g.position.z);
+            // Intense camera shake during jumpscare
+            cam.position.x += Math.sin(t * 48) * .022;
+            cam.position.y += Math.cos(t * 53) * .018;
+            if (u.disturbTimer >= 0.92) {
+              returnGhostToHome(g);
+              phase1Event.active = false;
+              phase1Event.type = null;
+              phase1Event.ghost = null;
+              if (!playerImpact.active && state === 'play') gamePhaseState = 'SEARCHING_DOLL';
+            }
+            return;
+          }
+
+          if (u.disturbState === 'KNOCKBACK_APPROACH' || u.disturbState === 'KNOCKBACK_STRIKE') {
+            u.disturbTimer += dt;
+            const dx = P.x - g.position.x;
+            const dz = P.z - g.position.z;
+            const dist = Math.hypot(dx, dz) || 1;
+            turn(g, Math.atan2(dx, dz), dt * 3);
+
+            if (dist > .95 && !phase1Event.hitApplied) {
+              const step = Math.min(dist - .85, 6.8 * dt);
+              const nx = g.position.x + (dx / dist) * step;
+              const nz = g.position.z + (dz / dist) * step;
+              if (!wall(nx, nz)) {
+                g.position.x = nx;
+                g.position.z = nz;
+              }
+            } else if (!phase1Event.hitApplied) {
+              phase1Event.hitApplied = true;
+              u.disturbState = 'KNOCKBACK_STRIKE';
+              // Alternate between sideways/backward knockback and full knockdown (non-lethal in Phase 1)
+              const sideSign = Math.random() < .5 ? -1 : 1;
+              const pushX = (dx / dist) * 5.2 + (-dz / dist) * sideSign * 2.4;
+              const pushZ = (dz / dist) * 5.2 + (dx / dist) * sideSign * 2.4;
+              const impactType = Math.random() < .45 ? 'KNOCKDOWN' : 'KNOCKBACK';
+              triggerPlayerImpact(impactType, pushX, pushZ, 5.6);
+              playHorrorScream();
+            }
+
+            if (u.disturbTimer >= 1.35) {
+              returnGhostToHome(g);
+              phase1Event.active = false;
+              phase1Event.type = null;
+              phase1Event.ghost = null;
+            }
+            return;
+          }
+
+          // Standard Phase 1 stalking/prowling behavior (never frozen by gaze)
+          shy(g, dt, pdv);
+        }
+
+        function triggerPhase2Death(g) {
+          if (state === 'dead' || deathSequence.active || phase2GraceTimer > 0) return;
+          deathSequence.active = true;
+          deathSequence.timer = 0;
+          deathSequence.duration = 0.9;
+          deathSequence.ghost = g;
+          deathSequence.title = 'ভূত তোমাকে ধরে ফেলেছে';
+          deathSequence.desc = 'চাবি নেওয়ার পর চোখ সরালেই সে তোমাকে ধরে ফেলবে। সরাসরি ওর দিকে তাকিয়ে থাকো!';
+          deathSequence.btn = 'আবার চেষ্টা';
+          deathSequence.onConfirm = () => start(lvl);
+
+          gamePhaseState = 'PLAYER_DEATH_SEQUENCE';
+          playerImpact.active = false;
+          $('interact-wrap').style.display = 'none';
+          $('dng').style.opacity = 0;
+          if (stG) stG.gain.value = 0;
+
+          if (g) {
+            const fx = -Math.sin(yaw);
+            const fz = -Math.cos(yaw);
+            const dx = P.x + fx * .85;
+            const dz = P.z + fz * .85;
+            if (!wall(dx, dz) && !hitProp(dx, dz, .22)) {
+              g.position.set(dx, .04, dz);
+            }
+            g.rotation.y = Math.atan2(P.x - g.position.x, P.z - g.position.z);
+            g.userData.animState = 'DEATH_ATTACK';
+          }
+
+          sfxDie();
+          playHorrorScream();
+        }
+
+        function updateDeathSequence(dt, t) {
+          if (!deathSequence.active) return false;
+          deathSequence.timer += dt;
+          const g = deathSequence.ghost;
+          if (g && g.userData) {
+            g.rotation.y = Math.atan2(P.x - g.position.x, P.z - g.position.z);
+            animGhost(g, g.userData, 1, false, t, dt);
+          }
+          cam.position.set(
+            P.x + (Math.random() - .5) * .03,
+            1.3 + (Math.random() - .5) * .025,
+            P.z + (Math.random() - .5) * .03
+          );
+          cam.rotation.set(pitch, yaw, Math.sin(t * 24) * .04);
+
+          if (deathSequence.timer >= deathSequence.duration) {
+            const title = deathSequence.title;
+            const desc = deathSequence.desc;
+            const btn = deathSequence.btn;
+            const cb = deathSequence.onConfirm;
+            deathSequence.active = false;
+            cam.rotation.z = 0;
+            state = 'dead';
+            ov(title, desc, btn, cb);
+          }
+          return true;
+        }
+
+
+        /* ---------- Controls: Keyboard, Mouse & Touch ---------- */
+        const keys = { w: 0, a: 0, s: 0, d: 0 };
+        const joy = { x: 0, y: 0 };
+        const KM = { w: 'w', arrowup: 'w', a: 'a', arrowleft: 'a', s: 's', arrowdown: 's', d: 'd', arrowright: 'd' };
+        $('interact-btn').addEventListener('click', interactWithDoll);
+        $('interact-btn').addEventListener('touchstart', e => {
+          e.stopPropagation();
+          interactWithDoll();
+        }, { passive: true });
+        addEventListener('keydown', e => {
+          const kl = e.key.toLowerCase();
+          if (kl === 'e' || kl === 'f') {
+            interactWithDoll();
+            return;
+          }
+          const k = KM[kl];
+          if (k) keys[k] = 1;
+        });
+        addEventListener('keyup', e => {
+          const k = KM[e.key.toLowerCase()];
+          if (k) keys[k] = 0;
+        });
+
+        function look(dx, dy) {
+          tyaw -= dx * .0055;
+          tpitch = Math.max(-1.1, Math.min(1.1, tpitch - dy * .0045));
+        }
+
+        let md = false;
+        R.domElement.addEventListener('mousedown', () => md = true);
+        addEventListener('mouseup', () => md = false);
+        addEventListener('mousemove', e => {
+          if (md) look(e.movementX, e.movementY);
+        });
+
+        let jt = null;
+        let lt = null;
+        let lx = 0;
+        let ly = 0;
+
+        function jmove(t) {
+          const r = $('joy').getBoundingClientRect();
+          const cx = r.left + 55;
+          const cy = r.top + 55;
+          const sx = t.clientX - cx;
+          const sy = t.clientY - cy;
+          const dx = ROT ? sy : sx;
+          const dy = ROT ? -sx : sy;
+          const h = Math.hypot(dx, dy) || 1;
+          const k = Math.min(1, h / 55);
+          joy.x = dx / h * k;
+          joy.y = dy / h * k;
+          $('knob').style.transform = `translate(${joy.x * 40}px,${joy.y * 40}px)`;
+        }
+
+        addEventListener('touchstart', e => {
+          if (e.target.tagName !== 'BUTTON' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'LABEL') {
+            e.preventDefault();
+          }
+          for (const t of e.changedTouches) {
+            if (t.target.tagName === 'BUTTON' || t.target.tagName === 'INPUT' || t.target.tagName === 'LABEL') continue;
+            if ((ROT ? t.clientY : t.clientX) < (ROT ? innerHeight : innerWidth) / 2 && jt === null) {
+              jt = t.identifier;
+              jmove(t);
+            } else if (lt === null) {
+              lt = t.identifier;
+              lx = t.clientX;
+              ly = t.clientY;
+            }
+          }
+        }, { passive: false });
+
+        addEventListener('touchmove', e => {
+          e.preventDefault();
+          for (const t of e.changedTouches) {
+            if (t.identifier === jt) jmove(t);
+            else if (t.identifier === lt) {
+              const ddx = t.clientX - lx;
+              const ddy = t.clientY - ly;
+              if (ROT) look(ddy, -ddx);
+              else look(ddx, ddy);
+              lx = t.clientX;
+              ly = t.clientY;
+            }
+          }
+        }, { passive: false });
+
+        function tend(e) {
+          for (const t of e.changedTouches) {
+            if (t.identifier === jt) {
+              jt = null;
+              joy.x = joy.y = 0;
+              $('knob').style.transform = '';
+            }
+            if (t.identifier === lt) lt = null;
+          }
+        }
+        addEventListener('touchend', tend);
+        addEventListener('touchcancel', tend);
+
+        /* ---------- Simulation Loop ---------- */
+        function update(dt, t) {
+          if (updateDeathSequence(dt, t)) return;
+          if (phase2GraceTimer > 0) phase2GraceTimer = Math.max(0, phase2GraceTimer - dt);
+          const impactLock = updatePlayerImpact(dt);
+
+          if (!impactLock) {
+            const kl = Math.min(1, dt * 16);
+            yaw += (tyaw - yaw) * kl;
+            pitch += (tpitch - pitch) * kl;
+
+            const ix = joy.x + keys.d - keys.a;
+            const iy = joy.y + keys.s - keys.w;
+            const l = Math.hypot(ix, iy);
+            let tx = 0;
+            let tz = 0;
+            if (l > .05) {
+              const s = 3.3 * Math.min(1, l) / l;
+              tx = (Math.cos(yaw) * ix + Math.sin(yaw) * iy) * s;
+              tz = (-Math.sin(yaw) * ix + Math.cos(yaw) * iy) * s;
+            }
+
+            const a = Math.min(1, dt * 9);
+            vx += (tx - vx) * a;
+            vz += (tz - vz) * a;
+            if (canMove(P.x + vx * dt, P.z)) P.x += vx * dt;
+            if (canMove(P.x, P.z + vz * dt)) P.z += vz * dt;
+
+            const spd = Math.hypot(vx, vz);
+            bob += dt * spd * 2.6;
+            const st = Math.floor(bob / Math.PI);
+            if (st !== lastStep) {
+              lastStep = st;
+              if (spd > .8) noise(.09, .07, 260);
+            }
+
+            cam.position.set(P.x, 1.3 + Math.sin(bob) * .035 * Math.min(1, spd / 2), P.z);
+            cam.rotation.set(pitch, yaw, 0);
+          } else {
+            vx = 0;
+            vz = 0;
+          }
+
+          // Tuck the lantern and hand inward smoothly when near walls, closed doors, or main exit boundary.
+          const spdNow = Math.hypot(vx, vz);
+          const lx0 = .34 + Math.sin(bob * .5) * .012;
+          const ly0 = -.32 + Math.abs(Math.cos(bob)) * .015;
+          const lz0 = -.66;
+          const fwdX = -Math.sin(yaw);
+          const fwdZ = -Math.cos(yaw);
+          const rtX = Math.cos(yaw);
+          const rtZ = -Math.sin(yaw);
+          const handOffsetX = fwdX * (-lz0) + rtX * lx0;
+          const handOffsetZ = fwdZ * (-lz0) + rtZ * lx0;
+
+          let pull = 0;
+          for (const step of [.4, .72, 1.05]) {
+            const cx = cam.position.x + handOffsetX * step;
+            const cz = cam.position.z + handOffsetZ * step;
+            if (wall(cx, cz) || blockedByMainDoorWall(cx, cz, .06)) {
+              pull = Math.max(pull, 1.15 - step * .72);
+            }
+          }
+          pull = Math.min(.78, pull);
+          lan.userData.pull = (lan.userData.pull || 0) + ((pull - (lan.userData.pull || 0)) * Math.min(1, dt * 18));
+          const pPull = lan.userData.pull;
+
+          lan.position.set(lx0 * (1 - pPull * .72), ly0 * (1 - pPull * .25), lz0 * (1 - pPull * .68));
+          lan.rotation.set(.1 + pPull * .35, -.12 - pPull * .45, Math.sin(t * 1.6) * .03 + Math.sin(bob * .5) * .03 * Math.min(1, spdNow / 2));
+
+          const fl = Math.sin(t * 9) * .05 + Math.sin(t * 23.1) * .03 + Math.random() * .06;
+          lamp.intensity = (.7 + fl) * lampFx(dt);
+          lan.userData.glass.material.color.setRGB(1, .69, .29).multiplyScalar(Math.min(1, lamp.intensity / .7 + .15));
+          lan.userData.flame.scale.set(1 + fl, 1.6 + fl * 3, 1 + fl);
+
+          const c = [Math.floor(P.x / CS), Math.floor(P.z / CS)];
+          if (c[0] !== pc[0] || c[1] !== pc[1]) {
+            pc = c;
+            pd = bfs(c[0], c[1]);
+          }
+
+          updateWoodenDoll(dt, t);
+          updateWoodFragments(dt);
+          updateThrownObjects(dt);
+          updateBackTurnScare(dt);
+          updatePuzzleRooms(dt, t);
+          updateTrapPull(dt, t);
+          updBugs(dt);
+          updWatcher(dt);
+          updDoor(dt);
+          updDecor(dt, t);
+
+          evT -= dt;
+          if (evT <= 0 && !wch) {
+            evT = spawnWatcher() ? 6 + Math.random() * 8 : 2;
+          }
+
+          // Phase 1 random horror event scheduler (only before doll is broken and key collected)
+          if (!hasKey && state === 'play') {
+            if (phase1Event.active) {
+              phase1Event.timer -= dt;
+              if (phase1Event.timer <= 0 && phase1Event.type === 'THROW_OBJECT') {
+                phase1Event.active = false;
+                phase1Event.type = null;
+                phase1Event.ghost = null;
+                if (!playerImpact.active) gamePhaseState = 'SEARCHING_DOLL';
+              }
+            } else {
+              phase1Event.cooldown -= dt;
+              if (phase1Event.cooldown <= 0 && gs.length > 0) {
+                const chosenG = gs[Math.random() * gs.length | 0];
+                if (!triggerPhase1HorrorEvent(chosenG)) {
+                  phase1Event.cooldown = 2.5;
+                }
+              }
+            }
+          }
+
+          let near = 99;
+          let nearG = null;
+          for (const g of gs) {
+            const u = g.userData;
+            // Gaze freeze applies ONLY in Phase 2 (after wooden doll is broken & key collected)
+            const fz = hasKey && seen(g);
+            u.frozen = fz;
+            const mv = fz ? 0 : 1;
+            animGhost(g, u, mv, fz, t, dt);
+            u.m.position.x += (0 - u.m.position.x) * Math.min(1, dt * 2);
+
+            const gc = [Math.floor(g.position.x / CS), Math.floor(g.position.z / CS)];
+            const pdv = pd[gc[1]] ? pd[gc[1]][gc[0]] : -1;
+            const pathD = pdv < 0 ? 99 : pdv * CS;
+            if (pathD < near) {
+              near = pathD;
+              nearG = g;
+            }
+
+            if (hasKey) {
+              // PHASE 2: Deadly Gaze-Freeze Hunter
+              if (fz) {
+                gamePhaseState = 'GHOST_FROZEN';
+                u.stuckTimer = 0;
+              } else {
+                gamePhaseState = 'PHASE2_STALKING';
+                const [tx2, tz2] = findGhostNextTarget(g, gc, pdv);
+                const dx = tx2 - g.position.x;
+                const dz = tz2 - g.position.z;
+                const h = Math.hypot(dx, dz) || 1;
+                turn(g, Math.atan2(dx, dz), dt * 2.2);
+
+                const archetypeSpeed = [1, .92, 1.18, 1.0, 1.26][Math.min(4, u.variant || 0)];
+                const closeRush = pathD < 6.5 ? 1.22 : 1.0;
+                const burst = 1.2 + .42 * Math.max(0, Math.sin(t * 2.8 + u.ph));
+                const sp = (3.45 + .25 * lvl) * archetypeSpeed * closeRush * burst * dt;
+
+                const dirX = dx / h;
+                const dirZ = dz / h;
+                const stepLen = Math.min(sp, h);
+                const mx = dirX * stepLen;
+                const mz = dirZ * stepLen;
+
+                const prevX = g.position.x;
+                const prevZ = g.position.z;
+
+                if (!wall(g.position.x + mx + Math.sign(mx) * .22, g.position.z) && !hitProp(g.position.x + mx, g.position.z, .22)) {
+                  g.position.x += mx;
+                }
+                if (!wall(g.position.x, g.position.z + mz + Math.sign(mz) * .22) && !hitProp(g.position.x, g.position.z + mz, .22)) {
+                  g.position.z += mz;
+                }
+
+                const moved = Math.hypot(g.position.x - prevX, g.position.z - prevZ);
+                if (moved < stepLen * 0.25) {
+                  u.stuckTimer = (u.stuckTimer || 0) + dt;
+                  const perpX = -dirZ * sp * 0.85;
+                  const perpZ = dirX * sp * 0.85;
+                  if (!wall(g.position.x + perpX + Math.sign(perpX) * .22, g.position.z + perpZ + Math.sign(perpZ) * .22) && !hitProp(g.position.x + perpX, g.position.z + perpZ, .22)) {
+                    g.position.x += perpX;
+                    g.position.z += perpZ;
+                  } else if (!wall(g.position.x - perpX - Math.sign(perpX) * .22, g.position.z - perpZ - Math.sign(perpZ) * .22) && !hitProp(g.position.x - perpX, g.position.z - perpZ, .22)) {
+                    g.position.x -= perpX;
+                    g.position.z -= perpZ;
+                  }
+                  if (u.stuckTimer > 0.6) {
+                    u.stuckTimer = 0;
+                    const cellCx = cc(gc[0]);
+                    const cellCz = cc(gc[1]);
+                    if (openC(gc[0], gc[1]) && !hitProp(cellCx, cellCz, .22)) {
+                      g.position.x += (cellCx - g.position.x) * 0.5;
+                      g.position.z += (cellCz - g.position.z) * 0.5;
+                    }
+                  }
+                } else {
+                  u.stuckTimer = 0;
+                }
+
+                if (phase2GraceTimer <= 0 && hasClearCatchPath(g)) {
+                  triggerPhase2Death(g);
+                  return;
+                }
+              }
+            } else {
+              // PHASE 1: Aggressive disturbance ghost (looking at it does NOT freeze it; non-lethal)
+              updatePhase1Ghost(g, dt, t, pdv);
+            }
+          }
+
+          lastNear = near;
+          const dg = Math.max(0, 1 - near / 9);
+          updateExternalHorrorAudio(near);
+          $('dng').style.opacity = hasKey ? '0' : dg * (.35 + .25 * Math.sin(t * 8));
+          if (near < 4 && hasKey && !impactLock) {
+            cam.position.x += Math.sin(t * 31) * .008;
+            cam.position.y += Math.sin(t * 37) * .006;
+          }
+
+          if (AC) {
+            const now = AC.currentTime;
+            stG.gain.setTargetAtTime(0, now, .4);
+            stO1.frequency.setTargetAtTime(110 + dg * 14, now, .6);
+            stO2.frequency.setTargetAtTime(82.4 + dg * 10, now, .6);
+            ambT -= dt;
+            if (ambT <= 0) {
+              ambient();
+              ambT = 4 + Math.random() * 8;
+            }
+            drone.gain.setTargetAtTime(hasKey ? .065 : .045, now, .3);
+            hbT -= dt;
+            const hbn = Math.max(0, 1 - lastNear / (hasKey ? 14 : 9)) * (hasKey ? 1 : .6);
+            if (hbn > .1 && hbT <= 0) {
+              heartbeat(.12 + hbn * .5);
+              hbT = 1.2 - hbn * .75;
+            }
+            moanT -= dt;
+            if (moanT <= 0 && nearG && hasKey && near < 12) {
+              const dx = nearG.position.x - P.x;
+              const dz = nearG.position.z - P.z;
+              cam.getWorldDirection(fw);
+              rt.set(-fw.z, 0, fw.x).normalize();
+              const dl = Math.hypot(dx, dz) || 1;
+              const pan = (dx * rt.x + dz * rt.z) / dl;
+              const vol = .04 + .1 * Math.max(0, 1 - near / 12);
+              if (Math.random() < .6) breath(pan, vol * .8);
+              else whisper(pan, vol * .7);
+              moanT = (hasKey ? 4 : 7) + Math.random() * (hasKey ? 5 : 8);
+            }
+          }
+
+          if (Math.abs(P.z - door.position.z) < .9 && P.x > doorX - 2.4) {
+            if (hasKey) {
+              if (P.x < doorX + .55) return;
+              gamePhaseState = 'LEVEL_COMPLETE';
+              $('interact-wrap').style.display = 'none';
+              $('dng').style.opacity = 0;
+              if (stG) stG.gain.value = 0;
+              sfxDoor();
+              if (lvl < 4) ov('দরজা খুলে গেছে', 'পরের লেভেল: ' + NAMES[lvl + 1], 'পরের লেভেল', () => start(lvl + 1));
+              else ov('তুমি জিতে গেছো!', 'কাঠের পুতুল ভেঙে চাবি নিয়ে তুমি সবগুলো দরজা পার হয়েছো।', 'আবার খেলো', () => start(0));
+              return;
+            } else if (t - doorMsgT > 3) {
+              doorMsgT = t;
+              say('দরজা বন্ধ। টেবিলের নিচের কাঠের পুতুল ভেঙে চাবি বের করো।');
+            }
+          }
+        }
+
+        let last = performance.now();
+        let pageHidden = document.hidden;
+        document.addEventListener('visibilitychange', () => {
+          pageHidden = document.hidden;
+          last = performance.now();
+          if (pageHidden) {
+            joy.x = joy.y = 0;
+            keys.w = keys.a = keys.s = keys.d = 0;
+          }
+        });
+
+        let runtimeErrorCount = 0;
+        function handleRuntimeError(err) {
+          runtimeErrorCount++;
+          console.error('Game runtime warning:', err);
+          last = performance.now();
+          if (state !== 'play') return;
+          if (runtimeErrorCount >= 4) {
+            state = 'menu';
+            if (AC) {
+              try {
+                if (drone) drone.gain.setTargetAtTime(0, AC.currentTime, .05);
+                AC.suspend().catch(() => {});
+              } catch (e) {}
+            }
+            const detail = (err && err.message || 'অজানা ত্রুটি').toString().slice(0, 180);
+            ov('গেম চলার সময় সমস্যা হয়েছে', 'গেমের ভেতরে একটি ত্রুটি হয়েছে। আবার চেষ্টা করো।\nত্রুটি: ' + detail, 'আবার চেষ্টা', () => start(lvl));
+          }
+        }
+
+        function loop(now) {
+          requestAnimationFrame(loop);
+          if (pageHidden) {
+            last = now;
+            return;
+          }
+          const dt = Math.min((now - last) / 1000, .05);
+          last = now;
+          if (state === 'play') {
+            try {
+              if (!paperPaused) {
+                update(dt, now / 1000);
+                perf(dt);
+              }
+            } catch (err) {
+              handleRuntimeError(err);
+            }
+            try {
+              if (sc && cam && R) R.render(sc, cam);
+            } catch (renderErr) {
+              console.error('Render warning:', renderErr);
+            }
+          }
+        }
+        requestAnimationFrame(loop);
+
+        ov(
+          'ভূতের হৃদয়',
+          'প্রথম ধাপ: টেবিলের নিচে লুকানো অভিশপ্ত কাঠের পুতুলটি খুঁজে ভেঙে ফেলো। এ সময় ভূতের দিকে তাকালেও সে থামবে না—সে ধাক্কা দিতে বা অন্ধকার থেকে জিনিস ছুড়তে পারে।\nদ্বিতীয় ধাপ: পুতুল ভেঙে ভেতরের গোপন চাবি নেওয়ার পর ভূত মারাত্মক শিকারি হয়ে উঠবে—তখন ওর দিকে তাকিয়ে থাকলে সে জমে যাবে, কিন্তু চোখ সরালেই মৃত্যু!',
+          'শুরু করো',
+          () => start(0)
+        );
+      } catch (bootError) {
+        console.error('Game boot failed:', bootError);
+        const title = document.getElementById('t');
+        const desc = document.getElementById('d');
+        const btn = document.getElementById('b');
+        const fs = document.getElementById('fl');
+        title.textContent = 'গেম চালু করা যায়নি';
+        desc.textContent = (bootError && bootError.message || 'একটি অপ্রত্যাশিত সমস্যা হয়েছে') + '\nইন্টারনেট সংযোগ ও WebGL সমর্থন পরীক্ষা করে আবার চেষ্টা করো।';
+        btn.textContent = 'আবার চেষ্টা';
+        btn.onclick = () => location.reload();
+        fs.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>
