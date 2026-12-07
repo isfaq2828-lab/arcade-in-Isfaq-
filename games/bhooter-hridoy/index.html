@@ -187,56 +187,81 @@
       top: 31px;
     }
 
+    /* Compact, scroll-safe instruction sheet for short and narrow mobile screens. */
     #paper-note {
-      position: fixed;
+      position: absolute;
       inset: 0;
       z-index: 40;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      box-sizing: border-box;
+      padding: 8px;
       background: rgba(0, 0, 0, .78);
+      overflow: hidden;
     }
 
     #paper-sheet {
-      max-width: 460px;
-      width: 100%;
+      box-sizing: border-box;
+      width: min(100%, 460px);
+      max-width: min(460px, calc(100% - 16px), calc(100dvh - 16px));
+      max-height: min(calc(100% - 16px), calc(100vw - 16px));
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
       background: linear-gradient(160deg, #ead8b1 0%, #d4b886 58%, #bc9963 100%);
       color: #241509;
       border: 2px solid #5e3e1c;
       border-radius: 8px;
-      padding: 20px 22px;
+      padding: clamp(11px, 2.8vw, 18px) clamp(13px, 3.2vw, 20px);
       box-shadow: 0 14px 40px rgba(0, 0, 0, .85), inset 0 0 28px rgba(82, 46, 14, .28);
       text-align: left;
-      line-height: 1.55;
-      font-size: 14.5px;
+      line-height: 1.42;
+      font-size: clamp(12px, 2.8vw, 14px);
     }
 
     #paper-sheet h2 {
-      margin: 0 0 8px;
-      font-size: 20px;
+      margin: 0 0 7px;
+      font-size: clamp(16px, 4vw, 19px);
+      line-height: 1.25;
       color: #6b110d;
       border-bottom: 1px dashed rgba(94, 62, 28, .45);
       padding-bottom: 6px;
     }
 
     #paper-sheet ul {
-      margin: 8px 0 14px;
-      padding-left: 20px;
+      margin: 7px 0 10px;
+      padding-left: 19px;
     }
 
     #paper-sheet li {
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     #paper-close {
       background: #6b110d;
       color: #f7ebd2;
-      font-size: 15px;
-      padding: 9px 22px;
+      font-size: clamp(13px, 3.2vw, 15px);
+      padding: 8px 18px;
+      min-height: 38px;
       border-radius: 7px;
       display: block;
-      margin-left: auto;
+      margin: 8px 0 0 auto;
+      flex: 0 0 auto;
+    }
+
+    @media (max-height: 520px), (max-width: 360px) {
+      #paper-note { padding: 5px; }
+      #paper-sheet {
+        padding: 9px 11px;
+        font-size: 12px;
+        line-height: 1.32;
+      }
+      #paper-sheet h2 { font-size: 16px; margin-bottom: 5px; }
+      #paper-sheet ul { margin: 5px 0 7px; padding-left: 17px; }
+      #paper-sheet li { margin-bottom: 3px; }
+      #paper-close { min-height: 34px; padding: 6px 14px; margin-top: 5px; }
     }
   </style>
 </head>
