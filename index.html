@@ -198,6 +198,13 @@ body:before{opacity:.17;background-image:radial-gradient(1px 1px at 12% 18%,#d6f
 }
 @media(prefers-reduced-motion:reduce){body:before{animation:none}}
 
+
+/* Accessible website language switcher */
+.language-wrap{display:flex;align-items:center;gap:7px;flex:0 0 auto;color:#b9d8c5;font-size:11px;font-weight:800}
+.language-select{height:41px;max-width:132px;padding:0 28px 0 11px;border:1px solid #477b4c;border-radius:12px;background:#0b140e;color:#f4f8f4;font:700 12px inherit;outline:none;cursor:pointer}
+.language-select:focus{border-color:#82d68b;box-shadow:0 0 0 3px #43a85d33}
+@media(max-width:760px){.language-wrap{gap:4px}.language-select{height:38px;max-width:104px;padding:0 20px 0 7px;font-size:11px}}
+
 </style>
 </head>
 <body>
@@ -222,7 +229,7 @@ body:before{opacity:.17;background-image:radial-gradient(1px 1px at 12% 18%,#d6f
   <div class="topbar">
     <div class="mobile-brand">ISFAQ <span>GAMING HUB</span></div>
     <label class="search"><input id="search" type="search" placeholder="Search games..." aria-label="Search games"><span>⌕</span></label>
-    <div class="top-actions"><div class="icon-btn" aria-hidden="true">✉</div><div class="icon-btn" aria-hidden="true">♧</div><div class="profile"><span class="avatar">👾</span><span><b>Guest Player</b><small>Your game library</small></span></div></div>
+    <div class="top-actions"><label class="language-wrap" for="site-language"><span aria-hidden="true">文</span><select class="language-select" id="site-language" aria-label="Choose website language"><option value="bn">বাংলা</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="ar">العربية</option></select></label><div class="icon-btn" aria-hidden="true">✉</div><div class="icon-btn" aria-hidden="true">♧</div><div class="profile"><span class="avatar">👾</span><span><b>Guest Player</b><small>Your game library</small></span></div></div>
   </div>
 
   <section class="hero console-hero" aria-labelledby="featured-title">
@@ -274,6 +281,120 @@ body:before{opacity:.17;background-image:radial-gradient(1px 1px at 12% 18%,#d6f
 (() => {
   'use strict';
   const HISTORY_KEY = 'isfaqGamingHub.playHistory.v1';
+  // Website-wide translations. Game titles and game URLs remain unchanged.
+  const LANGUAGE_KEY = 'isfaqGamingHub.language.v1';
+  const translations = {
+    bn: {
+      'Home':'হোম','Categories':'ক্যাটাগরি','Library':'গেম লাইব্রেরি','Recently played':'সাম্প্রতিক খেলা','Visitors':'ভিজিটর',
+      'DISCOVER':'আবিষ্কার করুন','MORE':'আরও','About':'আমাদের সম্পর্কে','Contact':'যোগাযোগ',
+      'Ready for a new run?':'নতুন গেম খেলতে প্রস্তুত?','Pick a game and jump straight into the action.':'একটি গেম বেছে নিন এবং খেলা শুরু করুন।','Go to library':'গেম লাইব্রেরিতে যান',
+      'Search games...':'গেম খুঁজুন...','YOUR PERSONAL ARCADE':'আপনার নিজের গেমিং জগৎ','LEVEL UP':'নিজের দক্ষতা বাড়ান','YOUR PLAY':'খেলা উপভোগ করুন',
+      'One destination. A growing collection of original games. Pick your next challenge and jump straight into the action.':'এক জায়গায় অনেক মজার গেম। পছন্দের চ্যালেঞ্জ বেছে নিয়ে খেলা শুরু করুন।',
+      '05':'০৫','GAMES READY':'টি গেম প্রস্তুত','100%':'১০০%','FREE TO PLAY':'সম্পূর্ণ ফ্রি','▶ PLAY FEATURED GAME':'▶ বিশেষ গেম খেলুন',
+      'NEXT-GEN BROWSER GAMING':'নতুন প্রজন্মের ব্রাউজার গেম','NO DOWNLOAD REQUIRED':'ডাউনলোড লাগবে না',
+      'Gaming Hub at a glance':'গেমিং হাব এক নজরে','Your activity and this device\'s play history':'আপনার কার্যকলাপ ও এই ডিভাইসের খেলার ইতিহাস',
+      'Available games':'উপলব্ধ গেম','Games played on this device':'এই ডিভাইসে খেলা গেম','Public visitor count · setup needed':'সবার ভিজিটর সংখ্যা · সেটআপ প্রয়োজন',
+      'Actual games':'গেমসমূহ','Choose a game and start playing':'একটি গেম বেছে খেলা শুরু করুন','View all games ↗':'সব গেম দেখুন ↗',
+      'BIKE RACING':'বাইক রেসিং','SURVIVAL ACTION':'বেঁচে থাকার লড়াই','SPACE SHOOTER':'মহাকাশ শুটার','SPACE ADVENTURE':'মহাকাশ অভিযান','3D HORROR SURVIVAL':'৩ডি ভৌতিক সারভাইভাল',
+      'Ride across eight planets, collect coins and fuel, and upgrade your motorcycles.':'আটটি গ্রহে বাইক চালান, কয়েন ও জ্বালানি সংগ্রহ করুন এবং বাইক উন্নত করুন।',
+      'Survive dangerous battlefields, fight zombie hordes and defeat powerful bosses.':'বিপজ্জনক এলাকায় টিকে থাকুন, জম্বিদের সঙ্গে লড়ুন এবং শক্তিশালী বসকে হারান।',
+      'Take off into space and test your reflexes in this arcade shooter.':'মহাকাশে উড়ে গিয়ে এই শুটার গেমে নিজের দক্ষতা পরীক্ষা করুন।',
+      'Launch a new journey through the stars in this browser adventure.':'এই ব্রাউজার অ্যাডভেঞ্চারে তারার পথে নতুন যাত্রা শুরু করুন।',
+      'Explore five terrifying locations, solve mysteries, break the wooden doll and escape the ghost.':'পাঁচটি ভয়ংকর জায়গা ঘুরুন, রহস্য সমাধান করুন, কাঠের পুতুল ভেঙে ভূতের হাত থেকে পালান।',
+      '▶ PLAY NOW':'▶ এখনই খেলুন','Recently played':'সাম্প্রতিক খেলা','Your recent games are saved on this browser':'আপনার সাম্প্রতিক গেম এই ব্রাউজারে সেভ থাকে',
+      'Clear history':'ইতিহাস মুছুন','You have not played any games from this browser yet. Start a game and it will appear here.':'এই ব্রাউজার থেকে এখনো কোনো গেম খেলেননি। গেম খেললে এখানে দেখা যাবে।',
+      'No games found. Try another search.':'কোনো গেম পাওয়া যায়নি। অন্য নামে খুঁজুন।','Just now':'এইমাত্র','min ago':'মিনিট আগে','hr ago':'ঘণ্টা আগে','days ago':'দিন আগে','PLAY ↗':'খেলুন ↗',
+      'Privacy Policy':'গোপনীয়তা নীতি','Terms':'শর্তাবলি'
+    },
+    en: {},
+    hi: {
+      'Home':'होम','Categories':'श्रेणियाँ','Library':'गेम लाइब्रेरी','Recently played':'हाल ही में खेले गए','Visitors':'आगंतुक',
+      'DISCOVER':'खोजें','MORE':'और','About':'हमारे बारे में','Contact':'संपर्क',
+      'Ready for a new run?':'नया गेम खेलने के लिए तैयार?','Pick a game and jump straight into the action.':'एक गेम चुनें और खेलना शुरू करें।','Go to library':'गेम लाइब्रेरी खोलें',
+      'Search games...':'गेम खोजें...','YOUR PERSONAL ARCADE':'आपका अपना गेमिंग ज़ोन','LEVEL UP':'अपना स्तर बढ़ाएँ','YOUR PLAY':'खेल का आनंद लें',
+      'One destination. A growing collection of original games. Pick your next challenge and jump straight into the action.':'एक ही जगह पर कई शानदार गेम। अपनी अगली चुनौती चुनें और खेलना शुरू करें।',
+      'GAMES READY':'गेम उपलब्ध','FREE TO PLAY':'बिल्कुल मुफ़्त','▶ PLAY FEATURED GAME':'▶ खास गेम खेलें','NEXT-GEN BROWSER GAMING':'नई पीढ़ी के ब्राउज़र गेम','NO DOWNLOAD REQUIRED':'डाउनलोड की ज़रूरत नहीं',
+      'Gaming Hub at a glance':'गेमिंग हब एक नज़र में','Your activity and this device\'s play history':'आपकी गतिविधि और इस डिवाइस का गेम इतिहास',
+      'Available games':'उपलब्ध गेम','Games played on this device':'इस डिवाइस पर खेले गए गेम','Public visitor count · setup needed':'कुल विज़िटर · सेटअप ज़रूरी',
+      'Actual games':'गेम्स','Choose a game and start playing':'गेम चुनें और खेलना शुरू करें','View all games ↗':'सभी गेम देखें ↗',
+      'BIKE RACING':'बाइक रेसिंग','SURVIVAL ACTION':'सर्वाइवल एक्शन','SPACE SHOOTER':'स्पेस शूटर','SPACE ADVENTURE':'अंतरिक्ष रोमांच','3D HORROR SURVIVAL':'3D हॉरर सर्वाइवल',
+      'Ride across eight planets, collect coins and fuel, and upgrade your motorcycles.':'आठ ग्रहों पर बाइक चलाएँ, सिक्के और ईंधन जुटाएँ और बाइक अपग्रेड करें।',
+      'Survive dangerous battlefields, fight zombie hordes and defeat powerful bosses.':'खतरनाक मैदानों में बचें, ज़ॉम्बी से लड़ें और शक्तिशाली बॉस को हराएँ।',
+      'Take off into space and test your reflexes in this arcade shooter.':'अंतरिक्ष में जाएँ और इस शूटिंग गेम में अपनी प्रतिक्रिया जाँचें।',
+      'Launch a new journey through the stars in this browser adventure.':'इस ब्राउज़र एडवेंचर में तारों के बीच नई यात्रा शुरू करें।',
+      'Explore five terrifying locations, solve mysteries, break the wooden doll and escape the ghost.':'पाँच डरावनी जगहों की खोज करें, रहस्य सुलझाएँ, लकड़ी की गुड़िया तोड़ें और भूत से बचें।',
+      '▶ PLAY NOW':'▶ अभी खेलें','Your recent games are saved on this browser':'आपके हाल के गेम इस ब्राउज़र में सेव होते हैं','Clear history':'इतिहास मिटाएँ',
+      'You have not played any games from this browser yet. Start a game and it will appear here.':'आपने अभी तक इस ब्राउज़र पर कोई गेम नहीं खेला। गेम खेलें, वह यहाँ दिखेगा।',
+      'No games found. Try another search.':'कोई गेम नहीं मिला। दूसरी खोज करें।','Just now':'अभी','min ago':'मिनट पहले','hr ago':'घंटे पहले','days ago':'दिन पहले','PLAY ↗':'खेलें ↗','Privacy Policy':'गोपनीयता नीति','Terms':'नियम'
+    },
+    ur: {
+      'Home':'ہوم','Categories':'اقسام','Library':'گیم لائبریری','Recently played':'حال ہی میں کھیلے گئے','Visitors':'ملاحظہ کرنے والے',
+      'DISCOVER':'دریافت کریں','MORE':'مزید','About':'تعارف','Contact':'رابطہ',
+      'Ready for a new run?':'نیا گیم کھیلنے کے لیے تیار؟','Pick a game and jump straight into the action.':'ایک گیم منتخب کریں اور کھیلنا شروع کریں۔','Go to library':'گیم لائبریری کھولیں',
+      'Search games...':'گیم تلاش کریں...','YOUR PERSONAL ARCADE':'آپ کی اپنی گیمنگ دنیا','LEVEL UP':'اپنی مہارت بڑھائیں','YOUR PLAY':'کھیل کا لطف اٹھائیں',
+      'One destination. A growing collection of original games. Pick your next challenge and jump straight into the action.':'ایک جگہ پر بہت سے دلچسپ گیمز۔ اپنا اگلا چیلنج منتخب کریں اور کھیل شروع کریں۔',
+      'GAMES READY':'گیمز تیار','FREE TO PLAY':'بالکل مفت','▶ PLAY FEATURED GAME':'▶ نمایاں گیم کھیلیں','NEXT-GEN BROWSER GAMING':'نئی نسل کے براؤزر گیمز','NO DOWNLOAD REQUIRED':'ڈاؤن لوڈ کی ضرورت نہیں',
+      'Gaming Hub at a glance':'گیمنگ ہب ایک نظر میں','Your activity and this device\'s play history':'آپ کی سرگرمی اور اس ڈیوائس کی گیم ہسٹری',
+      'Available games':'دستیاب گیمز','Games played on this device':'اس ڈیوائس پر کھیلے گئے گیمز','Public visitor count · setup needed':'کل وزیٹرز · سیٹ اپ درکار',
+      'Actual games':'گیمز','Choose a game and start playing':'گیم منتخب کریں اور کھیل شروع کریں','View all games ↗':'تمام گیمز دیکھیں ↗',
+      'BIKE RACING':'بائیک ریسنگ','SURVIVAL ACTION':'سروائیول ایکشن','SPACE SHOOTER':'اسپیس شوٹر','SPACE ADVENTURE':'خلائی مہم','3D HORROR SURVIVAL':'3D ہارر سروائیول',
+      'Ride across eight planets, collect coins and fuel, and upgrade your motorcycles.':'آٹھ سیاروں پر بائیک چلائیں، سکے اور ایندھن جمع کریں اور بائیک اپ گریڈ کریں۔',
+      'Survive dangerous battlefields, fight zombie hordes and defeat powerful bosses.':'خطرناک میدانوں میں زندہ رہیں، زومبیوں سے لڑیں اور طاقتور باس کو شکست دیں۔',
+      'Take off into space and test your reflexes in this arcade shooter.':'خلا میں جائیں اور اس شوٹنگ گیم میں اپنی صلاحیت آزمائیں۔',
+      'Launch a new journey through the stars in this browser adventure.':'اس براؤزر ایڈونچر میں ستاروں کے درمیان نیا سفر شروع کریں۔',
+      'Explore five terrifying locations, solve mysteries, break the wooden doll and escape the ghost.':'پانچ خوفناک مقامات دیکھیں، راز حل کریں، لکڑی کی گڑیا توڑیں اور بھوت سے بچیں۔',
+      '▶ PLAY NOW':'▶ ابھی کھیلیں','Your recent games are saved on this browser':'آپ کے حالیہ گیمز اس براؤزر میں محفوظ ہوتے ہیں','Clear history':'ہسٹری صاف کریں',
+      'You have not played any games from this browser yet. Start a game and it will appear here.':'آپ نے ابھی اس براؤزر میں کوئی گیم نہیں کھیلا۔ گیم کھیلیں، یہاں نظر آئے گا۔',
+      'No games found. Try another search.':'کوئی گیم نہیں ملا۔ دوبارہ تلاش کریں۔','Just now':'ابھی','min ago':'منٹ پہلے','hr ago':'گھنٹے پہلے','days ago':'دن پہلے','PLAY ↗':'کھیلیں ↗','Privacy Policy':'رازداری کی پالیسی','Terms':'شرائط'
+    },
+    ar: {
+      'Home':'الرئيسية','Categories':'الفئات','Library':'مكتبة الألعاب','Recently played':'لُعبت مؤخراً','Visitors':'الزوار',
+      'DISCOVER':'اكتشف','MORE':'المزيد','About':'حول الموقع','Contact':'اتصل بنا',
+      'Ready for a new run?':'هل أنت مستعد للعب؟','Pick a game and jump straight into the action.':'اختر لعبة وابدأ اللعب مباشرة.','Go to library':'انتقل إلى المكتبة',
+      'Search games...':'ابحث عن الألعاب...','YOUR PERSONAL ARCADE':'منصة ألعابك الخاصة','LEVEL UP':'ارفع مستواك','YOUR PLAY':'استمتع باللعب',
+      'One destination. A growing collection of original games. Pick your next challenge and jump straight into the action.':'مكان واحد يضم مجموعة متنامية من الألعاب الأصلية. اختر تحديك التالي وابدأ اللعب.',
+      'GAMES READY':'ألعاب جاهزة','FREE TO PLAY':'مجانية تماماً','▶ PLAY FEATURED GAME':'▶ العب اللعبة المميزة','NEXT-GEN BROWSER GAMING':'ألعاب متصفح من الجيل الجديد','NO DOWNLOAD REQUIRED':'لا حاجة للتنزيل',
+      'Gaming Hub at a glance':'نظرة عامة على مركز الألعاب','Your activity and this device\'s play history':'نشاطك وسجل اللعب على هذا الجهاز',
+      'Available games':'الألعاب المتاحة','Games played on this device':'الألعاب التي لُعبت على هذا الجهاز','Public visitor count · setup needed':'عدد الزوار · يتطلب الإعداد',
+      'Actual games':'الألعاب','Choose a game and start playing':'اختر لعبة وابدأ اللعب','View all games ↗':'عرض كل الألعاب ↗',
+      'BIKE RACING':'سباق الدراجات','SURVIVAL ACTION':'أكشن البقاء','SPACE SHOOTER':'مطلق نار فضائي','SPACE ADVENTURE':'مغامرة فضائية','3D HORROR SURVIVAL':'رعب وبقاء ثلاثي الأبعاد',
+      'Ride across eight planets, collect coins and fuel, and upgrade your motorcycles.':'قد عبر ثمانية كواكب، واجمع العملات والوقود وطوّر دراجتك.',
+      'Survive dangerous battlefields, fight zombie hordes and defeat powerful bosses.':'ابقَ على قيد الحياة في ساحات خطرة، وقاتل جحافل الزومبي وانتصر على الزعماء.',
+      'Take off into space and test your reflexes in this arcade shooter.':'انطلق إلى الفضاء واختبر سرعة استجابتك في لعبة التصويب.',
+      'Launch a new journey through the stars in this browser adventure.':'ابدأ رحلة جديدة بين النجوم في مغامرة المتصفح هذه.',
+      'Explore five terrifying locations, solve mysteries, break the wooden doll and escape the ghost.':'استكشف خمسة أماكن مرعبة، وحل الألغاز، وحطّم الدمية الخشبية واهرب من الشبح.',
+      '▶ PLAY NOW':'▶ العب الآن','Your recent games are saved on this browser':'يُحفظ سجل ألعابك الأخيرة في هذا المتصفح','Clear history':'مسح السجل',
+      'You have not played any games from this browser yet. Start a game and it will appear here.':'لم تلعب أي لعبة من هذا المتصفح بعد. ابدأ اللعب وستظهر هنا.',
+      'No games found. Try another search.':'لم يتم العثور على ألعاب. جرّب بحثاً آخر.','Just now':'الآن','min ago':'دقيقة مضت','hr ago':'ساعة مضت','days ago':'أيام مضت','PLAY ↗':'العب ↗','Privacy Policy':'سياسة الخصوصية','Terms':'الشروط'
+    }
+  };
+  const languageSelect = $('#site-language');
+  function t(value) { return (translations[currentLanguage] && translations[currentLanguage][value]) || value; }
+  let currentLanguage = 'en';
+  function applyLanguage(language) {
+    currentLanguage = translations[language] ? language : 'en';
+    const rtl = currentLanguage === 'ar' || currentLanguage === 'ur';
+    document.documentElement.lang = currentLanguage;
+    document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+    languageSelect.value = currentLanguage;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      const raw = node.nodeValue;
+      const trimmed = raw.trim();
+      if (!trimmed) continue;
+      const translated = t(trimmed);
+      if (translated !== trimmed) node.nodeValue = raw.replace(trimmed, translated);
+    }
+    $('#search').placeholder = t('Search games...');
+    $('#search').setAttribute('aria-label', t('Search games...'));
+    $('#no-results').textContent = t('No games found. Try another search.');
+    document.title = currentLanguage === 'bn' ? 'ইসফাক গেমিং হাব — ফ্রি ব্রাউজার গেম খেলুন' : 'Isfaq Gaming Hub — Play Free Browser Games';
+    try { localStorage.setItem(LANGUAGE_KEY, currentLanguage); } catch {}
+    renderHistory();
+  }
+  languageSelect.addEventListener('change', () => applyLanguage(languageSelect.value));
+
   const games = {
     'planet-climb-racing': {name:'Planet Climb Racing',url:'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/planet-climb-racing/',image:'assets/game-covers/planet-bike.svg'},
     'zombie-survival': {name:'Zombie Survival',url:'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/zombie-survival/',image:'assets/game-covers/zombie-survival.svg'},
@@ -294,10 +415,10 @@ body:before{opacity:.17;background-image:radial-gradient(1px 1px at 12% 18%,#d6f
   };
   const relativeTime = timestamp => {
     const diff = Math.max(0, Date.now() - timestamp);
-    if (diff < 60000) return 'Just now';
-    if (diff < 3600000) return `${Math.floor(diff/60000)} min ago`;
-    if (diff < 86400000) return `${Math.floor(diff/3600000)} hr ago`;
-    if (diff < 604800000) return `${Math.floor(diff/86400000)} days ago`;
+    if (diff < 60000) return t('Just now');
+    if (diff < 3600000) return `${Math.floor(diff/60000)} ${t('min ago')}`;
+    if (diff < 86400000) return `${Math.floor(diff/3600000)} ${t('hr ago')}`;
+    if (diff < 604800000) return `${Math.floor(diff/86400000)} ${t('days ago')}`;
     return new Date(timestamp).toLocaleDateString();
   };
   function renderHistory() {
@@ -307,7 +428,7 @@ body:before{opacity:.17;background-image:radial-gradient(1px 1px at 12% 18%,#d6f
     list.replaceChildren();
     if (!history.length) {
       const empty = document.createElement('div'); empty.className='empty';
-      empty.textContent='You have not played any games from this browser yet. Start a game and it will appear here.';
+      empty.textContent=t('You have not played any games from this browser yet. Start a game and it will appear here.');
       list.append(empty); return;
     }
     history.slice(0,6).forEach(item => {
@@ -318,7 +439,7 @@ body:before{opacity:.17;background-image:radial-gradient(1px 1px at 12% 18%,#d6f
       const title = document.createElement('b'); title.textContent=game.name;
       const time = document.createElement('small'); time.textContent=relativeTime(item.playedAt);
       meta.append(title,time);
-      const link = document.createElement('a'); link.href=game.url; link.target='_blank'; link.rel='noopener noreferrer'; link.textContent='PLAY ↗';
+      const link = document.createElement('a'); link.href=game.url; link.target='_blank'; link.rel='noopener noreferrer'; link.textContent=t('PLAY ↗');
       link.addEventListener('click', () => recordPlay(item.id));
       row.append(icon,meta,link); list.append(row);
     });
@@ -345,6 +466,9 @@ body:before{opacity:.17;background-image:radial-gradient(1px 1px at 12% 18%,#d6f
   });
   $('#game-total').textContent = String(Object.keys(games).length);
   $('#year').textContent = String(new Date().getFullYear());
+  let savedLanguage = 'en';
+  try { savedLanguage = localStorage.getItem(LANGUAGE_KEY) || 'en'; } catch {}
+  applyLanguage(savedLanguage);
   renderHistory();
 })();
 </script>
