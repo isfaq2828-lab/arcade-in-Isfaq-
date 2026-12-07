@@ -201,7 +201,7 @@ body:before{opacity:.17;background-image:radial-gradient(1px 1px at 12% 18%,#d6f
 
 /* Accessible website language switcher */
 .language-wrap{display:flex;align-items:center;gap:7px;flex:0 0 auto;color:#b9d8c5;font-size:11px;font-weight:800}
-.language-select{height:41px;max-width:132px;padding:0 28px 0 11px;border:1px solid #477b4c;border-radius:12px;background:#0b140e;color:#f4f8f4;font:700 12px inherit;outline:none;cursor:pointer}
+.language-select{height:41px;max-width:132px;padding:0 28px 0 11px;border:1px solid #477b4c;border-radius:12px;background:#0b140e;color:#f4f8f4;font-family:inherit;font-size:12px;font-weight:700;outline:none;cursor:pointer}
 .language-select:focus{border-color:#82d68b;box-shadow:0 0 0 3px #43a85d33}
 @media(max-width:760px){.language-wrap{gap:4px}.language-select{height:38px;max-width:104px;padding:0 20px 0 7px;font-size:11px}}
 
@@ -369,6 +369,7 @@ body:before{opacity:.17;background-image:radial-gradient(1px 1px at 12% 18%,#d6f
     }
   };
   const languageSelect = $('#site-language');
+  const originalTextNodes = new WeakMap();
   function t(value) { return (translations[currentLanguage] && translations[currentLanguage][value]) || value; }
   let currentLanguage = 'en';
   function applyLanguage(language) {
@@ -381,10 +382,13 @@ body:before{opacity:.17;background-image:radial-gradient(1px 1px at 12% 18%,#d6f
     let node;
     while ((node = walker.nextNode())) {
       const raw = node.nodeValue;
-      const trimmed = raw.trim();
-      if (!trimmed) continue;
-      const translated = t(trimmed);
-      if (translated !== trimmed) node.nodeValue = raw.replace(trimmed, translated);
+      if (!originalTextNodes.has(node)) originalTextNodes.set(node, raw.trim());
+      const original = originalTextNodes.get(node);
+      if (!original) continue;
+      const translated = t(original);
+      const leading = raw.match(/^\\s*/)?.[0] || '';
+      const trailing = raw.match(/\\s*$/)?.[0] || '';
+      node.nodeValue = leading + translated + trailing;
     }
     $('#search').placeholder = t('Search games...');
     $('#search').setAttribute('aria-label', t('Search games...'));
