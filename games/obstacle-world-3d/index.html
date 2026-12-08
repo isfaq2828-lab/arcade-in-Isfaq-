@@ -3694,23 +3694,40 @@
           this.policeGrounded = false;
         }
 
-        const previousY = pos.y;
-        vel.y = Math.max(-34, vel.y - 28.5 * dt);
-        pos.x += vel.x * dt;
-        pos.z += vel.z * dt;
-        pos.y += vel.y * dt;
+        // Substep the officer's movement so narrow platforms cannot be skipped
+        // between rendered frames (the old single-step check let him fall through).
         this.policeGrounded = false;
-        for (const p of platforms) {
-          if (p.solid === false || p.broken) continue;
-          const within = Math.abs(pos.x - p.x) <= p.w * 0.5 + 0.34 &&
-                         Math.abs(pos.z - p.z) <= p.d * 0.5 + 0.34;
-          const top = p.y + p.h * 0.5;
-          if (within && vel.y <= 0 && previousY >= top - 0.28 && pos.y <= top + 0.04) {
-            pos.y = top;
-            vel.y = 0;
-            this.policeGrounded = true;
-            break;
+        const physicsSteps = Math.max(4, Math.ceil(dt / (1 / 120)));
+        const subDt = dt / physicsSteps;
+        for (let step = 0; step < physicsSteps; step++) {
+          const previousY = pos.y;
+          vel.y = Math.max(-34, vel.y - 28.5 * subDt);
+          pos.x += vel.x * subDt;
+          pos.z += vel.z * subDt;
+          pos.y += vel.y * subDt;
+
+          if (vel.y > 0) continue;
+          for (const p of platforms) {
+            if (!p || p.solid === false || p.broken) continue;
+            const halfW = p.w * 0.5 + 0.42;
+            const halfD = p.d * 0.5 + 0.42;
+            const within = Math.abs(pos.x - p.x) <= halfW &&
+                           Math.abs(pos.z - p.z) <= halfD;
+            const top = p.y + p.h * 0.5;
+            if (within && previousY >= top - 0.12 && pos.y <= top + 0.04) {
+              pos.y = top;
+              vel.y = 0;
+              this.policeGrounded = true;
+              break;
+            }
           }
+          if (this.policeGrounded) break;
+        }
+
+        // Safety recovery: if an unusual generated gap still sends the officer
+        // far below the course, respawn him on a real platform behind the player.
+        if (pos.y < this.playerPos.y - 12) {
+          this.resetPoliceBehindPlayer(4.0);
         }
 
         const speed = Math.hypot(vel.x, vel.z);
