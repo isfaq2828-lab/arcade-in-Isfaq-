@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#142d57"/><stop offset=".58" stop-color="#10182d"/><stop offset="1" stop-color="#080d19"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#ff496f" stop-opacity=".45"/><stop offset="1" stop-color="#ff496f" stop-opacity="0"/></radialGradient>
+ <linearGradient id="road" x2="0" y2="1"><stop stop-color="#344b72"/><stop offset="1" stop-color="#111a2e"/></linearGradient>
+</defs>
+<rect width="960" height="540" fill="url(#bg)"/>
+<circle cx="740" cy="145" r="220" fill="url(#glow)"/>
+<path d="M0 400L960 330V540H0Z" fill="url(#road)"/>
+<path d="M0 445L960 375M0 485L960 415" stroke="#91b7ff" stroke-opacity=".22" stroke-width="5"/>
+<g fill="#4a6794" stroke="#83a9e8" stroke-opacity=".45" stroke-width="3">
+ <path d="M35 360l90-55 110 12 35 48-30 30H55Z"/>
+ <path d="M720 340l65-68 100 8 40 56-25 34H740Z"/>
+ <path d="M365 415l70-48 90 8 35 42-25 28H385Z"/>
+</g>
+<!-- fleeing thief -->
+<g transform="translate(420 185) rotate(-12)">
+ <path d="M-25 85L-75 145L-52 157L2 112Z" fill="#e9b38c"/>
+ <path d="M-5 92L30 150L65 144L25 82Z" fill="#f3c08e"/>
+ <path d="M-30 35L35 35L50 105L-20 112Z" fill="#ef6b35" stroke="#ffb16b" stroke-width="5"/>
+ <path d="M-24 35L-45 75L-30 90L-5 58M32 40L68 70L55 87L23 62" fill="none" stroke="#e9b38c" stroke-width="18" stroke-linecap="round"/>
+ <circle cx="2" cy="8" r="29" fill="#e8b28a"/>
+ <path d="M-30 5Q-23-33 17-22Q38-17 32 7L-4-1Z" fill="#121a2b"/>
+ <path d="M-15 9l8 3M11 7l8-2" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+ <path d="M-58 154l-12 15 34 8 13-16M45 145l18 11 28-4-2-14" fill="#101827"/>
+</g>
+<!-- pursuing officer -->
+<g transform="translate(650 235) scale(.9)">
+ <path d="M-22 88L-55 145L-32 157L2 108M10 105L43 151L70 139L40 86" fill="none" stroke="#172b52" stroke-width="25" stroke-linecap="round"/>
+ <path d="M-33 30L34 30L43 99L-30 103Z" fill="#2860ad" stroke="#8ab7ff" stroke-width="4"/>
+ <path d="M-30 45L-59 83M32 44L63 76" stroke="#2860ad" stroke-width="17" stroke-linecap="round"/>
+ <circle cy="0" r="27" fill="#d9a783"/>
+ <path d="M-30-5L-28-28L30-28L32-5Z" fill="#172b52"/>
+ <path d="M-34-25L34-25L40-17L-40-17Z" fill="#3c74c0"/>
+ <path d="M-6 28L7 28L0 40Z" fill="#facc15"/>
+ <path d="M-10-2l5 2M8-2l5-2" stroke="#101827" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g font-family="Arial,sans-serif" font-weight="900">
+ <text x="52" y="82" font-size="24" letter-spacing="7" fill="#8feaff">INFINITE PARKOUR</text>
+ <text x="48" y="145" font-size="64" fill="#fff">OBSTACLE</text>
+ <text x="48" y="208" font-size="64" fill="#9e8bff">WORLD 3D</text>
+ <text x="52" y="254" font-size="23" letter-spacing="5" fill="#ff7895">POLICE PURSUIT</text>
+</g>
+<path d="M72 300l42-22 42 22-42 22Z" fill="#facc15" opacity=".8"/>
+<path d="M115 278v44" stroke="#fff" stroke-opacity=".6" stroke-width="4"/>
+</svg>
