@@ -997,7 +997,8 @@
       torsoMesh.castShadow = true;
       charGroup.add(torsoMesh);
 
-      if (spec.outfitStyle === 'varsity_jacket' || spec.outfitStyle === 'trench_coat') {        const innerShirt = new THREE.Mesh(
+      if (spec.outfitStyle === 'varsity_jacket' || spec.outfitStyle === 'trench_coat') {
+        const innerShirt = new THREE.Mesh(
           new THREE.BoxGeometry(0.42, 1.18, 0.05),
           spec.outfitStyle === 'varsity_jacket' ? whiteMat : darkMat
         );
@@ -1996,7 +1997,8 @@
           for (let k = 0; k < 4; k++) {
             curZ -= 3.35;
             curY = Math.max(-2, Math.min(19, curY + 0.18));
-            const sx = (k % 2 === 0 ? -1 : 1) * (1.1 + difficulty * 0.35);            platforms.push({ id: `nb_${s}_${k}`, type: 'static', x: sx, y: curY - 0.45, z: curZ,
+            const sx = (k % 2 === 0 ? -1 : 1) * (1.1 + difficulty * 0.35);
+            platforms.push({ id: `nb_${s}_${k}`, type: 'static', x: sx, y: curY - 0.45, z: curZ,
               w: Math.max(1.05, 1.55 - difficulty * 0.28), h: 0.8, d: 4.4, color: world.platformAccent });
           }
           curZ -= 1.6;
@@ -2995,7 +2997,8 @@
         this.obstacleRuntime = [];
         this.coinRuntime = [];
         this.checkpointRuntime = [];
-        this.ambientProps = [];        this.finishMesh = null;
+        this.ambientProps = [];
+        this.finishMesh = null;
         this.finishRing = null;
       }
 
@@ -3167,6 +3170,7 @@
         this.policeVel = new THREE.Vector3(0, 0, 0);
         this.policeGrounded = false;
         this.policeCaughtLock = false;
+        this.policeChaseActive = false;
         this.stageWorld = new StageWorld3D(this.scene, this.save.graphicsQuality);
 
         this.bindEvents();
@@ -3445,6 +3449,7 @@
         this.activeCheckpoint = null;
         this.policeGap = 7.0;
         this.policeCaughtLock = false;
+        this.policeChaseActive = false;
         this.policeVel.set(0, 0, 0);
         this.policeGrounded = false;
         this.resetToStart(false);
@@ -3464,6 +3469,7 @@
         } else {
           this.save.infiniteProgress = { x: 0, y: 0.25, z: 0, coins: this.save.coins };
         }
+        this.policeChaseActive = this.playerPos.z < -7.6 || this.playerPos.y > 1.0;
         this.character.root.position.copy(this.playerPos);
         this.resetPoliceBehindPlayer(7.0);
         this.state = 'PLAYING';
@@ -3519,7 +3525,7 @@
         this.policeVel.set(0, 0, 0);
         this.policeGrounded = false;
         this.policeCaughtLock = false;
-        this.policeChaser.root.visible = true;
+        this.policeChaser.root.visible = this.policeChaseActive;
         this.policeChaser.root.position.copy(this.policePos);
       }
 
@@ -3634,7 +3640,7 @@
       }
 
       updatePoliceChase(dt) {
-        if (!this.policeChaser || this.state !== 'PLAYING' || this.policeCaughtLock) return false;
+        if (!this.policeChaser || this.state !== 'PLAYING' || this.policeCaughtLock || !this.policeChaseActive) return false;
 
         const pos = this.policePos;
         const vel = this.policeVel;
@@ -3852,6 +3858,14 @@
           this.playerPos.z += standingPlatform.dz || 0;
         }
 
+        // Jailbreak begins only after the player lands beyond the initial start pad.
+        if (!this.policeChaseActive && standingPlatform && !standingPlatform.isStart) {
+          this.policeChaseActive = true;
+          this.policeChaser.root.visible = true;
+          this.policeChaser.root.position.copy(this.policePos);
+          this.showToast('JAILBREAK! THE POLICE ARE CHASING YOU!', 'danger');
+        }
+
         for (const cp of this.stageDef.checkpoints) {
           if (!cp.activated) {
             const dist = Math.hypot(this.playerPos.x - cp.x, this.playerPos.z - cp.z);
@@ -3994,7 +4008,8 @@
         if (!el) return false;
         const style = window.getComputedStyle(el);
         if (style.display === 'none' || style.visibility === 'hidden') return false;
-        const rect = el.getBoundingClientRect();        return (
+        const rect = el.getBoundingClientRect();
+        return (
           clientX >= rect.left - pad &&
           clientX <= rect.right + pad &&
           clientY >= rect.top - pad &&
