@@ -78,7 +78,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
 <div id="ov" style="display:none"><div>
 <h1>MINECRAFT</h1><p>ব্রাউজার ক্লোন · নিজের ওয়ার্ল্ড বানাও</p>
 <p><b>W A S D</b> চলা · <b>Space</b> লাফ · <b>Shift</b> দৌড়<br><b>মাউস</b> চারদিকে দেখা · <b>বাম ক্লিক</b> ভাঙা · <b>ডান ক্লিক</b> বসানো<br><b>1–9</b> বা স্ক্রল দিয়ে ব্লক বদলাও · <b>F</b> উড়া (Fly)<br>মাউস লক না হলে <b>তীর চিহ্ন (←↑→↓)</b> দিয়ে ঘোরো</p>
-<p class="mob">📱 মোবাইল: বাঁ দিকে জয়স্টিক দিয়ে চলো, খালি স্ক্রিন টেনে চারদিকে দেখো, ⛏ চেপে ব্লক ভাঙো, ব্লক সিলেক্ট করে জগতের ব্লকে ট্যাপ করলে বসবে, ⬆ লাফ</p><span class="go">▶ খেলা শুরু</span> <span class="go" id="fs" style="background:#3a6a9a;border-color:#1c3d5a">⛶ ফুল স্ক্রিন</span></div></div>
+<p class="mob">📱 মোবাইল: বাঁ দিকে জয়স্টিক দিয়ে চলো, খালি স্ক্রিন টেনে চারদিকে দেখো, ⛏ চেপে ব্লক ভাঙো, ব্লক সিলেক্ট করে জগতের ব্লকে ট্যাপ করলে বসবে, ⬆ লাফ</p><span class="go">▶ খেলা শুরু</span></div></div>
 <div id="touch"><div id="tl"></div><div id="js"><div id="kn"></div></div><div class="tb" id="bB">⛏</div><div class="tb" id="bJ">⬆</div><div class="tb" id="bF">FLY</div><div class="tb" id="bD">⬇</div><div class="tb" id="bI">🎒</div><div class="tb" id="bM">🎮</div><div class="tb" id="bPause" style="right:72px;top:68px;width:42px;height:42px;font-size:18px">Ⅱ</div></div><div id="pal"></div><div id="hp"></div><div id="fl"></div><div id="tt"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -268,7 +268,7 @@ function buildPal(){pal.innerHTML='';
  if(mode=='s'){add('🔨 ক্রাফটিং (ট্যাপ করো)');REC.forEach(r=>{const can=Object.keys(r.need).every(k=>(inv[k]||0)>=r.need[k]);const d=document.createElement('div');d.className='rc';d.style.opacity=can?1:.35;d.appendChild(mkIcon(r.out));d.append('×'+r.n+' ← ');for(const k in r.need){d.appendChild(mkIcon(+k));d.append('×'+r.need[k]+' ')}
   d.onclick=()=>{if(!can)return;for(const k in r.need)inv[k]-=r.need[k];addItem(r.out,r.n);buildPal()};pal.appendChild(d)})}}
 pick(0);
-document.getElementById('fs').addEventListener('click',e=>{e.stopPropagation();const d=document.documentElement;try{Promise.resolve((d.requestFullscreen||d.webkitRequestFullscreen).call(d)).then(()=>screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}});
+
 // ---------- player ----------
 let sx=48,sz=48;for(let r=0;r<300;r+=3){let f=0;for(let a=0;a<6.3;a+=.5){const x=Math.round(48+Math.cos(a)*r),z=Math.round(48+Math.sin(a)*r);if(colH(x,z)>SEA+2){sx=x;sz=z;f=1;break}}if(f)break}
 const P={x:sx+.5,y:hs[sx*SZ+sz]+2,z:sz+.5,vy:0,ground:false,fly:false,fall:0};
@@ -762,4 +762,24 @@ requestAnimationFrame(loop);
 })();
 </script>
 
+
+<script>
+(() => {
+ let pending=false, entered=!!document.fullscreenElement;
+ function enterGameFullscreen(){
+  if(entered||pending||document.fullscreenElement)return;
+  const root=document.documentElement;
+  const request=root.requestFullscreen||root.webkitRequestFullscreen;
+  if(typeof request!=='function')return;
+  pending=true; let result;
+  try{result=request===root.requestFullscreen?request.call(root,{navigationUI:'hide'}):request.call(root)}catch(_){pending=false;return}
+  if(result&&typeof result.then==='function')result.then(()=>{entered=true;pending=false}).catch(()=>{pending=false});
+  else{entered=true;pending=false}
+ }
+ if('PointerEvent' in window)document.addEventListener('pointerdown',enterGameFullscreen,{capture:true,passive:true});
+ else document.addEventListener('touchstart',enterGameFullscreen,{capture:true,passive:true});
+ document.addEventListener('click',enterGameFullscreen,true);
+ document.addEventListener('fullscreenchange',()=>{entered=!!document.fullscreenElement});
+})();
+</script>
 </body></html>
