@@ -277,7 +277,6 @@
     <div id="ov">
       <h1 id="t"></h1>
       <p id="d"></p>
-      <label id="fl"><input type="checkbox" id="fs" checked>ফুল স্ক্রিনে খেলো</label>
       <button id="b"></button>
     </div>
     <div id="paper-note" role="dialog" aria-modal="true" aria-labelledby="paper-title">
@@ -3044,23 +3043,11 @@
           $('ov').style.display = 'flex';
         }
 
-        function goFS() {
-          if (!$('fs').checked) return;
-          try {
-            const e = document.documentElement;
-            const p = e.requestFullscreen && e.requestFullscreen();
-            if (p && p.then) {
-              p.then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape')).catch(() => {});
-            }
-          } catch (e) {}
-        }
-
         function startCore(i) {
           clearLevelTimers();
           phase2GraceTimer = 0;
           keyCollectBusy = false;
           deathSequence.active = false;
-          goFS();
           aInit();
           disposeScene(sc);
 
@@ -4536,5 +4523,25 @@
       }
     }
   </script>
+
+<script>
+(() => {
+ let pending=false, entered=!!document.fullscreenElement;
+ function enterGameFullscreen(){
+  if(entered||pending||document.fullscreenElement)return;
+  const root=document.documentElement;
+  const request=root.requestFullscreen||root.webkitRequestFullscreen;
+  if(typeof request!=='function')return;
+  pending=true; let result;
+  try{result=request===root.requestFullscreen?request.call(root,{navigationUI:'hide'}):request.call(root)}catch(_){pending=false;return}
+  if(result&&typeof result.then==='function')result.then(()=>{entered=true;pending=false}).catch(()=>{pending=false});
+  else{entered=true;pending=false}
+ }
+ if('PointerEvent' in window)document.addEventListener('pointerdown',enterGameFullscreen,{capture:true,passive:true});
+ else document.addEventListener('touchstart',enterGameFullscreen,{capture:true,passive:true});
+ document.addEventListener('click',enterGameFullscreen,true);
+ document.addEventListener('fullscreenchange',()=>{entered=!!document.fullscreenElement});
+})();
+</script>
 </body>
 </html>
