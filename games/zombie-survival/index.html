@@ -434,4 +434,24 @@ $('pz').onclick=pz;
 if(matchMedia('(pointer:coarse)').matches){isT=true;document.body.classList.add('touch')}
 let last=0;function loop(t){requestAnimationFrame(loop);if(!run||paused){last=t;return}const dt=Math.min(.05,(t-last)/1000);last=t;upd(dt);draw()}
 requestAnimationFrame(loop);menu();
-</script></body></html>
+</script>
+<script>
+(() => {
+ let pending=false, entered=!!document.fullscreenElement;
+ function enterGameFullscreen(){
+  if(entered||pending||document.fullscreenElement)return;
+  const root=document.documentElement;
+  const request=root.requestFullscreen||root.webkitRequestFullscreen;
+  if(typeof request!=='function')return;
+  pending=true; let result;
+  try{result=request===root.requestFullscreen?request.call(root,{navigationUI:'hide'}):request.call(root)}catch(_){pending=false;return}
+  if(result&&typeof result.then==='function')result.then(()=>{entered=true;pending=false}).catch(()=>{pending=false});
+  else{entered=true;pending=false}
+ }
+ if('PointerEvent' in window)document.addEventListener('pointerdown',enterGameFullscreen,{capture:true,passive:true});
+ else document.addEventListener('touchstart',enterGameFullscreen,{capture:true,passive:true});
+ document.addEventListener('click',enterGameFullscreen,true);
+ document.addEventListener('fullscreenchange',()=>{entered=!!document.fullscreenElement});
+})();
+</script>
+</body></html>
