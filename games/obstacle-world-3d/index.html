@@ -476,6 +476,16 @@
       </div>
     </div>
 
+    <!-- Police Arrest / Game Over Modal -->
+    <div id="modal-arrest" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+      <div class="glass-panel rounded-3xl max-w-sm w-full p-7 text-white text-center animate-pop border-2 border-rose-500/60">
+        <div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-rose-600/20 border border-rose-400/40 flex items-center justify-center text-5xl">🚔</div>
+        <h2 class="font-display text-4xl font-black text-rose-400 mb-2">ARRESTED!</h2>
+        <p id="arrest-subtitle" class="text-sm text-slate-200 mb-6">The police caught you! Your escape run is over.</p>
+        <button id="btn-arrest-restart" type="button" class="obby-btn w-full bg-emerald-500 border-emerald-700 text-slate-950 py-3.5 text-base">↻ START A NEW RUN</button>
+      </div>
+    </div>
+
     <!-- Victory Modal -->
     <div id="modal-victory" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md">
       <div class="glass-panel rounded-3xl max-w-md w-full p-6 sm:p-7 text-white text-center animate-pop">
@@ -987,8 +997,7 @@
       torsoMesh.castShadow = true;
       charGroup.add(torsoMesh);
 
-      if (spec.outfitStyle === 'varsity_jacket' || spec.outfitStyle === 'trench_coat') {
-        const innerShirt = new THREE.Mesh(
+      if (spec.outfitStyle === 'varsity_jacket' || spec.outfitStyle === 'trench_coat') {        const innerShirt = new THREE.Mesh(
           new THREE.BoxGeometry(0.42, 1.18, 0.05),
           spec.outfitStyle === 'varsity_jacket' ? whiteMat : darkMat
         );
@@ -997,7 +1006,8 @@
 
         const collar = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.20, 0.64), shoeAccentMat);
         collar.position.set(0, 2.48, 0);
-        charGroup.add(collar);      } else if (spec.outfitStyle === 'techwear_rig') {
+        charGroup.add(collar);
+      } else if (spec.outfitStyle === 'techwear_rig') {
         const vestPlate = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.72, 0.08), darkMat);
         vestPlate.position.set(0, 2.02, 0.30);
         charGroup.add(vestPlate);
@@ -1590,7 +1600,7 @@
         id: 'start_pad',
         type: 'static',
         x: 0, y: -0.6, z: 0,
-        w: 7.5, h: 1.2, d: 7.5,
+        w: 7.5, h: 1.2, d: 15.0,
         color: world.platformMain,
         isStart: true
       });
@@ -1986,8 +1996,7 @@
           for (let k = 0; k < 4; k++) {
             curZ -= 3.35;
             curY = Math.max(-2, Math.min(19, curY + 0.18));
-            const sx = (k % 2 === 0 ? -1 : 1) * (1.1 + difficulty * 0.35);
-            platforms.push({ id: `nb_${s}_${k}`, type: 'static', x: sx, y: curY - 0.45, z: curZ,
+            const sx = (k % 2 === 0 ? -1 : 1) * (1.1 + difficulty * 0.35);            platforms.push({ id: `nb_${s}_${k}`, type: 'static', x: sx, y: curY - 0.45, z: curZ,
               w: Math.max(1.05, 1.55 - difficulty * 0.28), h: 0.8, d: 4.4, color: world.platformAccent });
           }
           curZ -= 1.6;
@@ -1996,7 +2005,8 @@
         } else if (mech === 'spiral_stairs') {
           for (let k = 0; k < 6; k++) {
             curZ -= 2.25;
-            curY = Math.min(20, curY + 0.62 + difficulty * 0.12);            const angle = k * 1.15;
+            curY = Math.min(20, curY + 0.62 + difficulty * 0.12);
+            const angle = k * 1.15;
             const sx = Math.cos(angle) * (1.45 + difficulty * 0.2);
             const sz = curZ + Math.sin(angle) * 0.65;
             platforms.push({ id: `ss_${s}_${k}`, type: 'static', x: sx, y: curY - 0.5, z: sz,
@@ -2985,8 +2995,7 @@
         this.obstacleRuntime = [];
         this.coinRuntime = [];
         this.checkpointRuntime = [];
-        this.ambientProps = [];
-        this.finishMesh = null;
+        this.ambientProps = [];        this.finishMesh = null;
         this.finishRing = null;
       }
 
@@ -2995,7 +3004,8 @@
         if (this.scene && this.group) {
           this.scene.remove(this.group);
         }
-      }    }
+      }
+    }
 
     // =========================================================================
     // 6. MAIN GAME APPLICATION CONTROLLER
@@ -3073,20 +3083,19 @@
         });
       }
 
-      update(dt, playerPos, gap, speed) {
-        const targetX = playerPos.x;
-        const targetZ = playerPos.z + gap;
-        const blend = Math.min(1, dt * 4.2);
-        this.root.position.x += (targetX - this.root.position.x) * blend;
-        this.root.position.y += (playerPos.y - this.root.position.y) * Math.min(1,dt*3.5);
-        this.root.position.z += (targetZ - this.root.position.z) * blend;
-        this.root.rotation.y = Math.atan2(-(playerPos.x-this.root.position.x), -(playerPos.z-this.root.position.z));
-        this.animTime += dt * (speed > 1 ? 10 : 3);
-        const swing = speed > 1 ? Math.sin(this.animTime)*0.72 : Math.sin(this.animTime)*0.04;
-        this.legs[0].rotation.x = swing;
-        this.legs[1].rotation.x = -swing;
-        this.arms[0].rotation.x = -swing*0.8;
-        this.arms[1].rotation.x = swing*0.8;
+      update(dt, policePos, targetPos, speed, grounded, verticalSpeed) {
+        this.root.position.copy(policePos);
+        const dx = targetPos.x - policePos.x;
+        const dz = targetPos.z - policePos.z;
+        this.root.rotation.y = Math.atan2(-dx, -dz);
+        const running = speed > 1.0 && grounded;
+        this.animTime += dt * (running ? 12 : 4);
+        const swing = running ? Math.sin(this.animTime) * 0.82 : 0;
+        const jumpPose = !grounded ? Math.max(-0.25, Math.min(0.55, verticalSpeed * 0.045)) : 0;
+        this.legs[0].rotation.x = swing - jumpPose;
+        this.legs[1].rotation.x = -swing - jumpPose;
+        this.arms[0].rotation.x = -swing * 0.9 - (grounded ? 0 : 0.55);
+        this.arms[1].rotation.x = swing * 0.9 - (grounded ? 0 : 0.55);
       }
 
       dispose() {
@@ -3154,6 +3163,10 @@
         this.character = new BlockyCharacter(this.scene, this.getEquippedSkin());
         this.policeChaser = new PoliceChaser3D(this.scene);
         this.policeGap = 7.0;
+        this.policePos = new THREE.Vector3(0, 0.2, 7.0);
+        this.policeVel = new THREE.Vector3(0, 0, 0);
+        this.policeGrounded = false;
+        this.policeCaughtLock = false;
         this.stageWorld = new StageWorld3D(this.scene, this.save.graphicsQuality);
 
         this.bindEvents();
@@ -3431,10 +3444,9 @@
         this.stageTimer = 0;
         this.activeCheckpoint = null;
         this.policeGap = 7.0;
-        if (this.policeChaser) {
-          this.policeChaser.root.visible = true;
-          this.policeChaser.root.position.set(this.playerPos.x, this.playerPos.y, this.playerPos.z + this.policeGap);
-        }
+        this.policeCaughtLock = false;
+        this.policeVel.set(0, 0, 0);
+        this.policeGrounded = false;
         this.resetToStart(false);
         const saved = resumeSavedRun ? this.save.infiniteProgress : null;
         if (saved && Number.isFinite(saved.z) && saved.y > -10000 && saved.y < 1000000) {
@@ -3453,10 +3465,7 @@
           this.save.infiniteProgress = { x: 0, y: 0.25, z: 0, coins: this.save.coins };
         }
         this.character.root.position.copy(this.playerPos);
-        if (this.policeChaser) {
-          this.policeChaser.root.visible = true;
-          this.policeChaser.root.position.set(this.playerPos.x, this.playerPos.y, this.playerPos.z + this.policeGap);
-        }
+        this.resetPoliceBehindPlayer(7.0);
         this.state = 'PLAYING';
         this.hideAllModals();
         document.getElementById('main-menu').classList.add('hidden');
@@ -3468,9 +3477,55 @@
         this.showToast('INFINITE PARKOUR • Keep climbing!', 'info');
       }
 
+      resetPoliceBehindPlayer(preferredGap = 7.0) {
+        if (!this.policePos || !this.policeVel || !this.stageDef) return;
+        const platforms = this.stageDef.platforms || [];
+        let spawn = null;
+
+        // Find a real platform behind the player so the officer never starts in mid-air.
+        for (let gap = preferredGap; gap >= 1.5; gap -= 0.5) {
+          const x = this.playerPos.x;
+          const z = this.playerPos.z + gap;
+          let best = null;
+          let bestHeightDelta = Infinity;
+          for (const platform of platforms) {
+            if (!platform || platform.solid === false || platform.broken) continue;
+            const withinX = Math.abs(x - platform.x) <= platform.w * 0.5 + 0.3;
+            const withinZ = Math.abs(z - platform.z) <= platform.d * 0.5 + 0.3;
+            if (!withinX || !withinZ) continue;
+            const top = platform.y + platform.h * 0.5;
+            const heightDelta = this.playerPos.y - top;
+            if (heightDelta < -1.5 || heightDelta > 4.5) continue;
+            if (Math.abs(heightDelta) < bestHeightDelta) {
+              best = { x, y: top + 0.16, z, gap };
+              bestHeightDelta = Math.abs(heightDelta);
+            }
+          }
+          if (best) { spawn = best; break; }
+        }
+
+        // Safe fallback for unusual mid-air save positions with no platform directly behind.
+        if (!spawn) {
+          spawn = {
+            x: this.playerPos.x,
+            y: this.playerPos.y,
+            z: this.playerPos.z + 1.5,
+            gap: 1.5
+          };
+        }
+
+        this.policeGap = spawn.gap;
+        this.policePos.set(spawn.x, spawn.y, spawn.z);
+        this.policeVel.set(0, 0, 0);
+        this.policeGrounded = false;
+        this.policeCaughtLock = false;
+        this.policeChaser.root.visible = true;
+        this.policeChaser.root.position.copy(this.policePos);
+      }
+
       respawnAtCheckpoint() {
         if (!this.stageDef) return;
-        this.policeGap = 7.0;
+        this.policeCaughtLock = false;
         this.sound.playFall();
         this.playerVel.set(0, 0, 0);
         this.isGrounded = false;
@@ -3504,9 +3559,7 @@
           this.stageDef.fallY = this.playerPos.y - 14;
         }
         this.character.root.position.copy(this.playerPos);
-        if (this.policeChaser) {
-          this.policeChaser.root.position.set(this.playerPos.x, this.playerPos.y, this.playerPos.z + this.policeGap);
-        }
+        this.resetPoliceBehindPlayer(7.0);
         this.saveInfiniteProgress(true);
         this.updateHUD();
       }
@@ -3581,26 +3634,104 @@
       }
 
       updatePoliceChase(dt) {
-        if (!this.policeChaser || this.state !== 'PLAYING') return false;
-        const speed = Math.hypot(this.playerVel.x, this.playerVel.z);
-        // Keep a visible lead while sprinting; standing still or moving backwards lets the officer close in.
-        if (speed > 7.1 && this.playerVel.z < -1.0) {
-          this.policeGap = Math.min(7.0, this.policeGap + dt * 0.72);
-        } else {
-          this.policeGap = Math.max(1.9, this.policeGap - dt * (this.playerVel.z > 0.5 ? 1.8 : 1.25));
+        if (!this.policeChaser || this.state !== 'PLAYING' || this.policeCaughtLock) return false;
+
+        const pos = this.policePos;
+        const vel = this.policeVel;
+        const platforms = this.stageDef.platforms || [];
+        const targetX = this.playerPos.x;
+        const targetZ = this.playerPos.z + 0.15;
+        const dx = targetX - pos.x;
+        const dz = targetZ - pos.z;
+        const flatDist = Math.hypot(dx, dz);
+        const dirX = flatDist > 0.001 ? dx / flatDist : 0;
+        const dirZ = flatDist > 0.001 ? dz / flatDist : -1;
+
+        // The officer runs faster than the player, but must physically follow the same course.
+        const chaseSpeed = 9.5;
+        vel.x += (dirX * chaseSpeed - vel.x) * Math.min(1, dt * 5.5);
+        vel.z += (dirZ * chaseSpeed - vel.z) * Math.min(1, dt * 5.5);
+
+        // Find the next safe platform and jump automatically over gaps or raised platforms.
+        const aheadX = pos.x + dirX * 4.0;
+        const aheadZ = pos.z + dirZ * 4.0;
+        let hasGroundAhead = false;
+        let nextTop = -Infinity;
+        for (const p of platforms) {
+          if (p.solid === false || p.broken) continue;
+          const halfW = p.w * 0.5 + 0.38;
+          const halfD = p.d * 0.5 + 0.38;
+          if (Math.abs(aheadX - p.x) <= halfW && Math.abs(aheadZ - p.z) <= halfD) {
+            hasGroundAhead = true;
+            nextTop = Math.max(nextTop, p.y + p.h * 0.5);
+          }
         }
+        let obstacleAhead = false;
+        if (this.stageWorld && this.stageWorld.obstacleRuntime) {
+          const probe = new THREE.Vector3(pos.x + dirX * 2.6, pos.y + 1.25, pos.z + dirZ * 2.6);
+          const bounds = new THREE.Box3();
+          for (const item of this.stageWorld.obstacleRuntime) {
+            if (!item || !item.mesh || item.mesh.visible === false) continue;
+            item.mesh.updateWorldMatrix(true, true);
+            bounds.setFromObject(item.mesh);
+            if (probe.x >= bounds.min.x - 0.55 && probe.x <= bounds.max.x + 0.55 &&
+                probe.y >= bounds.min.y - 0.25 && probe.y <= bounds.max.y + 0.8 &&
+                probe.z >= bounds.min.z - 0.65 && probe.z <= bounds.max.z + 0.65) {
+              obstacleAhead = true;
+              break;
+            }
+          }
+        }
+        const playerIsHigher = this.playerPos.y > pos.y + 1.0;
+        if (this.policeGrounded && (obstacleAhead || !hasGroundAhead || nextTop > pos.y + 0.75 || (playerIsHigher && flatDist < 8))) {
+          vel.y = 11.6;
+          this.policeGrounded = false;
+        }
+
+        const previousY = pos.y;
+        vel.y = Math.max(-34, vel.y - 28.5 * dt);
+        pos.x += vel.x * dt;
+        pos.z += vel.z * dt;
+        pos.y += vel.y * dt;
+        this.policeGrounded = false;
+        for (const p of platforms) {
+          if (p.solid === false || p.broken) continue;
+          const within = Math.abs(pos.x - p.x) <= p.w * 0.5 + 0.34 &&
+                         Math.abs(pos.z - p.z) <= p.d * 0.5 + 0.34;
+          const top = p.y + p.h * 0.5;
+          if (within && vel.y <= 0 && previousY >= top - 0.28 && pos.y <= top + 0.04) {
+            pos.y = top;
+            vel.y = 0;
+            this.policeGrounded = true;
+            break;
+          }
+        }
+
+        const speed = Math.hypot(vel.x, vel.z);
         this.policeChaser.root.visible = true;
-        this.policeChaser.update(dt, this.playerPos, this.policeGap, speed);
-        const dx = this.policeChaser.root.position.x - this.playerPos.x;
-        const dy = this.policeChaser.root.position.y - this.playerPos.y;
-        const dz = this.policeChaser.root.position.z - this.playerPos.z;
-        if (Math.abs(dx) < 1.65 && Math.abs(dy) < 2.8 && Math.abs(dz) < 1.9) {
-          this.showToast('🚨 BUSTED! The police caught you — run faster!', 'warning');
-          this.policeGap = 7.0;
-          this.respawnAtCheckpoint();
+        this.policeChaser.update(dt, pos, this.playerPos, speed, this.policeGrounded, vel.y);
+
+        // Arrest only when the officer physically reaches the player.
+        const catchX = pos.x - this.playerPos.x;
+        const catchY = pos.y - this.playerPos.y;
+        const catchZ = pos.z - this.playerPos.z;
+        if (Math.hypot(catchX, catchZ) < 1.35 && Math.abs(catchY) < 2.5) {
+          this.handlePoliceArrest();
           return true;
         }
         return false;
+      }
+
+      handlePoliceArrest() {
+        if (this.state !== 'PLAYING' || this.policeCaughtLock) return;
+        this.policeCaughtLock = true;
+        this.state = 'GAME_OVER';
+        this.sound.playFall();
+        this.updateMobileControlsVisibility();
+        document.getElementById('hud').classList.add('hidden');
+        document.getElementById('arrest-subtitle').textContent = 'The police caught you! Your escape run is over.';
+        document.getElementById('modal-arrest').classList.remove('hidden');
+        document.getElementById('modal-arrest').classList.add('flex');
       }
 
       stepPhysics(dt) {
@@ -3863,8 +3994,7 @@
         if (!el) return false;
         const style = window.getComputedStyle(el);
         if (style.display === 'none' || style.visibility === 'hidden') return false;
-        const rect = el.getBoundingClientRect();
-        return (
+        const rect = el.getBoundingClientRect();        return (
           clientX >= rect.left - pad &&
           clientX <= rect.right + pad &&
           clientY >= rect.top - pad &&
@@ -3994,7 +4124,8 @@
               touch = e.changedTouches[i];
               break;
             }
-          }          if (!touch) touch = e.changedTouches[0];
+          }
+          if (!touch) touch = e.changedTouches[0];
           if (!touch) return;
           this.joystickTouchId = touch.identifier;
           const rect = joyZone.getBoundingClientRect();
@@ -4131,6 +4262,13 @@
         });
 
         document.getElementById('btn-pause-menu').addEventListener('click', () => this.returnToMainMenu());
+
+        // Arrest screen: start a completely fresh run from the beginning.
+        document.getElementById('btn-arrest-restart').addEventListener('click', () => {
+          document.getElementById('modal-arrest').classList.add('hidden');
+          document.getElementById('modal-arrest').classList.remove('flex');
+          this.startStage(1, false);
+        });
 
         // Victory Modal Buttons
         document.getElementById('btn-next-stage').addEventListener('click', () => {
@@ -4294,7 +4432,7 @@
       }
 
       hideAllModals() {
-        ['modal-levels', 'modal-shop', 'modal-settings', 'modal-pause', 'modal-victory', 'modal-confirm'].forEach(id => {
+        ['modal-levels', 'modal-shop', 'modal-settings', 'modal-pause', 'modal-victory', 'modal-arrest', 'modal-confirm'].forEach(id => {
           const el = document.getElementById(id);
           if (el) {
             el.classList.add('hidden');
