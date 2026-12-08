@@ -8,8 +8,6 @@ let sc=1,ox=0,oy=0,K=1,isTouch=('ontouchstart' in window)||navigator.maxTouchPoi
 let rot=false,vw0=1;
 function fit(){const d=min(devicePixelRatio||1,2.5),vw=innerWidth,vh=innerHeight;rot=vh>vw;vw0=vw;const lw=rot?vh:vw,lh=rot?vw:vh;sc=min(lw/LW,lh/LH);const w=LW*sc,h=LH*sc;ox=(lw-w)/2;oy=(lh-h)/2;cv.style.left='0px';cv.style.top='0px';cv.style.transformOrigin='0 0';cv.style.transform=rot?'translate('+vw+'px,0) rotate(90deg) translate('+ox+'px,'+oy+'px)':'translate('+ox+'px,'+oy+'px)';cv.style.width=w+'px';cv.style.height=h+'px';cv.width=round(w*d);cv.height=round(h*d);K=cv.width/LW}
 const round=Math.round;addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,150));document.addEventListener('fullscreenchange',fit);fit();
-function fs(){try{if(document.fullscreenElement){document.exitFullscreen()}else{const r=document.documentElement.requestFullscreen();if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}}catch(e){}}
-
 // ---------- Save (v4, migrates from v3) ----------
 const KEY='planet_bike_save_v1';const VK=['trail','sport','cross','cruiser','rally','nitro','frontmon','rearmon'],NSTG=8;
 function load(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY));if(!s){const o=JSON.parse(localStorage.getItem('hcr_save_v4'))||JSON.parse(localStorage.getItem('hcr_save_v3'));if(o)s={coins:o.coins,owned:['trail'],vehicle:'trail',stage:o.stage,stages:o.stages,up:{trail:o.up&&o.up[o.vehicle]||{}},best:o.best,mute:o.mute}}}catch(e){}
@@ -548,7 +546,7 @@ txt(vd.n+'  |  '+sd.n,LW/2,356,'bold 18px sans-serif');
 if(btn(LW/2-145,378,290,60,'START RACE','#2f9e44',0,'bold 28px sans-serif'))startRun();
 if(btn(LW/2-300,452,190,46,'STAGES','#f59f00'))state='stages';if(btn(LW/2-95,452,190,46,'GARAGE','#f59f00'))state='garage';
 if(btn(LW/2+110,452,190,46,'RESET','#868e96',0,'bold 16px sans-serif')&&confirm('Reset all progress?')){localStorage.removeItem(KEY);save=load();store()}
-if(btn(20,16,160,38,'FULLSCREEN','#1971c2',0,'bold 14px sans-serif'))fs();if(btn(LW-160,16,140,38,save.mute?'SOUND OFF':'SOUND ON','#495057',0,'bold 14px sans-serif')){save.mute=!save.mute;store();if(!save.mute){initAudio();if(ac)ac.resume().catch(()=>{})}else if(eg&&ac)eg.gain.setTargetAtTime(0,ac.currentTime,.02)}}
+if(btn(LW-160,16,140,38,save.mute?'SOUND OFF':'SOUND ON','#495057',0,'bold 14px sans-serif')){save.mute=!save.mute;store();if(!save.mute){initAudio();if(ac)ac.resume().catch(()=>{})}else if(eg&&ac)eg.gain.setTargetAtTime(0,ac.currentTime,.02)}}
 else if(state==='stages'){bg();const s=STG[sel];txt('SELECT PLANET',LW/2,50,'bold 34px sans-serif');txt('🪙 Coins: '+save.coins,LW/2,80,'bold 19px sans-serif','#ffd43b');
 const g=ctx.createLinearGradient(0,110,0,400);g.addColorStop(0,s.s1);g.addColorStop(1,s.s2);ctx.fillStyle=g;rr(LW/2-170,110,340,290,16);ctx.fill();ctx.fillStyle=s.di;ctx.fillRect(LW/2-170,310,340,90);ctx.fillStyle=s.gr;ctx.fillRect(LW/2-170,302,340,12);
 const own=save.stages.includes(sel);txt(s.n,LW/2,160,'bold 30px sans-serif','#fff');txt('Arcade G '+s.g.toFixed(2)+'   Grip '+Math.round(s.fr*100)+'%',LW/2,192,'bold 16px sans-serif','#fff');txt('Coins x'+s.co+'   Best: '+(save.best[sel]||0)+' m',LW/2,218,'bold 15px sans-serif','#fff');if(!own)txt('LOCKED  '+s.p,LW/2,270,'bold 26px sans-serif','#ffd43b');
@@ -583,4 +581,24 @@ if(state==='play'){while(acc>=16.667){step();acc-=16.667;if(state!=='play')break
 render()}catch(e){console.error(e);errMsg=e.message}
 click=null}
 requestAnimationFrame(loop);
-</script></body></html>
+</script>
+<script>
+(() => {
+ let pending=false, entered=!!document.fullscreenElement;
+ function enterGameFullscreen(){
+  if(entered||pending||document.fullscreenElement)return;
+  const root=document.documentElement;
+  const request=root.requestFullscreen||root.webkitRequestFullscreen;
+  if(typeof request!=='function')return;
+  pending=true; let result;
+  try{result=request===root.requestFullscreen?request.call(root,{navigationUI:'hide'}):request.call(root)}catch(_){pending=false;return}
+  if(result&&typeof result.then==='function')result.then(()=>{entered=true;pending=false}).catch(()=>{pending=false});
+  else{entered=true;pending=false}
+ }
+ if('PointerEvent' in window)document.addEventListener('pointerdown',enterGameFullscreen,{capture:true,passive:true});
+ else document.addEventListener('touchstart',enterGameFullscreen,{capture:true,passive:true});
+ document.addEventListener('click',enterGameFullscreen,true);
+ document.addEventListener('fullscreenchange',()=>{entered=!!document.fullscreenElement});
+})();
+</script>
+</body></html>
