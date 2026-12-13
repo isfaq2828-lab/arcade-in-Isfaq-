@@ -17,7 +17,7 @@
       overscroll-behavior: none;
       background: var(--bg);
       overflow: hidden;
-      touch-action: none;
+      touch-action: auto;
       color: var(--fg);
       font-family: Georgia, "Noto Sans Bengali", sans-serif;
       -webkit-user-select: none;
@@ -35,6 +35,7 @@
       transform-origin: 0 0;
       overflow: hidden;
       background: #000;
+      touch-action: auto;
     }
 
     #vg, #dng {
@@ -206,10 +207,14 @@
       width: min(100%, 460px);
       max-width: min(460px, calc(100% - 16px), calc(100dvh - 16px));
       max-height: min(calc(100% - 16px), calc(100vw - 16px));
+      min-height: 0;
+      max-height: calc(100% - 16px);
       overflow-x: hidden;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      overscroll-behavior: contain;
+      overscroll-behavior-y: contain;
+      touch-action: pan-y;
+      scrollbar-width: thin;
       background: linear-gradient(160deg, #ead8b1 0%, #d4b886 58%, #bc9963 100%);
       color: #241509;
       border: 2px solid #5e3e1c;
@@ -4135,6 +4140,8 @@
         }
 
         addEventListener('touchstart', e => {
+          // Let the instruction sheet receive native touch scrolling; gameplay touch controls stay unchanged.
+          if (e.target.closest && e.target.closest('#paper-sheet')) return;
           if (e.target.tagName !== 'BUTTON' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'LABEL') {
             e.preventDefault();
           }
@@ -4152,6 +4159,8 @@
         }, { passive: false });
 
         addEventListener('touchmove', e => {
+          // Do not cancel native vertical scrolling inside the instruction sheet.
+          if (e.target.closest && e.target.closest('#paper-sheet')) return;
           e.preventDefault();
           for (const t of e.changedTouches) {
             if (t.identifier === jt) jmove(t);
