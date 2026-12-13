@@ -4,14 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Isfaq Gaming Hub — Retro Arcade</title>
-  <meta name="description" content="Step into Isfaq Gaming Hub: a retro arcade destination featuring a 3D arcade cabinet and seven original browser games." />
-  <meta name="theme-color" content="#080510" />
-  <meta name="robots" content="index,follow" />
-  <link rel="canonical" href="https://isfaq2828-lab.github.io/arcade-in-Isfaq-/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Isfaq Gaming Hub — Retro Arcade" />
-  <meta property="og:description" content="Play seven original browser games in Isfaq Gaming Hub. No downloads required." />
-  <meta property="og:url" content="https://isfaq2828-lab.github.io/arcade-in-Isfaq-/" />
+  <meta name="description" content="Step into Isfaq Gaming Hub: a retro arcade gaming destination featuring a 3D arcade cabinet, seven original browser games, and local high-score tracking." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -344,7 +337,7 @@
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(139, 92, 246, 0.2);
     }
     .card-cover { position: relative; aspect-ratio: 4 / 3; background: #080610; overflow: hidden; }
-    .card-cover canvas { width: 100%; height: 100%; display: block; }
+    .card-cover canvas, .card-cover .game-cover-image { width: 100%; height: 100%; display: block; object-fit: cover; }
     .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; gap: 10px; }
     .card-kicker { font-size: 0.75rem; color: var(--cyan); font-weight: 600; }
     .card-title { font-size: 1.15rem; font-weight: 700; color: #fff; }
@@ -425,14 +418,6 @@
       .cabinet-3d { animation: none !important; transition: none !important; }
       * { scroll-behavior: auto !important; }
     }
-
-    .card-cover img { width: 100%; height: 100%; display: block; object-fit: cover; }
-    .card-actions .btn-secondary { padding: 9px 12px; font-size: 0.82rem; }
-    .card-actions .btn-primary { flex: 1; padding: 9px 12px; font-size: 0.85rem; }
-    .card-actions { flex-wrap: wrap; }
-    .footer-links a { text-align: center; }
-    .nav-links a, .mobile-drawer a { text-align: inherit; }
-
   </style>
 </head>
 <body class="arcade-grid-bg">
@@ -446,8 +431,8 @@
         <a href="#arcade-hero" class="nav-link" data-i18n="navArcade">Arcade</a>
         <a href="#game-library" class="nav-link" data-i18n="navLibrary">Library</a>
         <a href="#recently-played" class="nav-link" data-i18n="navRecent">Recent</a>
-        <a href="about.html" class="nav-link" data-i18n="navAbout">About</a>
-        <a href="contact.html" class="nav-link" data-i18n="navContact">Contact</a>
+        <button type="button" class="nav-link" data-info="about" data-i18n="navAbout">About</button>
+        <button type="button" class="nav-link" data-info="contact" data-i18n="navContact">Contact</button>
       </nav>
       <div class="nav-cta">
         <button type="button" id="navPlayBtn" class="btn-primary" data-i18n="playNow">Play Now</button>
@@ -458,8 +443,8 @@
       <a href="#arcade-hero" class="nav-link" data-i18n="navArcade">Arcade</a>
       <a href="#game-library" class="nav-link" data-i18n="navLibrary">Library</a>
       <a href="#recently-played" class="nav-link" data-i18n="navRecent">Recent</a>
-      <a href="about.html" class="nav-link" data-i18n="navAbout">About</a>
-      <a href="contact.html" class="nav-link" data-i18n="navContact">Contact</a>
+      <button type="button" class="nav-link" style="text-align:left" data-info="about" data-i18n="navAbout">About</button>
+      <button type="button" class="nav-link" style="text-align:left" data-info="contact" data-i18n="navContact">Contact</button>
       <button type="button" id="mobilePlayBtn" class="btn-primary" data-i18n="playNow">Play Now</button>
     </div>
   </header>
@@ -470,7 +455,7 @@
         <div>
           <p class="hero-kicker font-mono" data-i18n="heroKicker">RETRO ARCADE ROOM · INSTANT BROWSER PLAY</p>
           <h1 class="hero-title font-display" data-i18n="heroTitle">Step Up to the Cabinet. Play Classic Arcade Worlds.</h1>
-          <p class="hero-sub" data-i18n="heroSub">Welcome to Isfaq Gaming Hub — a neon-lit arcade with seven original browser games, direct play links, and locally saved play history.</p>
+          <p class="hero-sub" data-i18n="heroSub">Welcome to Isfaq Gaming Hub — a neon-lit digital arcade floor with seven original games, zero downloads, and local high-score tracking.</p>
           <div class="hero-actions">
             <button type="button" id="heroPlayBtn" class="btn-primary" data-i18n="heroPlay">Play Now</button>
             <a href="#game-library" class="btn-secondary" data-i18n="heroBrowse">Browse Games</a>
@@ -573,12 +558,11 @@
           </div>
           <div style="display:flex;align-items:center;gap:8px">
             <label for="langSelect" style="font-size:0.82rem;color:var(--muted)" data-i18n="langLabel">Language</label>
-            <select id="langSelect" class="select-box" aria-label="Website language">
+            <select id="langSelect" class="select-box">
               <option value="en">English</option>
+              <option value="es">Español</option>
               <option value="bn">বাংলা</option>
-              <option value="hi">हिन्दी</option>
-              <option value="ur">اردو</option>
-              <option value="ar">العربية</option>
+              <option value="ja">日本語</option>
             </select>
           </div>
         </div>
@@ -597,404 +581,403 @@
     <div class="container footer-inner">
       <p>Isfaq Gaming Hub · Free Browser Retro Arcade</p>
       <div class="footer-links">
-        <a href="about.html" class="nav-link" data-i18n="navAbout">About</a>
-        <a href="contact.html" class="nav-link" data-i18n="navContact">Contact</a>
-        <a href="privacy-policy.html" class="nav-link" data-i18n="navPrivacy">Privacy Policy</a>
-        <a href="terms.html" class="nav-link" data-i18n="navTerms">Terms</a>
+        <button type="button" class="nav-link" data-info="about" data-i18n="navAbout">About</button>
+        <button type="button" class="nav-link" data-info="contact" data-i18n="navContact">Contact</button>
+        <button type="button" class="nav-link" data-info="privacy" data-i18n="navPrivacy">Privacy Policy</button>
+        <button type="button" class="nav-link" data-info="terms" data-i18n="navTerms">Terms</button>
       </div>
     </div>
   </footer>
+
+  <!-- Info Modal (About / Contact / Privacy / Terms) -->
+  <div id="infoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <div class="modal-box modal-info-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <h2 id="infoTitle" class="font-display" style="font-size:1.35rem;color:#fff"></h2>
+        <button type="button" id="closeInfoBtn" class="chip-btn">Close</button>
+      </div>
+      <div id="infoBody" style="color:#C8C0DC;font-size:0.92rem"></div>
+    </div>
+  </div>
+
   <script>
-(function () {
-  'use strict';
+    (function () {
+      const STORAGE_KEY = 'isfaq_gaming_hub_v1';
 
-  const HISTORY_KEY = 'isfaqGamingHub.playHistory.v1';
-  const LANGUAGE_KEY = 'isfaqGamingHub.language.v1';
-  const PLAY_COUNT_KEY = 'isfaqGamingHub.totalPlays.v1';
+      const GAMES = [
+        { id: 'planet-climb-racing', title: 'Planet Climb Racing', category: 'Racing', year: '3D', accent: '#06E5FF', desc: 'Ride across alien planets, collect coins and fuel, and master challenging hills.', controls: 'Open the game to play', url: 'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/planet-climb-racing/', cover: 'assets/game-covers/planet-bike.svg' },
+        { id: 'zombie-survival', title: 'Zombie Survival', category: 'Survival', year: '3D', accent: '#22FF88', desc: 'Survive dangerous battlefields, fight zombie hordes and defeat powerful bosses.', controls: 'Open the game to play', url: 'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/zombie-survival/', cover: 'assets/game-covers/zombie-survival.svg' },
+        { id: 'space-shooting', title: 'Space Shooting', category: 'Shooter', year: 'Arcade', accent: '#FF2A85', desc: 'Take off into space and test your reflexes in this arcade shooter.', controls: 'Open the game to play', url: 'https://isfaq2828-lab.github.io/Space-shooting-/', cover: 'assets/game-covers/space-shooting.svg' },
+        { id: 'deep-space', title: 'Deep Space', category: 'Adventure', year: 'Space', accent: '#8B5CF6', desc: 'Launch a new journey through the stars in this browser adventure.', controls: 'Open the game to play', url: 'https://isfaq2828-lab.github.io/Deep-Space/', cover: 'assets/game-covers/deep-space.svg' },
+        { id: 'voxel-frontier', title: 'Voxel Frontier', category: 'Adventure', year: '3D', accent: '#06E5FF', desc: 'Explore a block-built world and create your own adventure.', controls: 'Open the game to play', url: 'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/minecraft-adventure/', cover: 'assets/game-covers/voxel-frontier.svg' },
+        { id: 'bhooter-hridoy', title: 'Bhooter Hridoy', category: 'Horror', year: '3D', accent: '#FF2A85', desc: 'Explore five terrifying locations, solve mysteries, break the wooden doll and escape the ghost.', controls: 'Open the game to play', url: 'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/bhooter-hridoy/', cover: 'assets/game-covers/bhooter-hridoy.svg' },
+        { id: 'obstacle-world-3d', title: 'Obstacle World 3D', category: 'Action', year: '3D', accent: '#22FF88', desc: 'Run, dodge and survive challenging 3D obstacle courses.', controls: 'Open the game to play', url: 'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/obstacle-world-3d/', cover: 'assets/game-covers/obstacle-world-3d.svg' }
+      ];
 
-  // The original seven games, their existing cover artwork, and their exact live URLs.
-  const GAMES = [
-    {id:'obstacle-world-3d',title:'Obstacle World 3D',category:'Action',tag:'3D PARKOUR · POLICE PURSUIT',desc:"Run, jump and climb through an endless obstacle course while a police officer chases you. Don't get caught!",url:'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/obstacle-world-3d/',cover:'assets/game-covers/obstacle-world-3d.svg',accent:'#06e5ff'},
-    {id:'planet-climb-racing',title:'Planet Climb Racing',category:'Racing',tag:'BIKE RACING',desc:'Ride across eight planets, collect coins and fuel, and upgrade your motorcycles.',url:'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/planet-climb-racing/',cover:'assets/game-covers/planet-bike.svg',accent:'#ff4fc8',guide:'planet-climb-racing-guide.html'},
-    {id:'zombie-survival',title:'Zombie Survival',category:'Survival',tag:'SURVIVAL ACTION',desc:'Survive dangerous battlefields, fight zombie hordes and defeat powerful bosses.',url:'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/zombie-survival/',cover:'assets/game-covers/zombie-survival.svg',accent:'#22ff88',guide:'zombie-survival-guide.html'},
-    {id:'space-shooting',title:'Space Shooting',category:'Shooter',tag:'SPACE SHOOTER',desc:'Take off into space and test your reflexes in this arcade shooter.',url:'https://isfaq2828-lab.github.io/Space-shooting-/',cover:'assets/game-covers/space-shooting.svg',accent:'#06e5ff'},
-    {id:'deep-space',title:'Deep Space',category:'Adventure',tag:'SPACE ADVENTURE',desc:'Launch a new journey through the stars in this browser adventure.',url:'https://isfaq2828-lab.github.io/Deep-Space/',cover:'assets/game-covers/deep-space.svg',accent:'#8b5cf6'},
-    {id:'voxel-frontier',title:'Voxel Frontier',category:'Sandbox',tag:'3D SANDBOX SURVIVAL',desc:'Explore a block-built world, mine resources, craft tools, build freely and survive the creatures.',url:'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/minecraft-adventure/',cover:'assets/game-covers/voxel-frontier.svg',accent:'#22ff88'},
-    {id:'bhooter-hridoy',title:'Bhooter Hridoy',category:'Horror',tag:'3D HORROR SURVIVAL',desc:'Explore five terrifying locations, solve mysteries, break the wooden doll and escape the ghost.',url:'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/bhooter-hridoy/',cover:'assets/game-covers/bhooter-hridoy.svg',accent:'#ff2a85'}
-  ];
+      const I18N = {
+        en: {
+          navArcade: 'Arcade', navLibrary: 'Library', navRecent: 'Recent', navAbout: 'About', navContact: 'Contact',
+          navPrivacy: 'Privacy Policy', navTerms: 'Terms', playNow: 'Play Now',
+          heroKicker: 'RETRO ARCADE ROOM · INSTANT BROWSER PLAY',
+          heroTitle: 'Step Up to the Cabinet. Play Classic Arcade Worlds.',
+          heroSub: 'Welcome to Isfaq Gaming Hub — a neon-lit digital arcade floor with seven original games, zero downloads, and local high-score tracking.',
+          heroPlay: 'Play Now', heroBrowse: 'Browse Games',
+          statAvail: 'Available Games', statPlayed: 'Games Played', statAccess: 'Access', statFreeVal: '100% Free-to-Play',
+          viewAngle: '3/4 Cabinet', viewFront: 'Front', viewDeck: 'Control Deck', playBtn: 'Play',
+          recentTitle: 'Recently Played', recentSub: 'Saved locally on your device for quick return.', clearHistory: 'Clear History',
+          recentEmpty: 'No games played yet. Launch any cabinet below to record your session.',
+          libTitle: 'Arcade Cabinet Lineup', libSub: 'Choose a machine, press start, and chase the high score.',
+          langLabel: 'Language', searchPlaceholder: 'Search games...', allCat: 'All', previewBtn: '3D CRT',
+          noMatch: 'No arcade cabinets match your current search.', resetFilters: 'Reset Filters'
+        },
+        es: {
+          navArcade: 'Arcade', navLibrary: 'Biblioteca', navRecent: 'Recientes', navAbout: 'Acerca de', navContact: 'Contacto',
+          navPrivacy: 'Privacidad', navTerms: 'Términos', playNow: 'Jugar Ahora',
+          heroKicker: 'SALA RETRO ARCADE · JUEGO INSTANTÁNEO',
+          heroTitle: 'Acércate a la Máquina. Juega Clásicos Arcade.',
+          heroSub: 'Bienvenido a Isfaq Gaming Hub: seis juegos retro en tu navegador sin descargas y con récords guardados localmente.',
+          heroPlay: 'Jugar Ahora', heroBrowse: 'Ver Juegos',
+          statAvail: 'Juegos Disponibles', statPlayed: 'Partidas Jugadas', statAccess: 'Acceso', statFreeVal: '100% Gratis',
+          viewAngle: 'Vista 3/4', viewFront: 'Frente', viewDeck: 'Controles', playBtn: 'Jugar',
+          recentTitle: 'Jugados Recientemente', recentSub: 'Guardado en tu dispositivo para volver rápido.', clearHistory: 'Borrar Historial',
+          recentEmpty: 'Aún no jugaste partidas. Inicia cualquier juego para registrar tu historial.',
+          libTitle: 'Catálogo de Máquinas Arcade', libSub: 'Elige una cabina, presiona Start y supera el récord.',
+          langLabel: 'Idioma', searchPlaceholder: 'Buscar juegos...', allCat: 'Todos', previewBtn: 'CRT 3D',
+          noMatch: 'Ningún juego coincide con tu búsqueda.', resetFilters: 'Restablecer'
+        },
+        bn: {
+          navArcade: 'আর্কেড', navLibrary: 'লাইব্রেরি', navRecent: 'সাম্প্রতিক', navAbout: 'সম্পর্কে', navContact: 'যোগাযোগ',
+          navPrivacy: 'গোপনীয়তা', navTerms: 'শর্তাবলী', playNow: 'এখনই খেলুন',
+          heroKicker: 'রেট্রো আর্কেড রুম · ব্রাউজারে তাৎক্ষণিক খেলা',
+          heroTitle: 'ক্যাবিনেটের সামনে আসুন। ক্লাসিক আর্কেড খেলুন।',
+          heroSub: 'ইসফাক গেমিং হাবে স্বাগতম — ডাউনলোড ছাড়াই সাতটি আসল গেম এবং লোকাল হাই-স্কোর ট্র্যাকিং।',
+          heroPlay: 'এখনই খেলুন', heroBrowse: 'গেম দেখুন',
+          statAvail: 'মোট গেম', statPlayed: 'খেলা হয়েছে', statAccess: 'অ্যাক্সেস', statFreeVal: '১০০% ফ্রি-টু-প্লে',
+          viewAngle: '৩/৪ ভিউ', viewFront: 'সামনে', viewDeck: 'কন্ট্রোল ডেক', playBtn: 'খেলুন',
+          recentTitle: 'সাম্প্রতিক খেলা', recentSub: 'দ্রুত ফিরে আসার জন্য আপনার ডিভাইসে সংরক্ষিত।', clearHistory: 'ইতিহাস মুছুন',
+          recentEmpty: 'এখনও কোনো গেম খেলা হয়নি। যেকোনো গেম শুরু করুন।',
+          libTitle: 'আর্কেড গেম লাইব্রেরি', libSub: 'একটি গেম বেছে নিন এবং হাই স্কোর গড়ুন।',
+          langLabel: 'ভাষা', searchPlaceholder: 'গেম খুঁজুন...', allCat: 'সব', previewBtn: '3D CRT',
+          noMatch: 'আপনার খোঁজার সাথে কোনো গেম মেলেনি।', resetFilters: 'রিসেট করুন'
+        },
+        ja: {
+          navArcade: 'アーケード', navLibrary: 'ライブラリ', navRecent: '最近のプレイ', navAbout: '概要', navContact: 'お問い合わせ',
+          navPrivacy: 'プライバシー', navTerms: '利用規約', playNow: '今すぐプレイ',
+          heroKicker: 'レトロアーケード · ブラウザで即プレイ',
+          heroTitle: '筐体の前へ。クラシックアーケードを体験。',
+          heroSub: 'Isfaq Gaming Hubへようこそ。ダウンロード不要の6つのレトロゲームとローカルスコア保存に対応。',
+          heroPlay: '今すぐプレイ', heroBrowse: 'ゲーム一覧',
+          statAvail: '収録ゲーム数', statPlayed: 'プレイ回数', statAccess: '料金', statFreeVal: '完全無料',
+          viewAngle: '斜め視点', viewFront: '正面', viewDeck: '操作パネル', playBtn: 'プレイ',
+          recentTitle: '最近のプレイ履歴', recentSub: '端末内に自動保存されます。', clearHistory: '履歴を消去',
+          recentEmpty: 'まだプレイ履歴がありません。下のゲームを起動してください。',
+          libTitle: 'アーケード筐体ラインナップ', libSub: '好きな筐体を選んでハイスコアを目指そう。',
+          langLabel: '言語', searchPlaceholder: 'ゲームを検索...', allCat: 'すべて', previewBtn: '3D CRT',
+          noMatch: '該当するゲームが見つかりません。', resetFilters: 'リセット'
+        }
+      };
 
-  const I18N = {
-    en: {
-      navArcade:'Arcade',navLibrary:'Library',navRecent:'Recent',navAbout:'About',navContact:'Contact',navPrivacy:'Privacy Policy',navTerms:'Terms',playNow:'Play Now',
-      heroKicker:'RETRO ARCADE ROOM · ORIGINAL BROWSER GAMES',heroTitle:'Step Up to the Cabinet. Play Your Favorite Worlds.',
-      heroSub:'Welcome to Isfaq Gaming Hub — a neon-lit arcade with seven original browser games, direct play links, and locally saved play history.',
-      heroPlay:'Play Now',heroBrowse:'Browse Games',statAvail:'Available Games',statPlayed:'Games Played',statAccess:'Access',statFreeVal:'100% Free-to-Play',
-      viewAngle:'3/4 Cabinet',viewFront:'Front',viewDeck:'Control Deck',playBtn:'Play',recentTitle:'Recently Played',
-      recentSub:'Saved locally on this device for quick return.',clearHistory:'Clear History',recentEmpty:'No games played yet. Choose any game below to start playing.',
-      libTitle:'Arcade Game Lineup',libSub:'Choose one of your original games and jump straight into it.',langLabel:'Language',
-      searchPlaceholder:'Search games...',allCat:'All',previewBtn:'Preview',noMatch:'No games match your search.',resetFilters:'Reset Filters'
-    },
-    bn: {
-      navArcade:'আর্কেড',navLibrary:'গেম লাইব্রেরি',navRecent:'সাম্প্রতিক',navAbout:'সম্পর্কে',navContact:'যোগাযোগ',navPrivacy:'গোপনীয়তা নীতি',navTerms:'শর্তাবলী',playNow:'এখনই খেলুন',
-      heroKicker:'রেট্রো আর্কেড · নিজের তৈরি ব্রাউজার গেম',heroTitle:'আর্কেড ক্যাবিনেটের সামনে আসুন। পছন্দের গেম খেলুন।',
-      heroSub:'ইসফাক গেমিং হাবে স্বাগতম — সাতটি অরিজিনাল ব্রাউজার গেম, কোনো ডাউনলোডের দরকার নেই, আর খেলার ইতিহাস আপনার ডিভাইসে সেভ থাকবে।',
-      heroPlay:'এখনই খেলুন',heroBrowse:'গেম দেখুন',statAvail:'মোট গেম',statPlayed:'খেলা শুরু হয়েছে',statAccess:'অ্যাক্সেস',statFreeVal:'১০০% ফ্রি',
-      viewAngle:'৩/৪ ভিউ',viewFront:'সামনে',viewDeck:'কন্ট্রোল ডেক',playBtn:'খেলুন',recentTitle:'সাম্প্রতিক খেলা',
-      recentSub:'দ্রুত ফিরে আসার জন্য এই ডিভাইসে সেভ থাকে।',clearHistory:'ইতিহাস মুছুন',recentEmpty:'এখনও কোনো গেম খেলা হয়নি। নিচ থেকে একটি গেম বেছে নিন।',
-      libTitle:'গেমের সংগ্রহ',libSub:'আপনার পছন্দের গেম বেছে সরাসরি খেলতে শুরু করুন।',langLabel:'ভাষা',
-      searchPlaceholder:'গেম খুঁজুন...',allCat:'সব',previewBtn:'প্রিভিউ',noMatch:'আপনার খোঁজার সঙ্গে কোনো গেম মেলেনি।',resetFilters:'ফিল্টার রিসেট'
-    },
-    hi: {
-      navArcade:'आर्केड',navLibrary:'गेम लाइब्रेरी',navRecent:'हाल के गेम',navAbout:'परिचय',navContact:'संपर्क',navPrivacy:'गोपनीयता नीति',navTerms:'नियम',playNow:'अभी खेलें',
-      heroKicker:'रेट्रो आर्केड · ओरिजिनल ब्राउज़र गेम',heroTitle:'आर्केड कैबिनेट के पास आएँ। अपने पसंदीदा गेम खेलें।',
-      heroSub:'Isfaq Gaming Hub में आपका स्वागत है — सात ओरिजिनल ब्राउज़र गेम, बिना डाउनलोड और आपके डिवाइस में सेव प्ले हिस्ट्री।',
-      heroPlay:'अभी खेलें',heroBrowse:'गेम देखें',statAvail:'उपलब्ध गेम',statPlayed:'कुल खेल',statAccess:'एक्सेस',statFreeVal:'100% मुफ़्त',
-      viewAngle:'3/4 कैबिनेट',viewFront:'सामने',viewDeck:'कंट्रोल डेक',playBtn:'खेलें',recentTitle:'हाल ही में खेले गए',
-      recentSub:'इस डिवाइस पर सेव किए गए।',clearHistory:'हिस्ट्री साफ़ करें',recentEmpty:'अभी तक कोई गेम नहीं खेला गया। नीचे से एक गेम चुनें।',
-      libTitle:'गेम लाइनअप',libSub:'अपना गेम चुनें और सीधे खेलना शुरू करें।',langLabel:'भाषा',
-      searchPlaceholder:'गेम खोजें...',allCat:'सभी',previewBtn:'प्रीव्यू',noMatch:'कोई गेम नहीं मिला।',resetFilters:'फ़िल्टर रीसेट करें'
-    },
-    ur: {
-      navArcade:'آرکیڈ',navLibrary:'گیم لائبریری',navRecent:'حالیہ گیمز',navAbout:'تعارف',navContact:'رابطہ',navPrivacy:'رازداری کی پالیسی',navTerms:'شرائط',playNow:'ابھی کھیلیں',
-      heroKicker:'ریٹرو آرکیڈ · اصل براؤزر گیمز',heroTitle:'آرکیڈ کیبنٹ کے پاس آئیں۔ اپنے پسندیدہ گیمز کھیلیں۔',
-      heroSub:'Isfaq Gaming Hub میں خوش آمدید — سات اصل براؤزر گیمز، بغیر ڈاؤن لوڈ، اور آپ کے آلے میں محفوظ پلے ہسٹری۔',
-      heroPlay:'ابھی کھیلیں',heroBrowse:'گیمز دیکھیں',statAvail:'دستیاب گیمز',statPlayed:'کھیلے گئے گیمز',statAccess:'رسائی',statFreeVal:'100% مفت',
-      viewAngle:'3/4 کیبنٹ',viewFront:'سامنے',viewDeck:'کنٹرول ڈیک',playBtn:'کھیلیں',recentTitle:'حالیہ کھیلے گئے',
-      recentSub:'اس آلے پر محفوظ رہتے ہیں۔',clearHistory:'ہسٹری صاف کریں',recentEmpty:'ابھی کوئی گیم نہیں کھیلا گیا۔ نیچے سے ایک گیم منتخب کریں۔',
-      libTitle:'گیمز کی فہرست',libSub:'اپنا گیم منتخب کریں اور براہ راست کھیلیں۔',langLabel:'زبان',
-      searchPlaceholder:'گیم تلاش کریں...',allCat:'تمام',previewBtn:'پری ویو',noMatch:'کوئی گیم نہیں ملا۔',resetFilters:'فلٹر ری سیٹ کریں'
-    },
-    ar: {
-      navArcade:'الأركيد',navLibrary:'مكتبة الألعاب',navRecent:'الأخيرة',navAbout:'حول الموقع',navContact:'اتصل بنا',navPrivacy:'سياسة الخصوصية',navTerms:'الشروط',playNow:'العب الآن',
-      heroKicker:'ألعاب أركيد · ألعاب متصفح أصلية',heroTitle:'اقترب من جهاز الأركيد والعب عوالمك المفضلة.',
-      heroSub:'مرحباً بك في Isfaq Gaming Hub — سبع ألعاب متصفح أصلية، دون تنزيل، مع حفظ سجل اللعب على جهازك.',
-      heroPlay:'العب الآن',heroBrowse:'تصفح الألعاب',statAvail:'الألعاب المتاحة',statPlayed:'مرات اللعب',statAccess:'الوصول',statFreeVal:'مجانية 100%',
-      viewAngle:'زاوية 3/4',viewFront:'الأمام',viewDeck:'لوحة التحكم',playBtn:'العب',recentTitle:'الألعاب الأخيرة',
-      recentSub:'يتم حفظها على هذا الجهاز للعودة إليها بسرعة.',clearHistory:'مسح السجل',recentEmpty:'لم تلعب أي لعبة بعد. اختر لعبة من الأسفل للبدء.',
-      libTitle:'مجموعة الألعاب',libSub:'اختر لعبتك الأصلية وابدأ اللعب مباشرة.',langLabel:'اللغة',
-      searchPlaceholder:'ابحث عن الألعاب...',allCat:'الكل',previewBtn:'معاينة',noMatch:'لم يتم العثور على ألعاب مطابقة.',resetFilters:'إعادة ضبط التصفية'
-    }
-  };
-
-  const $ = (selector, root=document) => root.querySelector(selector);
-  const storage = {
-    get(key, fallback=null) {
-      try { const value = localStorage.getItem(key); return value === null ? fallback : value; }
-      catch { return fallback; }
-    },
-    set(key, value) {
-      try { localStorage.setItem(key, value); return true; } catch { return false; }
-    },
-    remove(key) { try { localStorage.removeItem(key); } catch {} }
-  };
-
-  let currentLanguage = 'en';
-  let previewGameId = GAMES[0].id;
-  let totalPlays = Math.max(0, Number.parseInt(storage.get(PLAY_COUNT_KEY, '0'), 10) || 0);
-  let searchQuery = '';
-  let activeCategory = 'All';
-  let history = [];
-
-  const t = key => (I18N[currentLanguage] && I18N[currentLanguage][key]) || I18N.en[key] || key;
-
-  function readHistory() {
-    try {
-      const saved = JSON.parse(storage.get(HISTORY_KEY, '[]'));
-      if (!Array.isArray(saved)) return [];
-      return saved
-        .filter(item => item && GAMES.some(game => game.id === item.id) && Number.isFinite(item.playedAt))
-        .sort((a, b) => b.playedAt - a.playedAt)
-        .slice(0, 20);
-    } catch { return []; }
-  }
-
-  function saveHistory() {
-    storage.set(HISTORY_KEY, JSON.stringify(history.slice(0, 20)));
-  }
-
-  function formatPlayedAt(timestamp) {
-    try {
-      return new Intl.DateTimeFormat(currentLanguage, {dateStyle:'medium',timeStyle:'short'}).format(new Date(timestamp));
-    } catch { return new Date(timestamp).toLocaleString(); }
-  }
-
-  function recordPlay(gameId) {
-    if (!GAMES.some(game => game.id === gameId)) return;
-    history = readHistory().filter(item => item.id !== gameId);
-    history.unshift({id:gameId,playedAt:Date.now()});
-    history = history.slice(0, 20);
-    saveHistory();
-    totalPlays += 1;
-    storage.set(PLAY_COUNT_KEY, String(totalPlays));
-    renderRecent();
-    $('#statPlayed').textContent = String(totalPlays);
-  }
-
-  function openGame(gameId) {
-    const game = GAMES.find(item => item.id === gameId) || GAMES[0];
-    if (!game || !game.url) return;
-    recordPlay(game.id);
-    window.open(game.url, '_blank', 'noopener,noreferrer');
-  }
-
-  function applyTranslations() {
-    const rtl = currentLanguage === 'ar' || currentLanguage === 'ur';
-    document.documentElement.lang = currentLanguage;
-    document.documentElement.dir = rtl ? 'rtl' : 'ltr';
-    document.querySelectorAll('[data-i18n]').forEach(element => {
-      const key = element.getAttribute('data-i18n');
-      if (t(key)) element.textContent = t(key);
-    });
-    $('#searchInput').placeholder = t('searchPlaceholder');
-    $('#langSelect').value = currentLanguage;
-    $('#statAvailable').textContent = String(GAMES.length);
-    $('#statPlayed').textContent = String(totalPlays);
-  }
-
-  function renderRecent() {
-    const container = $('#recentContainer');
-    container.replaceChildren();
-    if (!history.length) {
-      const empty = document.createElement('div');
-      empty.className = 'empty-box';
-      empty.textContent = t('recentEmpty');
-      container.append(empty);
-      return;
-    }
-
-    const grid = document.createElement('div');
-    grid.className = 'recent-grid';
-    history.slice(0, 6).forEach(item => {
-      const game = GAMES.find(entry => entry.id === item.id);
-      if (!game) return;
-      const card = document.createElement('article');
-      card.className = 'recent-card';
-
-      const meta = document.createElement('div');
-      meta.className = 'recent-meta';
-      const category = document.createElement('span');
-      category.textContent = game.category;
-      const playedAt = document.createElement('span');
-      playedAt.className = 'font-mono';
-      playedAt.textContent = formatPlayedAt(item.playedAt);
-      meta.append(category, playedAt);
-
-      const title = document.createElement('h3');
-      title.className = 'font-display';
-      title.style.color = '#fff';
-      title.textContent = game.title;
-
-      const actions = document.createElement('div');
-      actions.style.cssText = 'display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted)';
-      const hint = document.createElement('span');
-      hint.textContent = t('recentTitle');
-
-      const link = document.createElement('a');
-      link.className = 'btn-primary';
-      link.href = game.url;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = t('playBtn');
-      link.addEventListener('click', () => recordPlay(game.id));
-
-      actions.append(hint, link);
-      card.append(meta, title, actions);
-      grid.append(card);
-    });
-    container.append(grid);
-  }
-
-  const cabinetCanvas = $('#cabinetCrt');
-  const cabinetContext = cabinetCanvas.getContext('2d');
-  const cabinetImages = new Map();
-
-  GAMES.forEach(game => {
-    const image = new Image();
-    image.decoding = 'async';
-    image.src = game.cover;
-    cabinetImages.set(game.id, image);
-  });
-
-  function setPreview(gameId) {
-    if (!GAMES.some(game => game.id === gameId)) return;
-    previewGameId = gameId;
-    $('#demoSelect').value = gameId;
-    drawCabinetFrame();
-  }
-
-  let cabinetPhase = 0;
-  function drawCabinetFrame() {
-    cabinetPhase += 0.02;
-    const width = cabinetCanvas.width;
-    const height = cabinetCanvas.height;
-    const game = GAMES.find(entry => entry.id === previewGameId) || GAMES[0];
-    const image = cabinetImages.get(game.id);
-
-    cabinetContext.fillStyle = '#07040d';
-    cabinetContext.fillRect(0, 0, width, height);
-    if (image && image.complete && image.naturalWidth > 0) {
-      const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
-      const drawWidth = image.naturalWidth * scale;
-      const drawHeight = image.naturalHeight * scale;
-      cabinetContext.drawImage(image, (width - drawWidth) / 2 + Math.sin(cabinetPhase) * 2, (height - drawHeight) / 2, drawWidth, drawHeight);
-      cabinetContext.fillStyle = 'rgba(4,2,9,.48)';
-      cabinetContext.fillRect(0, 0, width, height);
-    }
-    cabinetContext.fillStyle = 'rgba(5,3,10,.72)';
-    cabinetContext.fillRect(0, 0, width, 25);
-    cabinetContext.fillStyle = '#fff';
-    cabinetContext.font = '700 13px "Chakra Petch", sans-serif';
-    cabinetContext.fillText(game.title.toUpperCase(), 9, 17);
-    cabinetContext.fillStyle = game.accent || '#49f4ee';
-    cabinetContext.fillRect(0, height - 4, width, 4);
-    cabinetContext.fillStyle = '#fff';
-    cabinetContext.font = '700 9px "JetBrains Mono", monospace';
-    cabinetContext.fillText('SELECT · PLAY · ENJOY', 9, height - 12);
-  }
-
-  function drawCabinetDemo() {
-    drawCabinetFrame();
-    requestAnimationFrame(drawCabinetDemo);
-  }
-
-  function renderLibrary() {
-    const tabs = $('#categoryTabs');
-    tabs.replaceChildren();
-    const categories = ['All', ...new Set(GAMES.map(game => game.category))];
-    categories.forEach(category => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'chip-btn' + (activeCategory === category ? ' active' : '');
-      button.textContent = category === 'All' ? t('allCat') : category;
-      button.setAttribute('aria-pressed', String(activeCategory === category));
-      button.addEventListener('click', () => { activeCategory = category; renderLibrary(); });
-      tabs.append(button);
-    });
-
-    const grid = $('#gamesGrid');
-    grid.replaceChildren();
-    const query = searchQuery.trim().toLocaleLowerCase();
-    const filtered = GAMES.filter(game => {
-      const categoryMatches = activeCategory === 'All' || game.category === activeCategory;
-      const searchable = `${game.title} ${game.category} ${game.tag} ${game.desc}`.toLocaleLowerCase();
-      return categoryMatches && (!query || searchable.includes(query));
-    });
-
-    if (!filtered.length) {
-      const empty = document.createElement('div');
-      empty.className = 'empty-box';
-      empty.style.gridColumn = '1 / -1';
-      const message = document.createElement('p');
-      message.style.marginBottom = '12px';
-      message.textContent = t('noMatch');
-      const reset = document.createElement('button');
-      reset.type = 'button';
-      reset.className = 'btn-secondary';
-      reset.textContent = t('resetFilters');
-      reset.addEventListener('click', () => {
-        searchQuery = '';
-        activeCategory = 'All';
-        $('#searchInput').value = '';
-        renderLibrary();
-      });
-      empty.append(message, reset);
-      grid.append(empty);
-      return;
-    }
-
-    filtered.forEach(game => {
-      const card = document.createElement('article');
-      card.className = 'game-card';
-
-      const cover = document.createElement('div');
-      cover.className = 'card-cover';
-      const image = document.createElement('img');
-      image.src = game.cover;
-      image.alt = `${game.title} game cover`;
-      image.loading = 'lazy';
-      image.decoding = 'async';
-      cover.append(image);
-
-      const body = document.createElement('div');
-      body.className = 'card-body';
-      const kicker = document.createElement('div');
-      kicker.className = 'card-kicker';
-      kicker.textContent = game.tag;
-      const title = document.createElement('h3');
-      title.className = 'card-title font-display';
-      title.textContent = game.title;
-      const description = document.createElement('p');
-      description.className = 'card-desc';
-      description.textContent = game.desc;
-
-      const actions = document.createElement('div');
-      actions.className = 'card-actions';
-      const play = document.createElement('a');
-      play.className = 'btn-primary';
-      play.href = game.url;
-      play.target = '_blank';
-      play.rel = 'noopener noreferrer';
-      play.textContent = t('playBtn');
-      play.addEventListener('click', () => recordPlay(game.id));
-      actions.append(play);
-
-      const preview = document.createElement('button');
-      preview.type = 'button';
-      preview.className = 'btn-secondary';
-      preview.textContent = t('previewBtn');
-      preview.addEventListener('click', () => {
-        setPreview(game.id);
-        $('#arcade-hero').scrollIntoView({behavior:'smooth',block:'start'});
-      });
-      actions.append(preview);
-
-      if (game.guide) {
-        const guide = document.createElement('a');
-        guide.className = 'btn-secondary';
-        guide.href = game.guide;
-        guide.textContent = 'Guide';
-        guide.setAttribute('aria-label', `${game.title} guide`);
-        actions.append(guide);
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { language: 'en', totalPlays: 0, muted: false, history: [] };
+          const p = JSON.parse(raw);
+          return {
+            language: I18N[p.language] ? p.language : 'en',
+            totalPlays: Number.isFinite(p.totalPlays) ? p.totalPlays : 0,
+            muted: Boolean(p.muted),
+            history: Array.isArray(p.history) ? p.history : []
+          };
+        } catch {
+          return { language: 'en', totalPlays: 0, muted: false, history: [] };
+        }
       }
 
-      body.append(kicker, title, description, actions);
-      card.append(cover, body);
-      grid.append(card);
-    });
-  }
+      let state = loadState();
+      let searchQuery = '';
+      let activeCategory = 'All';
+      let previewGameId = 'planet-climb-racing';
+      let activeModalGameId = null;
+      let modalPhase = 'title';
 
-  function initialize() {
-    const savedLanguage = storage.get(LANGUAGE_KEY, 'en');
-    currentLanguage = I18N[savedLanguage] ? savedLanguage : 'en';
-    history = readHistory();
-    // Preserve the previous homepage's visible play-history count on existing devices.
-    totalPlays = Math.max(totalPlays, history.length);
-    storage.set(PLAY_COUNT_KEY, String(totalPlays));
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
 
-    GAMES.forEach(game => {
-      const option = document.createElement('option');
-      option.value = game.id;
-      option.textContent = game.title;
-      $('#demoSelect').append(option);
-    });
-    $('#demoSelect').value = previewGameId;
-    $('#demoSelect').addEventListener('change', event => setPreview(event.target.value));
+      // Procedural Web Audio sound FX
+      const sfx = {
+        ctx: null,
+        tone(f1, f2, dur, type = 'square', vol = 0.06) {
+          if (state.muted) return;
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!this.ctx) this.ctx = new Ctx();
+          if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(f1, now);
+          if (f2 !== f1) osc.frequency.exponentialRampToValueAtTime(Math.max(30, f2), now + dur);
+          gain.gain.setValueAtTime(vol, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(gain); gain.connect(this.ctx.destination);
+          osc.start(now); osc.stop(now + dur);
+        }
+      };
 
-    document.querySelectorAll('[data-view]').forEach(button => {
-      button.addEventListener('click', () => {
-        document.querySelectorAll('[data-view]').forEach(item => item.classList.remove('active'));
-        button.classList.add('active');
-        const cabinet = $('#cabinet3d');
-        cabinet.classList.remove('view-front', 'view-deck');
-        if (button.dataset.view === 'front') cabinet.classList.add('view-front');
-        if (button.dataset.view === 'deck') cabinet.classList.add('view-deck');
+      // Live demo loop inside 3D Cabinet CRT
+      const cabCrt = document.getElementById('cabinetCrt');
+      const cabCtx = cabCrt.getContext('2d');
+      let demoPhase = 0;
+      function drawCabinetDemo() {
+        demoPhase += 0.035;
+        const w = cabCrt.width, h = cabCrt.height;
+        const game = GAMES.find((g) => g.id === previewGameId) || GAMES[0];
+        cabCtx.fillStyle = '#06040C';
+        cabCtx.fillRect(0, 0, w, h);
+
+        // Starfield + horizon
+        for (let i = 0; i < 24; i++) {
+          cabCtx.fillStyle = i % 3 === 0 ? game.accent : 'rgba(255,255,255,0.5)';
+          const y = ((i * 31 + demoPhase * 28) % h);
+          cabCtx.fillRect((i * 47) % w, y, 2, 2);
+        }
+
+        // Animated arcade ship / hero object
+        const cx = w / 2 + Math.sin(demoPhase) * 56;
+        cabCtx.fillStyle = game.accent;
+        cabCtx.beginPath();
+        cabCtx.moveTo(cx, h - 48); cabCtx.lineTo(cx + 14, h - 24); cabCtx.lineTo(cx - 14, h - 24);
+        cabCtx.closePath(); cabCtx.fill();
+
+        // Laser bolts
+        cabCtx.fillStyle = '#22FF88';
+        cabCtx.fillRect(cx - 2, h - 60 - ((demoPhase * 70) % 75), 4, 12);
+
+        cabCtx.fillStyle = '#fff';
+        cabCtx.font = '700 11px "Chakra Petch", sans-serif';
+        cabCtx.fillText(game.title.toUpperCase(), 10, 18);
+        cabCtx.fillStyle = '#FF2A85';
+        cabCtx.font = '700 10px "JetBrains Mono", monospace';
+        cabCtx.fillText('INSERT COIN', 10, h - 10);
+        requestAnimationFrame(drawCabinetDemo);
+      }
+
+      // Render UI
+      function applyTranslations() {
+        const t = I18N[state.language] || I18N.en;
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.getAttribute('data-i18n');
+          if (t[k]) el.textContent = t[k];
+        });
+        document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+        document.getElementById('langSelect').value = state.language;
+        document.getElementById('statPlayed').textContent = String(state.totalPlays);
+      }
+
+      function renderRecent() {
+        const t = I18N[state.language] || I18N.en;
+        const container = document.getElementById('recentContainer');
+        container.innerHTML = '';
+        const validHistory = state.history.filter(item => GAMES.some(g => g.id === item.gameId));
+        if (!validHistory.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-box';
+          empty.textContent = t.recentEmpty;
+          container.appendChild(empty);
+          return;
+        }
+        const grid = document.createElement('div');
+        grid.className = 'recent-grid';
+        validHistory.forEach((item) => {
+          const g = GAMES.find((x) => x.id === item.gameId);
+          const card = document.createElement('div');
+          card.className = 'recent-card';
+          card.innerHTML = '<div class="recent-meta"><span></span><span class="font-mono"></span></div><h3 class="font-display" style="color:#fff"></h3><div style="display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;color:var(--muted)"><span class="font-mono"></span><a class="btn-primary" style="padding:6px 12px;font-size:0.78rem"></a></div>';
+          card.querySelector('.recent-meta span:first-child').textContent = g.category;
+          card.querySelector('.recent-meta span:last-child').textContent = (item.playCount || 1) + 'x';
+          card.querySelector('h3').textContent = g.title;
+          card.querySelector('.font-mono:last-of-type').textContent = 'Played on this device';
+          const link = card.querySelector('a');
+          link.textContent = t.playBtn;
+          link.href = g.url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.addEventListener('click', () => recordPlay(g.id, 0, true));
+          grid.appendChild(card);
+        });
+        container.appendChild(grid);
+      }
+
+      function renderLibrary() {
+        const t = I18N[state.language] || I18N.en;
+        const cats = ['All', ...new Set(GAMES.map(g => g.category))];
+        const tabsEl = document.getElementById('categoryTabs');
+        tabsEl.innerHTML = '';
+        cats.forEach((cat) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'chip-btn' + (activeCategory === cat ? ' active' : '');
+          b.textContent = cat === 'All' ? t.allCat : cat;
+          b.onclick = () => { activeCategory = cat; renderLibrary(); };
+          tabsEl.appendChild(b);
+        });
+
+        const grid = document.getElementById('gamesGrid');
+        grid.innerHTML = '';
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = GAMES.filter((g) => {
+          const catOk = activeCategory === 'All' || g.category === activeCategory;
+          const qOk = !q || g.title.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q) || g.category.toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+
+        if (!filtered.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-box';
+          empty.style.gridColumn = '1 / -1';
+          empty.innerHTML = '<p style="margin-bottom:12px"></p><button type="button" class="btn-secondary"></button>';
+          empty.querySelector('p').textContent = t.noMatch;
+          const rb = empty.querySelector('button');
+          rb.textContent = t.resetFilters;
+          rb.onclick = () => { searchQuery = ''; activeCategory = 'All'; document.getElementById('searchInput').value = ''; renderLibrary(); };
+          grid.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach((g) => {
+          const art = document.createElement('article');
+          art.className = 'game-card';
+          art.innerHTML = '<div class="card-cover"><img class="game-cover-image" loading="lazy" decoding="async" alt=""></div><div class="card-body"><div class="card-kicker"></div><h3 class="card-title font-display"></h3><p class="card-desc"></p><div class="card-actions"><a class="btn-primary" target="_blank" rel="noopener noreferrer"></a><button type="button" class="btn-secondary"></button></div></div>';
+          const img = art.querySelector('img');
+          img.src = g.cover;
+          img.alt = g.title + ' game cover';
+          img.onerror = () => { img.style.display = 'none'; };
+          art.querySelector('.card-kicker').textContent = g.category + ' · ' + g.year;
+          art.querySelector('.card-title').textContent = g.title;
+          art.querySelector('.card-desc').textContent = g.desc;
+          const playA = art.querySelector('a');
+          playA.textContent = t.playBtn;
+          playA.href = g.url;
+          playA.addEventListener('click', () => recordPlay(g.id, 0, true));
+          const prevB = art.querySelector('button');
+          prevB.textContent = t.previewBtn;
+          prevB.onclick = () => {
+            previewGameId = g.id;
+            document.getElementById('demoSelect').value = g.id;
+            document.getElementById('arcade-hero').scrollIntoView({ behavior: 'smooth' });
+          };
+          grid.appendChild(art);
+        });
+      }
+
+      function recordPlay(gameId, score, incPlay) {
+        if (incPlay) state.totalPlays += 1;
+        const idx = state.history.findIndex((h) => h.gameId === gameId);
+        if (idx >= 0) {
+          const ex = state.history[idx];
+          state.history.splice(idx, 1);
+          state.history.unshift({
+            gameId,
+            playCount: ex.playCount + (incPlay ? 1 : 0),
+            bestScore: Math.max(ex.bestScore, Math.round(score))
+          });
+        } else {
+          state.history.unshift({ gameId, playCount: 1, bestScore: Math.round(score) });
+        }
+        state.history = state.history.slice(0, 6);
+        saveState();
+        document.getElementById('statPlayed').textContent = String(state.totalPlays);
+        renderRecent();
+      }
+
+      function openGame(id) {
+        const g = GAMES.find((x) => x.id === id) || GAMES[0];
+        if (!g || !g.url) return;
+        recordPlay(g.id, 0, true);
+        window.open(g.url, '_blank', 'noopener,noreferrer');
+      }
+
+      // Info modals
+      function openInfo(type) {
+        const modal = document.getElementById('infoModal');
+        const title = document.getElementById('infoTitle');
+        const body = document.getElementById('infoBody');
+        body.innerHTML = '';
+        if (type === 'about') {
+          title.textContent = 'About Isfaq Gaming Hub';
+          body.innerHTML = '<p style="margin-bottom:10px">Isfaq Gaming Hub is a free retro browser arcade built with clean web standards, a 3D arcade cabinet showcase, and seven original browser games.</p><p>All scores and recently played sessions are stored locally in your browser with zero accounts or tracking.</p>';
+        } else if (type === 'privacy') {
+          title.textContent = 'Privacy Policy';
+          body.innerHTML = '<p>Isfaq Gaming Hub does not collect personal profiles or transmit telemetry. Language preferences, mute settings, and game scores remain exclusively in your browser localStorage.</p>';
+        } else if (type === 'terms') {
+          title.textContent = 'Terms of Play';
+          body.innerHTML = '<p>All games on Isfaq Gaming Hub are provided free for personal entertainment directly in the browser without warranties or paid subscriptions.</p>';
+        } else {
+          title.textContent = 'Contact';
+          body.innerHTML = '<form id="contactForm" novalidate><div class="form-field"><label for="cName">Name</label><input id="cName" class="form-input" type="text" required /><span id="eName" class="form-error"></span></div><div class="form-field"><label for="cEmail">Email</label><input id="cEmail" class="form-input" type="email" required /><span id="eEmail" class="form-error"></span></div><div class="form-field"><label for="cMsg">Message</label><textarea id="cMsg" class="form-input" rows="3" required></textarea><span id="eMsg" class="form-error"></span></div><button type="submit" class="btn-primary">Send Message</button><p id="cSuccess" style="margin-top:10px;color:var(--green);display:none">Message validated and ready. Thank you for reaching out!</p></form>';
+          body.querySelector('#contactForm').onsubmit = (e) => {
+            e.preventDefault();
+            const n = body.querySelector('#cName').value.trim();
+            const em = body.querySelector('#cEmail').value.trim();
+            const m = body.querySelector('#cMsg').value.trim();
+            body.querySelector('#eName').textContent = n.length < 2 ? 'Please enter at least 2 characters.' : '';
+            body.querySelector('#eEmail').textContent = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) ? 'Please enter a valid email.' : '';
+            body.querySelector('#eMsg').textContent = m.length < 8 ? 'Please enter at least 8 characters.' : '';
+            if (n.length >= 2 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) && m.length >= 8) {
+              body.querySelector('#cSuccess').style.display = 'block';
+              e.target.reset();
+            }
+          };
+        }
+        modal.classList.add('open');
+      }
+
+      // Wire events
+      const demoSelect = document.getElementById('demoSelect');
+      GAMES.forEach((g) => {
+        const opt = document.createElement('option');
+        opt.value = g.id; opt.textContent = g.title;
+        demoSelect.appendChild(opt);
       });
-    });
+      demoSelect.onchange = (e) => { previewGameId = e.target.value; };
 
-    $('#menuToggleBtn').addEventListener('click', () => {
-      const drawer = $('#mobileDrawer');
-      const opened = drawer.classList.toggle('open');
-      $('#menuToggleBtn').setAttribute('aria-expanded', String(opened));
-    });
+      document.querySelectorAll('[data-view]').forEach((btn) => {
+        btn.onclick = () => {
+          document.querySelectorAll('[data-view]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const cab = document.getElementById('cabinet3d');
+          cab.classList.remove('view-front', 'view-deck');
+          if (btn.dataset.view === 'front') cab.classList.add('view-front');
+          if (btn.dataset.view === 'deck') cab.classList.add('view-deck');
+        };
+      });
 
-    $('#mobileDrawer').querySelectorAll('a').forEach(link => {
+      document.getElementById('menuToggleBtn').onclick = () => {
+        const dr = document.getElementById('mobileDrawer');
+        const open = dr.classList.toggle('open');
+        document.getElementById('menuToggleBtn').setAttribute('aria-expanded', String(open));
+      };
+      document.getElementById('navPlayBtn').onclick = () => openGame(previewGameId);
+      document.getElementById('heroPlayBtn').onclick = () => openGame(previewGameId);
+      document.getElementById('mobilePlayBtn').onclick = () => openGame(previewGameId);
+      document.getElementById('launchSelectedBtn').onclick = () => openGame(previewGameId);
+      document.getElementById('clearHistoryBtn').onclick = () => { state.history = []; saveState(); renderRecent(); };
+      document.getElementById('langSelect').onchange = (e) => { state.language = e.target.value; saveState(); applyTranslations(); renderRecent(); renderLibrary(); };
+      document.getElementById('searchInput').oninput = (e) => { searchQuery = e.target.value; renderLibrary(); };
+
+      document.querySelectorAll('[data-info]').forEach((b) => { b.onclick = () => openInfo(b.dataset.info); });
+      document.getElementById('closeInfoBtn').onclick = () => document.getElementById('infoModal').classList.remove('open');
+
+      // Init
+      applyTranslations();
+      renderRecent();
+      renderLibrary();
+      drawCabinetDemo();
+      const match = window.location.hash.match(/^#\/play\/([a-z0-9-]+)$/);
+      if (match && GAMES.some((g) => g.id === match[1])) openGame(match[1]);
+    })();
+  </script>
+</body>
+</html>
