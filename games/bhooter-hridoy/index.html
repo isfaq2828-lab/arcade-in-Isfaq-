@@ -244,16 +244,34 @@
       margin-bottom: 4px;
     }
 
+    .paper-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed rgba(94, 62, 28, .45);
+    }
+
+    #paper-sheet h2 {
+      flex: 1 1 auto;
+      min-width: 0;
+      margin: 0;
+      border: 0;
+      padding: 0;
+    }
+
     #paper-close {
+      flex: 0 0 auto;
+      white-space: nowrap;
       background: #6b110d;
       color: #f7ebd2;
-      font-size: clamp(13px, 3.2vw, 15px);
-      padding: 8px 18px;
+      font-size: clamp(12px, 3vw, 14px);
+      padding: 7px 11px;
       min-height: 38px;
       border-radius: 7px;
-      display: block;
-      margin: 8px 0 0 auto;
-      flex: 0 0 auto;
+      margin: 0;
     }
 
     @media (max-height: 520px), (max-width: 360px) {
@@ -286,15 +304,16 @@
     </div>
     <div id="paper-note" role="dialog" aria-modal="true" aria-labelledby="paper-title">
       <div id="paper-sheet">
-        <h2 id="paper-title">পুরনো কাগজ — খেলার নিয়মাবলি</h2>
-        <p style="margin:0 0 6px;">অন্ধকারের ভেতর থেকে এই কাগজটা তোমার হাতে এসেছে:</p>
+        <div class="paper-header">
+          <h2 id="paper-title">খেলার নিয়মাবলি</h2>
+          <button id="paper-close" type="button">বুঝেছি, খেলি</button>
+        </div>
         <ul>
           <li><strong>প্রথম ধাপ (পুতুল খোঁজার সময়):</strong> টেবিলের নিচে লুকানো <strong>কাঠের পুতুল</strong> খুঁজো। এ সময় ভূতের দিকে তাকালেও সে থামবে না—সে ধাক্কা দিতে বা অন্ধকার থেকে জিনিস ছুড়তে পারে।</li>
           <li><strong>রহস্যচিহ্ন ও পুতুল ভাঙা:</strong> লেভেল ২ থেকে রহস্যঘরগুলোর চিহ্ন সংগ্রহ করলে পুতুলটি ভাঙা যাবে। পুতুল ভাঙলে ভেতর থেকে <strong>গোপন চাবি</strong> বের হবে।</li>
           <li><strong>দ্বিতীয় ধাপ (চাবি পাওয়ার পর — সাবধান!):</strong> চাবি নেওয়ার পর ভূত মারাত্মক শিকারি হয়ে ওঠে। <strong>সরাসরি ওর দিকে তাকিয়ে থাকলে সে জমে যাবে</strong>, কিন্তু চোখ সরালেই বিদ্যুৎগতিতে আক্রমণ করে মেরে ফেলবে!</li>
           <li><strong>নিয়ন্ত্রণ:</strong> বাম দিকে জয়স্টিক/WASD দিয়ে হাঁটো, ডান দিকে টেনে বা মাউস/অ্যারো দিয়ে তাকাও, পুতুলের কাছে গিয়ে বোতাম বা <strong>E</strong> চাপো।</li>
         </ul>
-        <button id="paper-close" type="button">বুঝেছি, খেলি</button>
       </div>
     </div>
   </div>
