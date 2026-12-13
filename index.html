@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080b16">
+<meta name="theme-color" content="#090510">
 <title>Isfaq Gaming Hub — Play Free Browser Games</title>
 <meta name="description" content="Discover and play free browser games created by Isfaq. Explore bike racing, zombie survival, space shooters and more.">
 <meta name="robots" content="index,follow">
@@ -349,6 +349,175 @@ body:before{opacity:.24}
  .game-card,.stat,.cover-image{transition:none!important}
 }
 
+
+/* RETRO ARCADE CABINET — selected visual direction */
+:root{
+  --bg:#080510;--panel:#120b20;--panel2:#1d1030;--line:#45245f;
+  --text:#fff5ff;--muted:#c0a9ca;--pink:#ff4fc8;--violet:#a45cff;
+  --cyan:#49f4ee;--lime:#c8ff6a;--accent:#ff4fc8;--accent2:#49f4ee;
+}
+body{
+  background:
+    radial-gradient(ellipse at 78% 8%,#69228b55,transparent 35%),
+    radial-gradient(ellipse at 12% 72%,#142e6855,transparent 38%),
+    linear-gradient(180deg,#090511,#05030a 75%);
+}
+body:before{
+  opacity:.25;
+  background-image:radial-gradient(1px 1px at 12% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 78% 12%,#ffc4f4 99%,transparent),radial-gradient(1px 1px at 48% 72%,#fff 99%,transparent),radial-gradient(2px 2px at 91% 61%,#55fff2 99%,transparent);
+}
+body:after{
+  content:"";position:fixed;z-index:-1;pointer-events:none;left:0;right:0;bottom:0;height:32vh;opacity:.22;
+  background-image:linear-gradient(#a74bff55 1px,transparent 1px),linear-gradient(90deg,#a74bff55 1px,transparent 1px);
+  background-size:48px 30px;
+  transform:perspective(180px) rotateX(55deg);transform-origin:bottom;
+  mask-image:linear-gradient(transparent,#000);
+}
+.sidebar{background:linear-gradient(180deg,#150b22f7,#090510f7);border-right-color:#a34bc744}
+.brand-mark{background:linear-gradient(145deg,#ff4fc8,#a45cff 58%,#49f4ee);box-shadow:0 0 25px #ff4fc855,inset 0 1px #fff9}
+.nav a:hover,.nav a.active{background:linear-gradient(100deg,#ff4fc826,#a45cff2b);border-color:#d36bff66}
+.nav .ico{color:#ff83d8}
+.side-note{background:linear-gradient(145deg,#5c1e7a,#a52b8e 70%,#1d777c);border-color:#ff8de266;box-shadow:0 12px 35px #8e2c9b44}
+.search input,.language-select,.icon-btn{background:#160d24;border-color:#75458d;color:#fff4ff}
+.search input:focus{border-color:#ff72d5;box-shadow:0 0 0 4px #ff4fc825,0 0 28px #ff4fc825}
+.hero,.console-hero{
+  min-height:560px;overflow:hidden;
+  background:radial-gradient(ellipse at 76% 45%,#40205f 0%,#1b1030 43%,#090510 78%);
+  border:1px solid #ff69d277;
+  box-shadow:0 28px 90px #000d,0 0 38px #a45cff20,inset 0 1px #fff3;
+}
+.hero:before,.console-hero:before{
+  background:linear-gradient(90deg,#090510 0%,#090510f2 32%,#10091c99 52%,#10091c15 100%),linear-gradient(0deg,#08040ee8,transparent 58%);
+}
+.hero:after,.console-hero:after{border-color:#ff91e329;box-shadow:inset 0 0 65px #ff4fc815}
+.hero-copy{max-width:440px}
+.hero h1 span{background:linear-gradient(100deg,#ff8bdc,#b477ff 48%,#62fff3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{color:#ffe0f7;border-color:#ff72d566;background:#210f30cc}
+.eyebrow i{background:#62fff3;box-shadow:0 0 15px #62fff3}
+.hero p{color:#e1cce8}
+.hero-meta span{border:1px solid #d47cdb44;background:#170c25c9;border-radius:8px;padding:8px 10px}
+.primary,.play-btn{background:linear-gradient(105deg,#ff3fb8,#a044ed 58%,#13aaa9);border:1px solid #ffb0e8;box-shadow:0 9px 28px #ff3fb844,inset 0 1px #fff8}
+.primary:hover,.play-btn:hover{filter:brightness(1.18);box-shadow:0 12px 32px #ff3fb866}
+.console-scene{right:0;top:0;width:62%;height:100%;perspective:1500px}
+.console-halo{width:85%;height:82%;right:2%;top:7%;background:radial-gradient(ellipse,#ff4fc844 0%,#8d48ff30 43%,transparent 73%);filter:blur(25px)}
+/* Turn the existing 3D console into a full-size upright arcade cabinet. */
+.console-base{
+  z-index:2;right:8%;bottom:1%;width:82%;height:83%;
+  border-radius:25px 25px 34px 34px;
+  border:2px solid #ff80d9;
+  background:linear-gradient(145deg,#342044 0%,#1a1028 42%,#090611 100%);
+  box-shadow:0 30px 60px #000e,0 0 32px #ff4fc855,inset 0 2px 5px #fff5;
+  transform:perspective(900px) rotateY(-12deg) rotateX(2deg) rotateZ(-1deg);
+}
+.console-base:before{
+  content:"";position:absolute;left:5%;right:5%;top:2%;height:5px;border-radius:8px;
+  background:linear-gradient(90deg,#ff4fc8,#a45cff,#49f4ee);box-shadow:0 0 18px #ff4fc8;
+}
+.console-base:after{
+  content:"";position:absolute;right:8%;bottom:7%;width:42px;height:7px;border-radius:8px;
+  background:#08050d;border:1px solid #a87ac2;box-shadow:0 0 10px #49f4ee55;
+}
+.console-screen{
+  z-index:4;right:17%;top:15%;width:66%;height:44%;padding:10px;
+  border:3px solid #f6a0e3;border-radius:13px;
+  background:linear-gradient(145deg,#3b2853,#0b0714 70%);
+  box-shadow:0 14px 35px #000d,0 0 28px #ff4fc866,inset 0 2px 4px #fff8;
+  transform:perspective(900px) rotateY(-12deg) rotateX(2deg);
+  animation:retro-screen-float 6s ease-in-out infinite;
+}
+.screen-top,.screen-bottom{height:22px;color:#ffe0f8;font-size:8px;letter-spacing:1.2px}
+.screen-live{color:#8dffdc}
+.screen-live i{background:#8dffdc;box-shadow:0 0 10px #8dffdc}
+.screen-art{
+  height:calc(100% - 44px);border:1px solid #f78bd8;
+  background:linear-gradient(180deg,#17113c 0%,#65317d 48%,#f05a9c 100%);
+  box-shadow:inset 0 0 35px #10051c88;
+}
+.screen-art:after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:5;
+  background:repeating-linear-gradient(0deg,#08051000 0 3px,#08051033 4px 5px);
+}
+.screen-grid{background-image:linear-gradient(#ffb3e955 1px,transparent 1px),linear-gradient(90deg,#ffb3e955 1px,transparent 1px)}
+.screen-sun{background:linear-gradient(145deg,#fff1ad,#ff68b8 72%);box-shadow:0 0 45px #ff7bca}
+.screen-mountain{background:linear-gradient(135deg,#673c99,#19123e)}
+.mountain-front{background:linear-gradient(135deg,#2d1a59,#0b0921)}
+.screen-game-title{font-family:Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;letter-spacing:3px;text-shadow:0 3px 0 #7d246f,0 0 18px #ff65c5}
+.screen-game-title b{color:#9afff5}
+.console-brand{top:7%;font-size:clamp(13px,1.3vw,19px);letter-spacing:4px;color:#fff0fb;text-shadow:0 0 12px #ff55c8}
+.console-brand span{color:#80fff4;font-size:7px;letter-spacing:2px}
+.console-controls{
+  z-index:5;inset:65% 12% 9%;display:flex;justify-content:center;gap:12px;
+  padding:0 8px;align-items:center;
+}
+.dpad{display:none}
+.console-stick{width:26px;height:26px;border:3px solid #ff72d2;background:radial-gradient(circle at 35% 25%,#bd78c6,#281438 68%,#090510);box-shadow:0 0 12px #ff4fc866}
+.face-buttons{width:62px;height:54px}
+.face-buttons i{width:20px;height:20px;background:linear-gradient(145deg,#ff65c7,#7b39b6);border-color:#ffc1e8;color:#fff;box-shadow:0 0 9px #ff4fc866}
+.console-speaker{width:28px;height:5px;background:repeating-linear-gradient(90deg,#ff9bdf 0 2px,transparent 2px 5px)}
+.console-edge{border:1px solid #ff8bd8;box-shadow:inset 0 0 18px #ff4fc833}
+.console-light{bottom:4%;height:3px;background:#ff4fc8;box-shadow:0 0 20px 6px #ff4fc8}
+.light-b{background:#49f4ee;box-shadow:0 0 20px 6px #49f4ee}
+.console-orbit{border-color:#ff76d655}
+.orbit-b{border-color:#49f4ee55}
+.console-caption{color:#f3c9ee;text-shadow:0 0 12px #ff4fc8}
+.section-head h2{color:#fff3ff}
+.section-head p{color:#c0a9ca}
+.section-link,.recent-item a{color:#ff8bd8}
+.stat{background:linear-gradient(145deg,#20122f,#0e0918);border-color:#70418a;box-shadow:0 12px 32px #0009,inset 0 1px #fff1}
+.stat:after{background:#ff4fc822}
+.stat-icon{background:linear-gradient(145deg,#ff4fc83a,#49f4ee20)}
+.stat:nth-child(2) .stat-icon{background:#a45cff35}
+.stat:nth-child(3) .stat-icon{background:#49f4ee25}
+.game-card{background:linear-gradient(145deg,#21132f,#0c0815 82%);border-color:#68417e;box-shadow:0 16px 38px #000a}
+.game-card:after{background:linear-gradient(135deg,#fff1 0%,transparent 38%,#ff4fc815)}
+.game-card:hover{border-color:#ff75d7;box-shadow:0 24px 55px #000d,0 0 30px #ff4fc82b}
+.art{background:#130b20}
+.art:before{background:linear-gradient(180deg,#08051000 20%,#080510e8 100%)}
+.game-tag{color:#ff9cde}
+.game-body h3{color:#fff3ff}
+.game-body p{color:#c0a9ca}
+.guide-btn{border-color:#70418a;color:#f2d8ef}
+.recent-item{background:linear-gradient(110deg,#20132e,#0d0917);border-color:#5a3870}
+.recent-item:hover{border-color:#ff75d7}
+.recent-icon{background:#21132f}
+.empty{border-color:#75458d;background:#130b20;color:#c0a9ca}
+.footer{border-top-color:#58346e;color:#b29cbd}
+:where(a,button,input,select):focus-visible{outline:2px solid #49f4ee;outline-offset:3px}
+@keyframes retro-screen-float{0%,100%{transform:perspective(900px) rotateY(-12deg) rotateX(2deg) translateY(0)}50%{transform:perspective(900px) rotateY(-10deg) rotateX(1deg) translateY(-5px)}}
+@media(max-width:900px){
+ .console-scene{right:-5%;width:66%}
+ .console-base{right:4%;width:88%}
+ .console-screen{right:15%;width:70%}
+}
+@media(max-width:760px){
+ .hero,.console-hero{min-height:650px;padding:28px 20px 34px}
+ .hero:before,.console-hero:before{background:linear-gradient(180deg,#09051022 0%,#09051044 38%,#090510ee 70%,#090510 100%)}
+ .hero-copy{max-width:100%}
+ .console-scene{top:0;right:0;width:100%;height:67%;opacity:1}
+ .console-base{right:10%;width:80%;height:86%;bottom:0}
+ .console-screen{top:15%;right:18%;width:64%;height:43%}
+ .console-controls{inset:64% 12% 9%;gap:9px}
+ .console-caption{right:14px;bottom:10px;font-size:6px;letter-spacing:1px}
+ .games{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .art{height:165px}
+}
+@media(max-width:520px){
+ .hero,.console-hero{min-height:620px;padding:22px 17px 34px}
+ .console-scene{height:64%;width:108%;right:-4%}
+ .console-base{right:9%;width:82%;height:86%}
+ .console-screen{top:15%;right:18%;width:64%;height:42%;padding:7px}
+ .console-brand{font-size:12px;letter-spacing:3px}
+ .screen-top,.screen-bottom{font-size:6px;letter-spacing:.7px}
+ .console-controls{inset:64% 10% 9%;gap:7px}
+ .console-stick{width:22px;height:22px}
+ .face-buttons{transform:scale(.85)}
+ .games{grid-template-columns:1fr}
+ .art{height:190px}
+ .stats{grid-template-columns:1fr 1fr}
+ .stat:last-child{display:flex}
+}
+@media(prefers-reduced-motion:reduce){.console-screen{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -380,7 +549,7 @@ body:before{opacity:.24}
     <div class="console-scene" aria-hidden="true">
       <div class="console-halo"></div>
       <div class="console-screen">
-        <div class="screen-top"><span>ISFAQ ARCADE</span><span class="screen-live"><i></i> SYSTEM ONLINE</span></div>
+        <div class="screen-top"><span>ISFAQ RETRO ARCADE</span><span class="screen-live"><i></i> SYSTEM ONLINE</span></div>
         <div class="screen-art"><div class="screen-grid"></div><div class="screen-sun"></div><div class="screen-mountain mountain-back"></div><div class="screen-mountain mountain-front"></div><div class="screen-game-title">PLAY<br><b>BEYOND</b></div><div class="screen-coordinates">GAMING HUB / 2026</div></div>
         <div class="screen-bottom"><span>01 — PLANET CLIMB</span><span>PRESS START TO PLAY</span></div>
       </div>
