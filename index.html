@@ -1,797 +1,1000 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090510">
-<title>Isfaq Gaming Hub — Play Free Browser Games</title>
-<meta name="description" content="Discover and play free browser games created by Isfaq. Explore bike racing, zombie survival, space shooters and more.">
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="https://isfaq2828-lab.github.io/arcade-in-Isfaq-/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Isfaq Gaming Hub — Play Free Browser Games">
-<meta property="og:description" content="Explore and play original browser games created by Isfaq.">
-<meta property="og:url" content="https://isfaq2828-lab.github.io/arcade-in-Isfaq-/">
-<style>
-:root{color-scheme:dark;--bg:#060812;--panel:#0d1424;--panel2:#121d31;--line:#24334c;--text:#f4f7ff;--muted:#9baac4;--pink:#ff5478;--violet:#8d6bff;--cyan:#42e5e0;--lime:#c8ff6a;--shadow:0 24px 70px #0009}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:25px}body{margin:0;min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 68% -12%,#30204f88,transparent 36%),radial-gradient(ellipse at 0 62%,#063b4a55,transparent 36%),#060812;color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.38;background-image:radial-gradient(1px 1px at 12% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 78% 12%,#b8caff 99%,transparent),radial-gradient(1px 1px at 48% 72%,#fff 99%,transparent),radial-gradient(2px 2px at 91% 61%,#8cecff 99%,transparent);background-size:230px 210px,310px 280px,190px 230px,370px 320px;animation:star-drift 70s linear infinite}
-a{color:inherit;text-decoration:none}button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}.app{min-height:100vh;display:grid;grid-template-columns:246px minmax(0,1fr);perspective:1500px}
-.sidebar{position:sticky;top:0;height:100vh;padding:26px 17px 20px;background:linear-gradient(180deg,#0b1222f5,#080e1bf5);border-right:1px solid #91b6ff1b;box-shadow:12px 0 45px #02040c66;display:flex;flex-direction:column;z-index:5;backdrop-filter:blur(24px)}
-.brand{display:flex;align-items:center;gap:12px;padding:0 9px 36px;font-weight:950;letter-spacing:1.7px;font-size:15px}.brand-mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#ff5478,#8d6bff 60%,#42e5e0);box-shadow:0 8px 28px #985cff66,inset 0 1px #ffffff88;font-size:20px;transform:rotate(-8deg)}.brand small{display:block;color:#8292ae;font-size:9px;letter-spacing:2.5px;font-weight:800}
-.nav-label{color:#64748e;font-size:10px;font-weight:900;letter-spacing:2px;padding:0 12px 10px}.nav{display:grid;gap:7px}.nav a{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid transparent;border-radius:13px;color:#aab8d0;font-size:13px;font-weight:750;transition:transform .25s,background .25s,border-color .25s,color .25s}.nav a:hover,.nav a.active{background:linear-gradient(100deg,#ff54781a,#8d6bff20);border-color:#a47cff35;color:#fff;transform:translateX(3px)}.nav .ico{width:20px;text-align:center;font-size:17px;color:#9eafff}.side-bottom{margin-top:auto}.side-note{margin:20px 2px 0;padding:17px 14px;border:1px solid #ffffff20;border-radius:17px;background:linear-gradient(145deg,#ff5478,#8d52ee 70%,#346fe5);box-shadow:0 16px 36px #754cff40;position:relative;overflow:hidden}.side-note:after{content:"";position:absolute;width:110px;height:110px;border:1px solid #ffffff44;border-radius:50%;right:-40px;top:-45px;box-shadow:0 0 0 14px #ffffff0c,0 0 0 28px #ffffff09}.side-note strong{display:block;font-size:14px}.side-note p{font-size:11px;color:#fff0fa;margin:6px 0 12px}.side-note a{display:inline-flex;padding:8px 12px;background:#111426;color:white;border-radius:9px;font-size:11px;font-weight:900;position:relative;z-index:1}
-.main{min-width:0;padding:24px clamp(18px,3.2vw,48px) 38px;position:relative}.topbar{display:flex;align-items:center;gap:18px;margin-bottom:26px}.mobile-brand{display:none}.search{position:relative;max-width:560px;flex:1}.search input{width:100%;height:46px;border:1px solid #8fa9ff24;border-radius:14px;background:#10192bbd;color:var(--text);padding:0 46px 0 17px;outline:none;backdrop-filter:blur(16px);transition:.2s}.search input:focus{border-color:#9c79ff;box-shadow:0 0 0 4px #855bff20,0 0 28px #855bff18}.search span{position:absolute;right:16px;top:9px;color:#aeb9d5;font-size:21px}.top-actions{margin-left:auto;display:flex;align-items:center;gap:12px}.icon-btn{width:41px;height:41px;border:1px solid #8fa9ff24;background:#11182a;color:#dce4ff;border-radius:13px;display:grid;place-items:center}.profile{display:flex;align-items:center;gap:9px;padding-left:4px}.avatar{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#42e5e0,#895bff);box-shadow:0 7px 22px #45dcff33;font-size:18px}.profile b{font-size:11px;display:block}.profile small{color:#8997b8;font-size:9px}
-.hero{position:relative;isolation:isolate;overflow:hidden;min-height:390px;border:1px solid #a9c5ff2c;border-radius:27px;padding:36px 38px;display:flex;align-items:flex-end;background:radial-gradient(ellipse at 75% 42%,#23485c 0,#142340 36%,#0a1121 72%);box-shadow:0 30px 80px #02040c88,inset 0 1px #ffffff18;transform-style:preserve-3d}.hero:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,#080d1a 0%,#080d1ae8 35%,#080d1a33 72%,#080d1a20),linear-gradient(0deg,#070b16aa,transparent 60%);pointer-events:none}.hero:after{content:"";position:absolute;inset:12px;border:1px solid #ffffff0c;border-radius:19px;pointer-events:none;z-index:3}.hero-world{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}.planet-art{display:none}.hero.no-webgl .planet-art{display:block;position:absolute;right:9%;top:10%;width:260px;height:260px;border-radius:50%;z-index:1;background:radial-gradient(circle at 30% 27%,#9ceaff,#5576b5 28%,#172b58 62%,#091326 78%);box-shadow:inset -22px -18px 35px #020817aa,0 0 70px #5f8cff66}.hero.no-webgl .planet-art:before{content:"";position:absolute;inset:-13%;border:2px solid #b7c8ff99;border-radius:50%;transform:rotateX(70deg) rotateZ(-24deg);box-shadow:0 0 22px #8ecaff66}.hero.no-webgl .planet-art:after{content:"";position:absolute;left:-18%;top:42%;width:136%;height:26%;border:15px solid #c8d8ffbb;border-left-color:#7188d777;border-right-color:#f0dfffcc;border-radius:50%;transform:rotate(-19deg);filter:drop-shadow(0 0 12px #a5baffaa)}.hero-copy{position:relative;z-index:2;max-width:480px;transform:translateZ(75px)}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#d9e7ff;font-size:10px;font-weight:950;letter-spacing:2.2px;text-transform:uppercase}.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px var(--lime);animation:pulse 1.8s infinite}.hero h1{font-size:clamp(38px,5vw,62px);line-height:.98;letter-spacing:-2.8px;margin:17px 0 13px;text-shadow:0 5px 35px #6c82ff55}.hero h1 span{color:#9e9aff;text-shadow:0 0 35px #9776ff77}.hero p{max-width:390px;color:#c3cee2;font-size:13px;margin:0 0 22px}.primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;border:1px solid #ffffff45;border-radius:11px;background:linear-gradient(100deg,#ff5478,#9957ed 65%,#4d8cff);font-size:12px;font-weight:950;box-shadow:0 10px 28px #fa477b45,inset 0 1px #ffffff66;transition:transform .25s,filter .25s}.primary:hover{transform:translateY(-3px) scale(1.025);filter:brightness(1.12)}.hero-meta{display:flex;gap:22px;margin-top:25px;color:#9eacc6;font-size:10px;font-weight:750;letter-spacing:.5px}.hero-meta b{color:#e6eeff}
-.section{margin-top:32px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.section-head h2{margin:0;font-size:20px;letter-spacing:-.5px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:11px}.section-link{color:#c5aaff;font-size:11px;font-weight:900}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.stat{position:relative;overflow:hidden;background:linear-gradient(145deg,#151f34ee,#0c1425);border:1px solid #91aaff24;border-radius:17px;padding:17px;display:flex;align-items:center;gap:13px;box-shadow:0 10px 30px #02040b55,inset 0 1px #ffffff0b;transition:transform .25s,border-color .25s;transform-style:preserve-3d}.stat:after{content:"";position:absolute;width:90px;height:90px;right:-40px;top:-48px;border-radius:50%;background:#7d75ff1b;filter:blur(4px)}.stat:hover{transform:translateY(-4px) rotateX(3deg);border-color:#8b5cf677}.stat-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#855bff3a,#45dcff1c);font-size:18px;box-shadow:inset 0 1px #ffffff1a}.stat:nth-child(2) .stat-icon{background:#fa477b25}.stat:nth-child(3) .stat-icon{background:#5ac8fa20}.stat b{display:block;font-size:18px;line-height:1.1}.stat small{color:var(--muted);font-size:10px}
-.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px;perspective:1400px}.game-card{overflow:hidden;position:relative;background:linear-gradient(145deg,#17243b,#0c1425 75%);border:1px solid #9ab0ff25;border-radius:19px;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s;box-shadow:0 15px 34px #02040b70;transform-style:preserve-3d;will-change:transform}.game-card:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,#ffffff0b,transparent 38%,#8b5cf60a)}.game-card:hover{transform:translateY(-8px) rotateX(3deg) rotateY(-2deg);border-color:#a78bfa99;box-shadow:0 28px 55px #02040bbb,0 0 35px #855bff25}.art{height:205px;position:relative;overflow:hidden;display:grid;place-items:center;isolation:isolate;background:#111a31;transform-style:preserve-3d}.art:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#080b1600 28%,#080d20df 100%);pointer-events:none}.art:after{content:"";position:absolute;z-index:2;inset:0;border:1px solid #ffffff12;pointer-events:none}.art .cover-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .4s}.game-card:hover .cover-image{transform:scale(1.08) translateZ(18px);filter:saturate(1.2) brightness(1.08)}.art .art-title{position:absolute;z-index:3;left:17px;bottom:14px;font-size:10px;letter-spacing:1.7px;font-weight:950;color:#fff;text-shadow:0 2px 15px #000}.game-body{padding:16px 17px 17px}.game-tag{font-size:8px;letter-spacing:1.5px;color:#c7aaff;font-weight:950}.game-body h3{margin:7px 0 5px;font-size:17px}.game-body p{min-height:40px;margin:0;color:var(--muted);font-size:11px;line-height:1.65}.game-actions{display:flex;gap:9px;margin-top:14px}.play-btn{flex:1;text-align:center;padding:11px;border:1px solid #ffffff2d;border-radius:10px;background:linear-gradient(100deg,#855bff,#b15bfa 60%,#586fff);font-size:10px;font-weight:950;box-shadow:0 7px 18px #855bff28,inset 0 1px #ffffff44;transition:transform .2s,filter .2s}.play-btn:hover{filter:brightness(1.16);transform:translateY(-2px)}.guide-btn{display:grid;place-items:center;width:39px;border:1px solid #ffffff20;border-radius:10px;color:#c4cce1;background:#ffffff08;font-size:14px}.recent-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.recent-item{display:flex;align-items:center;gap:11px;padding:12px;background:linear-gradient(110deg,#151e33,#0d1425);border:1px solid #91aaff1b;border-radius:13px;min-width:0;transition:transform .2s,border-color .2s}.recent-item:hover{transform:translateY(-3px);border-color:#8b5cf666}.recent-icon{width:60px;height:44px;flex:0 0 60px;border-radius:9px;overflow:hidden;background:#171b28}.recent-cover{width:100%;height:100%;display:block;object-fit:cover}.recent-meta{min-width:0;flex:1}.recent-meta b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.recent-meta small{display:block;color:var(--muted);font-size:9px;margin-top:2px}.recent-item a{color:#d1baff;font-size:10px;font-weight:950}.empty{grid-column:1/-1;border:1px dashed #91aaff40;border-radius:13px;padding:21px;color:var(--muted);font-size:11px;text-align:center;background:#11182a66}.footer{border-top:1px solid #91aaff20;margin-top:38px;padding:21px 0 4px;color:#8996b3;font-size:10px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.footer nav{display:flex;gap:16px;flex-wrap:wrap}.footer a:hover{color:#fff}
-@keyframes pulse{50%{opacity:.45;box-shadow:0 0 4px var(--lime)}}@keyframes star-drift{to{background-position:0 420px,0 560px,0 460px,0 640px}}
-@media(max-width:1100px){.app{grid-template-columns:210px minmax(0,1fr)}.art{height:175px}.games{gap:14px}}
-@media(max-width:760px){.app{display:block;padding-bottom:72px}.sidebar{position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;height:67px;padding:6px 9px calc(6px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid #91aaff25;background:#0b1122ed;backdrop-filter:blur(20px)}.brand,.nav-label,.side-bottom{display:none}.nav{display:flex;justify-content:space-around;align-items:center;height:100%;gap:3px}.nav a{flex:1;justify-content:center;flex-direction:column;gap:2px;padding:5px 2px;font-size:9px}.nav .ico{font-size:16px}.main{padding:15px 14px 25px}.topbar{gap:10px;margin-bottom:18px}.mobile-brand{display:block;font-size:12px;font-weight:950;white-space:nowrap;letter-spacing:.3px}.mobile-brand span{color:var(--pink)}.search{max-width:none}.search input{height:40px;font-size:12px}.search span{top:7px}.top-actions{gap:7px}.icon-btn,.profile{display:none}.hero{min-height:310px;padding:23px 20px;border-radius:20px}.hero:before{background:linear-gradient(90deg,#080d1a 0%,#080d1ac9 46%,#080d1a44 100%),linear-gradient(0deg,#070b16bb,transparent 70%)}.hero-copy{max-width:88%}.hero h1{font-size:clamp(34px,9vw,45px)}.hero p{font-size:11px;max-width:280px}.hero-meta{gap:13px;font-size:9px;margin-top:18px}.hero-world{opacity:.78}.section{margin-top:24px}.section-head h2{font-size:17px}.stats{gap:8px}.stat{padding:12px 9px;gap:7px}.stat-icon{width:32px;height:32px;font-size:15px}.stat b{font-size:14px}.stat small{font-size:8px}.games{gap:12px}.art{height:145px}.game-body{padding:12px}.game-body h3{font-size:14px}.game-body p{font-size:9px;min-height:42px}.play-btn{font-size:9px;padding:10px 5px}.guide-btn{width:33px}.recent-list{grid-template-columns:1fr}.footer{margin-top:27px}.game-card:hover{transform:translateY(-3px)}}
-@media(max-width:420px){.mobile-brand{font-size:10px}.hero{min-height:285px}.hero-copy{max-width:93%}.hero h1{font-size:34px}.games{grid-template-columns:1fr}.art{height:180px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{display:none}.hero-world{opacity:.58}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Isfaq Gaming Hub — Retro Arcade</title>
+  <meta name="description" content="Step into Isfaq Gaming Hub: a retro arcade destination featuring a 3D arcade cabinet and seven original browser games." />
+  <meta name="theme-color" content="#080510" />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://isfaq2828-lab.github.io/arcade-in-Isfaq-/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Isfaq Gaming Hub — Retro Arcade" />
+  <meta property="og:description" content="Play seven original browser games in Isfaq Gaming Hub. No downloads required." />
+  <meta property="og:url" content="https://isfaq2828-lab.github.io/arcade-in-Isfaq-/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07060D;
+      --surface: #100C1E;
+      --surface-2: #161129;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #F4F2FA;
+      --muted: #A39BB8;
+      --pink: #FF2A85;
+      --violet: #8B5CF6;
+      --cyan: #06E5FF;
+      --green: #22FF88;
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .font-display { font-family: 'Chakra Petch', sans-serif; letter-spacing: 0.02em; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
 
-/* ORBITAL ARCADE visual direction */
-.hero{min-height:455px;padding:38px 42px;background:radial-gradient(ellipse at 78% 46%,#163d58 0,#111d3b 37%,#080d1b 76%);border-color:#80cfff42;box-shadow:0 34px 100px #02040ccc,inset 0 1px #ffffff22}
-.hero:before{background:linear-gradient(90deg,#080d1a 0%,#080d1aee 31%,#080d1a72 52%,#080d1a05 100%),linear-gradient(0deg,#070b16c9,transparent 58%)}
-.hero:after{inset:10px;border-color:#a4d5ff19;box-shadow:inset 0 0 50px #4baaff0a}
-.hero-world{z-index:1;opacity:1}
-.hero-copy{max-width:455px;transform:translateZ(95px)}
-.hero h1{font-size:clamp(44px,5.6vw,72px);letter-spacing:-3.8px;line-height:.91}
-.hero h1 span{background:linear-gradient(100deg,#a4f5ff 0%,#a88bff 48%,#ff7aa5 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
-.eyebrow{padding:8px 12px;border:1px solid #8bdcff40;border-radius:999px;background:#10273c88;backdrop-filter:blur(12px);letter-spacing:1.8px}
-.hero p{font-size:14px;max-width:365px;color:#d0def2}
-.hero-meta{gap:17px}
-.hero-meta span{padding:8px 11px;border:1px solid #9dcaff22;border-radius:9px;background:#0d1b31a8;backdrop-filter:blur(10px)}
-.hero .primary{margin-top:4px}
-.section-head h2{font-size:22px}
-.game-card{background:linear-gradient(145deg,#17263e,#0a1222 82%);border-color:#9abfff30}
-.game-card:hover{transform:translateY(-9px) rotateX(4deg) rotateY(-2deg) scale(1.012);box-shadow:0 30px 65px #02040bcc,0 0 42px #47c9ff20}
-.art{height:220px}
-.art .cover-image{filter:saturate(1.08) contrast(1.04)}
-.game-body h3{font-size:18px}
-.game-tag{color:#86eaff}
-.play-btn{background:linear-gradient(105deg,#397efb,#8658ff 58%,#d34e9a);border-color:#b9c9ff55}
-.stat{border-color:#86caff2b}
-@media(max-width:760px){.hero{min-height:350px;padding:24px 20px}.hero:before{background:linear-gradient(90deg,#080d1a 0%,#080d1ae8 35%,#080d1a88 100%),linear-gradient(0deg,#070b16d9,transparent 70%)}.hero-copy{max-width:90%}.hero h1{font-size:clamp(37px,10vw,50px);letter-spacing:-2.3px}.hero p{font-size:12px;max-width:270px}.hero-meta{gap:8px}.hero-meta span{padding:7px 8px;font-size:8px}.art{height:165px}}
-@media(max-width:420px){.hero{min-height:320px}.hero-copy{max-width:98%}.hero h1{font-size:37px}.art{height:185px}}
+    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 20px; }
 
+    .arcade-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(139, 92, 246, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(139, 92, 246, 0.08) 1px, transparent 1px),
+        radial-gradient(ellipse 80% 55% at 72% 40%, rgba(139, 92, 246, 0.18), transparent 70%);
+      background-size: 40px 40px, 40px 40px, 100% 100%;
+    }
 
-/* Large 3D gaming-console centerpiece */
-.console-hero{min-height:570px;padding:48px 44px;align-items:center;background:radial-gradient(ellipse at 76% 48%,#253b70 0%,#151c3d 34%,#090f20 72%);border-color:#8eafff55;isolation:isolate}
-.console-hero:before{background:linear-gradient(90deg,#080d1a 0%,#080d1af2 31%,#080d1a9c 49%,#080d1a12 100%),linear-gradient(0deg,#070b16dd,transparent 58%)}
-.console-hero:after{inset:11px;border-color:#a4d5ff24;box-shadow:inset 0 0 70px #4baaff12}
-.console-hero .hero-copy{max-width:440px;z-index:5;transform:translateZ(90px)}
-.console-hero .hero-copy h1{font-size:clamp(48px,5.8vw,76px)}
-.console-hero .hero-copy p{font-size:14px;max-width:360px}
-.console-hero .eyebrow{background:#101d39bb;border-color:#8bdcff55}
-.console-scene{position:absolute;z-index:2;right:-1%;top:1%;width:65%;height:94%;perspective:1300px;transform-style:preserve-3d;pointer-events:none}
-.console-halo{position:absolute;width:72%;height:70%;right:5%;top:10%;border-radius:50%;background:radial-gradient(ellipse,#657aff42 0%,#32c5ed19 42%,transparent 72%);filter:blur(20px)}
-.console-screen{position:absolute;right:9%;top:5%;width:75%;height:56%;padding:13px;border:2px solid #a9c9ff99;border-radius:22px;background:linear-gradient(145deg,#283b62,#0b1228 60%,#080d1b);box-shadow:0 28px 65px #000b,0 0 42px #58c8ff3b,inset 0 2px 3px #fff8;transform:rotateY(-17deg) rotateX(7deg) rotateZ(-2deg);transform-style:preserve-3d;animation:console-hover 7s ease-in-out infinite}
-.screen-top,.screen-bottom{height:25px;display:flex;justify-content:space-between;align-items:center;color:#b9d8ff;font-size:9px;font-weight:950;letter-spacing:1.6px;padding:0 7px}
-.screen-live{color:#8cf4d0}.screen-live i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#7dffb4;box-shadow:0 0 10px #7dffb4;margin-right:5px}
-.screen-art{height:calc(100% - 50px);position:relative;overflow:hidden;border:1px solid #7ebdff55;border-radius:9px;background:linear-gradient(180deg,#101d46 0%,#314b82 48%,#f18a86 100%);isolation:isolate}
-.screen-grid{position:absolute;inset:45% -15% -35%;background-image:linear-gradient(#a9eaff48 1px,transparent 1px),linear-gradient(90deg,#a9eaff48 1px,transparent 1px);background-size:35px 22px;transform:perspective(180px) rotateX(48deg);transform-origin:top}
-.screen-sun{position:absolute;width:110px;height:110px;right:15%;top:12%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff5cf,#ffb66d 55%,#ed6a9c);box-shadow:0 0 55px #ffae9b99}
-.screen-mountain{position:absolute;bottom:0;width:120%;height:60%;clip-path:polygon(0 100%,0 65%,16% 28%,28% 58%,44% 8%,62% 55%,78% 20%,100% 72%,100% 100%);background:linear-gradient(135deg,#3b4e83,#141d43)}
-.mountain-back{opacity:.8;transform:translateX(-10%) scale(1.1);bottom:8%}.mountain-front{background:linear-gradient(135deg,#18294c,#080f25);transform:translateX(10%) scale(1.2)}
-.screen-game-title{position:absolute;z-index:2;left:8%;top:17%;font-size:clamp(20px,3vw,42px);line-height:.9;font-weight:950;letter-spacing:4px;color:#fff;text-shadow:0 4px 20px #111b}.screen-game-title b{color:#9df4ff}
-.screen-coordinates{position:absolute;z-index:3;left:8%;bottom:8%;font-size:8px;letter-spacing:2px;color:#d7eaff}
-.console-base{position:absolute;z-index:4;right:1%;bottom:7%;width:92%;height:35%;border-radius:48% 48% 35% 35% / 27% 27% 55% 55%;background:linear-gradient(155deg,#f3f6ff 0%,#aebbd2 18%,#465575 43%,#111a32 75%,#080d1b 100%);border:2px solid #d6e5ff9c;box-shadow:0 40px 55px #000c,0 0 35px #65caff3b,inset 0 4px 7px #fff;transform:rotateX(58deg) rotateZ(-8deg) translateZ(30px);transform-style:preserve-3d}
-.console-edge{position:absolute;inset:9% 5% 13%;border-radius:50%;border:1px solid #e8f4ff99;box-shadow:inset 0 5px 15px #080e22aa}
-.console-brand{position:absolute;top:17%;left:0;right:0;text-align:center;color:#d9e8ff;font-size:12px;font-weight:950;letter-spacing:5px;text-shadow:0 2px 5px #000}.console-brand span{font-size:7px;letter-spacing:2px;color:#8eeeff;margin-left:8px}
-.console-controls{position:absolute;inset:31% 15% 13%;display:flex;align-items:center;justify-content:space-between;transform:translateZ(16px)}
-.dpad{width:53px;height:53px;position:relative;background:#111a30;border-radius:10px;box-shadow:0 4px 8px #0009,inset 0 1px #fff5}.dpad:before,.dpad:after{content:"";position:absolute;background:linear-gradient(90deg,#263654,#10182a);border-radius:4px;box-shadow:0 1px 3px #000}.dpad:before{width:17px;height:49px;left:18px;top:2px}.dpad:after{height:17px;width:49px;left:2px;top:18px}
-.console-stick{width:39px;height:39px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#657594,#1b2944 60%,#080e1d 75%);border:4px solid #18243b;box-shadow:0 5px 8px #000b,inset 0 2px 5px #fff4}
-.face-buttons{width:58px;height:58px;position:relative}.face-buttons i{position:absolute;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#536482,#111a2e);border:1px solid #a7c7f766;color:#b8eaff;font-style:normal;font-size:12px;box-shadow:0 3px 5px #0009}.face-buttons i:nth-child(1){top:0;left:19px}.face-buttons i:nth-child(2){top:18px;right:0}.face-buttons i:nth-child(3){bottom:0;left:19px}.face-buttons i:nth-child(4){top:18px;left:0}
-.console-speaker{width:30px;height:5px;border-radius:5px;background:repeating-linear-gradient(90deg,#0b1427 0 2px,#7b8eae 2px 3px);opacity:.8}
-.console-light{position:absolute;z-index:5;bottom:12%;width:24%;height:3px;border-radius:50%;filter:blur(5px);background:#61eaff;box-shadow:0 0 18px 5px #61eaff}.light-a{left:18%}.light-b{right:18%;background:#c78aff;box-shadow:0 0 18px 5px #c78aff}
-.console-orbit{position:absolute;border:1px solid #91caff3d;border-radius:50%;right:0;top:10%;width:74%;height:72%;transform:rotate(-17deg);pointer-events:none}.orbit-b{right:7%;top:16%;width:65%;height:60%;border-color:#c49cff35;transform:rotate(22deg)}
-.console-caption{position:absolute;z-index:4;right:35px;bottom:22px;color:#8ea8d0;font-size:8px;letter-spacing:2px;font-weight:900}.console-caption span{color:#8ef1ff;padding:0 7px}
-@keyframes console-hover{0%,100%{transform:rotateY(-17deg) rotateX(7deg) rotateZ(-2deg) translateY(0)}50%{transform:rotateY(-14deg) rotateX(5deg) rotateZ(-1deg) translateY(-9px)}}
-@media(max-width:900px){.console-scene{right:-9%;width:69%;opacity:.9}.console-hero .hero-copy{max-width:390px}.console-screen{width:79%;right:6%}}
-@media(max-width:760px){.console-hero{min-height:610px;padding:28px 22px 40px;align-items:flex-end}.console-hero:before{background:linear-gradient(180deg,#080d1a55 0%,#080d1ac9 44%,#080d1af5 76%),linear-gradient(0deg,#070b16 0%,transparent 65%)}.console-scene{top:0;right:-4%;width:100%;height:65%;opacity:.95}.console-screen{top:4%;right:8%;width:82%;height:55%}.console-base{right:3%;width:92%;height:34%;bottom:3%}.console-hero .hero-copy{max-width:100%;transform:none}.console-hero .hero-copy h1{font-size:clamp(40px,10vw,54px);letter-spacing:-2px}.console-hero .hero-copy p{font-size:12px;max-width:330px}.console-caption{right:16px;bottom:12px;font-size:6px;letter-spacing:1px}.console-orbit{top:2%;height:60%}}
-@media(max-width:420px){.console-hero{min-height:590px;padding:22px 17px 38px}.console-scene{height:61%;right:-8%;width:108%}.console-screen{height:52%;width:84%;right:8%}.console-base{height:34%;width:95%;right:1%}.console-hero .hero-copy h1{font-size:39px}.screen-game-title{font-size:21px}.console-caption{font-size:5px}}
-@media(prefers-reduced-motion:reduce){.console-screen{animation:none}}
+    .crt-scanlines {
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.22) 0px,
+        rgba(0, 0, 0, 0.22) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+    }
 
-/* ISFAQ GAMING HUB — BLACK / DEEP GREEN / RED THEME */
-:root{
- color-scheme:dark;
- --bg:#050806;--panel:#0b120d;--panel2:#101b13;--line:#24432d;
- --text:#f4f8f4;--muted:#a3b4a6;--pink:#ef3340;--violet:#b51f2b;
- --cyan:#5cae72;--lime:#82d68b;--shadow:0 24px 70px #000b;
- --accent:#df303b;--accent2:#236b3a;--green:#43a85d;
-}
-html{scroll-behavior:smooth}
-body{
- background:radial-gradient(ellipse at 75% -12%,#16452566,transparent 36%),
- radial-gradient(ellipse at 0 70%,#102b1955,transparent 38%),#050806;
- color:var(--text)
-}
-body:before{opacity:.17;background-image:radial-gradient(1px 1px at 12% 18%,#d6ffe0 99%,transparent),radial-gradient(1px 1px at 78% 12%,#9ee7ac 99%,transparent),radial-gradient(1px 1px at 48% 72%,#fff 99%,transparent),radial-gradient(2px 2px at 91% 61%,#ff6470 99%,transparent)}
-.sidebar{background:linear-gradient(180deg,#0b130dF7,#060a07F7);border-right-color:#2b5737;box-shadow:12px 0 45px #0009}
-.brand-mark{background:linear-gradient(145deg,#173e24,#277b3e 58%,#d82d3a);box-shadow:0 8px 28px #1e6d3c66,inset 0 1px #ffffff88}
-.nav a{color:#b4c5b7}
-.nav a:hover,.nav a.active{background:linear-gradient(100deg,#1d63302b,#b91f2c24);border-color:#3e8a50;color:#fff;transform:translateX(3px)}
-.nav .ico{color:#78c789}
-.nav-label{color:#78917d}
-.side-note{border-color:#3a7048;background:linear-gradient(145deg,#153b22,#1e6b35 68%,#9f202b);box-shadow:0 16px 36px #07190d}
-.side-note p{color:#e4f2e7}
-.side-note a{background:#080d09;color:#fff;border:1px solid #ffffff25}
-.search input{border-color:#2b5034;background:#0b140e;color:var(--text)}
-.search input:focus{border-color:#55ae69;box-shadow:0 0 0 4px #2c8a4625,0 0 28px #2c8a4618}
-.search span{color:#a7c7ad}
-.icon-btn{border-color:#2a5034;background:#0b140e;color:#e3f2e5}
-.avatar{background:linear-gradient(145deg,#1d6734,#d42e3a);box-shadow:0 7px 22px #1d673455}
-.profile small{color:#9bb19f}
-.hero,.console-hero{
- background:radial-gradient(ellipse at 78% 48%,#1d4b2b 0%,#102719 35%,#070d08 74%);
- border-color:#4b8c58;box-shadow:0 34px 100px #000d,inset 0 1px #ffffff20
-}
-.hero:before,.console-hero:before{
- background:linear-gradient(90deg,#050906 0%,#050906f2 31%,#07140b9c 52%,#07140b0d 100%),linear-gradient(0deg,#050806e0,transparent 58%)
-}
-.hero:after,.console-hero:after{border-color:#8fdaa51e;box-shadow:inset 0 0 70px #1d78331a}
-.hero h1{ text-shadow:0 5px 35px #174c2855}
-.hero h1 span{background:linear-gradient(100deg,#a9e8b3 0%,#54b96c 48%,#f15a62 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
-.eyebrow{color:#d8f0dc;border-color:#4b8b59;background:#102519bb}
-.eyebrow i{background:var(--lime);box-shadow:0 0 14px var(--lime)}
-.hero p{color:#c3d4c6}
-.hero-meta{color:#a9bdaa}
-.hero-meta span{border-color:#477b4c44;background:#0a170eb8}
-.hero-meta b{color:#e7f7e9}
-.primary,.play-btn{
- color:#fff;border:1px solid #f17b83;
- background:linear-gradient(105deg,#a91f2b,#df303b 55%,#236b3a);
- box-shadow:0 10px 28px #b5222f45,inset 0 1px #ffffff55
-}
-.primary:hover,.play-btn:hover{filter:brightness(1.13);box-shadow:0 12px 30px #a91f2b55}
-.console-halo{background:radial-gradient(ellipse,#3b9b5142 0%,#d82e3a19 42%,transparent 72%)}
-.console-screen{border-color:#8bc99a;background:linear-gradient(145deg,#193c25,#0a160d 60%,#070d08);box-shadow:0 28px 65px #000c,0 0 42px #4ba85a38,inset 0 2px 3px #fff8}
-.screen-top,.screen-bottom{color:#c5e8cc}
-.screen-live{color:#a0f1ad}
-.screen-live i{background:#7dff9c;box-shadow:0 0 10px #7dff9c}
-.screen-art{border-color:#63a977;background:linear-gradient(180deg,#0c2816 0%,#235b31 48%,#a62b36 100%)}
-.screen-grid{background-image:linear-gradient(#b3efc148 1px,transparent 1px),linear-gradient(90deg,#b3efc148 1px,transparent 1px)}
-.screen-sun{background:#e34b55;box-shadow:0 0 40px #e34b5577}
-.console-base{background:linear-gradient(145deg,#1b2b1f,#090f0a 70%);border-color:#47734d;box-shadow:0 26px 48px #000b,inset 0 1px #ffffff33}
-.console-edge{background:linear-gradient(90deg,#d23a43,#2e8145,#d23a43)}
-.console-brand{color:#e1f3e4}
-.console-brand span{color:#8fba98}
-.console-controls{border-color:#426b49}
-.dpad,.console-stick{background:#1b2d20;border-color:#6e9a76}
-.face-buttons i{background:#b42b37;color:#fff}
-.console-speaker{background:repeating-linear-gradient(90deg,#53775a 0 2px,transparent 2px 5px)}
-.console-light{background:#e53c48;box-shadow:0 0 20px #e53c48}
-.console-orbit{border-color:#68b97966}
-.section-head h2{color:#f3faf4}
-.section-head p{color:var(--muted)}
-.section-link{color:#e66a72}
-.stat{background:linear-gradient(145deg,#122117ee,#09100b);border-color:#2d5738;box-shadow:0 10px 30px #0008,inset 0 1px #ffffff0b}
-.stat:after{background:#4b9d591b}
-.stat:hover{border-color:#5baf6c}
-.stat-icon{background:linear-gradient(145deg,#2c8a463a,#b42b371c)}
-.stat:nth-child(2) .stat-icon{background:#b42b3728}
-.stat:nth-child(3) .stat-icon{background:#347a4528}
-.games{perspective:1400px}
-.game-card{background:linear-gradient(145deg,#14251a,#080e0a 82%);border-color:#315c3c;box-shadow:0 15px 34px #000a}
-.game-card:after{background:linear-gradient(135deg,#ffffff0b,transparent 38%,#48a85a0d)}
-.game-card:hover{border-color:#75b982;box-shadow:0 28px 55px #000d,0 0 35px #2f8c4725}
-.art{background:#0b170e}
-.art:before{background:linear-gradient(180deg,#05080600 25%,#050806eb 100%)}
-.art .art-title{color:#fff}
-.game-tag{color:#8fd59c}
-.game-body p{color:#a9b9ac}
-.guide-btn{border-color:#35553b;color:#c5d8c8;background:#ffffff08}
-.guide-btn:hover{border-color:#65a875;color:#fff;background:#1a3b24}
-.recent-item{background:linear-gradient(110deg,#142219,#09100b);border-color:#294b32}
-.recent-item:hover{border-color:#5c9e69}
-.recent-icon{background:#142219}
-.recent-item a{color:#e76b73}
-.empty{border-color:#426b4a;background:#0c160f;color:#a6b8a9}
-.footer{border-top-color:#294b32;color:#91a493}
-.footer a:hover{color:#fff}
-@media(max-width:760px){
- .sidebar{border-top-color:#315b3b;background:#08110bed}
- .mobile-brand span{color:#e34b55}
- .hero:before{background:linear-gradient(90deg,#050906 0%,#050906e8 35%,#07140b88 100%),linear-gradient(0deg,#050806e8,transparent 70%)}
- .stat{background:linear-gradient(145deg,#122117ee,#09100b)}
-}
-@media(prefers-reduced-motion:reduce){body:before{animation:none}}
+    /* Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(7, 6, 13, 0.94);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--pink), var(--violet));
+      display: grid; place-items: center; font-family: 'Chakra Petch', sans-serif; font-weight: 700;
+      box-shadow: 0 0 14px rgba(255, 42, 133, 0.35);
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-link {
+      background: none; border: none; color: #C8C0DC; font-size: 0.9rem; font-weight: 500;
+      cursor: pointer; transition: color 0.15s;
+    }
+    .nav-link:hover { color: var(--cyan); }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--pink); color: #fff; border: none; border-radius: 8px;
+      padding: 10px 18px; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .btn-primary:hover { background: #e11d74; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--surface-2); color: #fff; border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 18px; font-weight: 600; font-size: 0.9rem; cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .btn-secondary:hover { border-color: var(--cyan); }
+    .menu-toggle {
+      display: none; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+    }
+    .mobile-drawer {
+      display: none; flex-direction: column; gap: 10px; padding: 14px 20px 18px;
+      border-top: 1px solid var(--border); background: #0B0816;
+    }
+    .mobile-drawer.open { display: flex; }
 
+    /* Hero */
+    .hero { border-bottom: 1px solid var(--border); padding: 44px 0 56px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: center; }
+    .hero-kicker { color: var(--cyan); font-size: 0.78rem; font-weight: 700; margin-bottom: 10px; }
+    .hero-title { font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.1; font-weight: 700; color: #fff; }
+    .hero-sub { margin-top: 16px; color: #C8C0DC; font-size: 1rem; max-width: 52ch; }
+    .hero-actions { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .stats-grid {
+      margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+    }
+    .stat-label { font-size: 0.75rem; color: var(--muted); }
+    .stat-value { margin-top: 4px; font-size: 1.4rem; font-weight: 700; }
 
-/* Accessible website language switcher */
-.language-wrap{display:flex;align-items:center;gap:7px;flex:0 0 auto;color:#b9d8c5;font-size:11px;font-weight:800}
-.language-select{height:41px;max-width:132px;padding:0 28px 0 11px;border:1px solid #477b4c;border-radius:12px;background:#0b140e;color:#f4f8f4;font-family:inherit;font-size:12px;font-weight:700;outline:none;cursor:pointer}
-.language-select:focus{border-color:#82d68b;box-shadow:0 0 0 3px #43a85d33}
-@media(max-width:760px){.language-wrap{gap:4px}.language-select{height:38px;max-width:104px;padding:0 20px 0 7px;font-size:11px}}
+    /* 3D Upright Arcade Cabinet Stage */
+    .cabinet-stage {
+      background: linear-gradient(180deg, #130E26 0%, #090712 100%);
+      border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .stage-viewport {
+      position: relative; height: 460px; display: flex; align-items: center; justify-content: center;
+      perspective: 1150px; overflow: hidden; border-radius: 12px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(6, 229, 255, 0.14), transparent 55%),
+        radial-gradient(circle at 50% 88%, rgba(255, 42, 133, 0.18), transparent 52%),
+        #07050E;
+    }
+    .stage-floor {
+      position: absolute; bottom: -18px; width: 340px; height: 90px; border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(6, 229, 255, 0.25), rgba(255, 42, 133, 0.12) 45%, transparent 72%);
+      transform: rotateX(75deg);
+      pointer-events: none;
+    }
+    .cabinet-3d {
+      position: relative; width: 226px; height: 392px;
+      transform-style: preserve-3d;
+      transform: rotateX(-5deg) rotateY(-22deg);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: cabinet-float 5.5s ease-in-out infinite;
+    }
+    .cabinet-3d.view-front { transform: rotateX(-2deg) rotateY(0deg); animation: none; }
+    .cabinet-3d.view-deck { transform: rotateX(-28deg) rotateY(-14deg) scale(1.06); animation: none; }
 
+    @keyframes cabinet-float {
+      0%, 100% { transform: rotateX(-5deg) rotateY(-24deg) translateY(0px); }
+      50% { transform: rotateX(-3deg) rotateY(-16deg) translateY(-5px); }
+    }
 
-/* 2026 visual refresh: console-first arcade, preserving the existing page and features */
-:root{
- color-scheme:dark;
- --bg:#080b16;--panel:#11182a;--panel2:#17223a;--line:#293754;
- --text:#f4f6ff;--muted:#a6b1c9;--pink:#ff557d;--violet:#8e70ff;
- --cyan:#57e4e6;--lime:#c8ff75;--accent:#8e70ff;--accent2:#35cbd2;
- --shadow:0 24px 70px #000b;
-}
-html{scroll-padding-top:22px}
-body{
- background:
-  radial-gradient(ellipse at 82% -12%,#46307866,transparent 35%),
-  radial-gradient(ellipse at 0 66%,#07505a40,transparent 36%),
-  #080b16;
-}
-body:before{opacity:.24}
-.sidebar{
- background:linear-gradient(180deg,#10172af7,#080d19f7);
- border-right-color:#879eff24;
- box-shadow:12px 0 45px #02040c88;
-}
-.brand-mark{background:linear-gradient(145deg,#ff557d,#8e70ff 58%,#35d9df);box-shadow:0 8px 28px #8e70ff55,inset 0 1px #ffffff99}
-.nav-label{color:#8290ad}
-.nav a{color:#b9c5df}
-.nav a:hover,.nav a.active{background:linear-gradient(100deg,#ff557d18,#8e70ff26);border-color:#9c85ff55;color:#fff}
-.nav .ico{color:#8edff0}
-.side-note{background:linear-gradient(145deg,#8e70ff,#4c69d8 72%,#24aeb9);border-color:#c3b4ff55;box-shadow:0 16px 36px #6553d944}
-.search input{background:#111a2dcc;border-color:#8fa9ff30}
-.search input:focus{border-color:#9c85ff;box-shadow:0 0 0 4px #8e70ff22,0 0 28px #8e70ff20}
-.search span{color:#c4cfff}
-.language-select{background:#111a2d;border-color:#58668c;color:#f4f6ff}
-.language-select:focus{border-color:#9c85ff;box-shadow:0 0 0 3px #8e70ff33}
-.avatar{background:linear-gradient(145deg,#35d9df,#8e70ff);box-shadow:0 7px 22px #35d9df33}
-.hero,.console-hero{
- background:radial-gradient(ellipse at 78% 45%,#294d70 0%,#192748 39%,#0a1020 76%);
- border-color:#8e9eff55;
- box-shadow:0 34px 100px #02040cbb,inset 0 1px #ffffff22;
-}
-.hero:before,.console-hero:before{
- background:linear-gradient(90deg,#080d1a 0%,#080d1af2 31%,#080d1a9c 52%,#080d1a0d 100%),linear-gradient(0deg,#070b16e8,transparent 58%);
-}
-.hero:after,.console-hero:after{border-color:#b9c7ff22;box-shadow:inset 0 0 70px #8e70ff12}
-.hero h1 span{
- background:linear-gradient(100deg,#d2c8ff 0%,#8e70ff 48%,#57e4e6 100%);
- -webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;
-}
-.eyebrow{color:#e1e8ff;border-color:#7384c655;background:#101b32bb}
-.eyebrow i{background:var(--lime);box-shadow:0 0 14px var(--lime)}
-.hero p{color:#c6d1e8}
-.hero-meta{color:#aebbd7}
-.hero-meta b{color:#f4f6ff}
-.primary,.play-btn{
- color:#fff;border:1px solid #c1b4ff77;
- background:linear-gradient(105deg,#ff557d,#8e70ff 58%,#328fd1);
- box-shadow:0 10px 28px #8e70ff40,inset 0 1px #ffffff66;
-}
-.primary:hover,.play-btn:hover{filter:brightness(1.13);box-shadow:0 12px 30px #8e70ff55}
-.console-halo{background:radial-gradient(ellipse,#4c83ff3d 0%,#a15cff22 42%,transparent 72%)}
-.console-screen{
- border-color:#91e7f0;background:linear-gradient(145deg,#233d64,#0b1429 60%,#080e1b);
- box-shadow:0 28px 65px #000c,0 0 42px #57dfe633,inset 0 2px 3px #fff8;
-}
-.screen-top,.screen-bottom{color:#d1e7ff}
-.screen-live{color:#9ff6ec}.screen-live i{background:#7dffe7;box-shadow:0 0 10px #7dffe7}
-.screen-art{border-color:#6ecbd8;background:linear-gradient(180deg,#122b4a 0%,#3c4c8c 48%,#8b4e9b 100%)}
-.screen-grid{background-image:linear-gradient(#c4eaff38 1px,transparent 1px),linear-gradient(90deg,#c4eaff38 1px,transparent 1px)}
-.screen-sun{background:#ff7198;box-shadow:0 0 40px #ff719877}
-.console-base{background:linear-gradient(145deg,#27334f,#0a1020 70%);border-color:#6375a3;box-shadow:0 26px 48px #000b,inset 0 1px #ffffff33}
-.console-edge{background:linear-gradient(90deg,#ff557d,#8e70ff,#35d9df)}
-.console-brand{color:#e9edff}.console-brand span{color:#aab8df}
-.console-controls{border-color:#52638b}
-.dpad,.console-stick{background:#1b2743;border-color:#7184b2}
-.face-buttons i{background:#765de0;color:#fff}
-.console-speaker{background:repeating-linear-gradient(90deg,#7f91bd 0 2px,transparent 2px 5px)}
-.console-light{background:#57e4e6;box-shadow:0 0 20px #57e4e6}
-.light-b{background:#ff6e9a;box-shadow:0 0 18px 5px #ff6e9a}
-.console-orbit{border-color:#79d9ee55}
-.orbit-b{border-color:#b89aff44}
-.console-caption{color:#b6c8eb}
-.section-head h2{color:#f4f6ff}
-.section-head p{color:var(--muted)}
-.section-link{color:#c0aaff}
-.stats{gap:16px}
-.stat{
- background:linear-gradient(145deg,#17233bee,#0c1425);
- border-color:#8297d333;
- box-shadow:0 10px 30px #02040b66,inset 0 1px #ffffff0d;
-}
-.stat:after{background:#8e70ff20}
-.stat:hover{border-color:#9d86ff}
-.stat-icon{background:linear-gradient(145deg,#8e70ff40,#35d9df20)}
-.stat:nth-child(2) .stat-icon{background:#ff557d25}
-.stat:nth-child(3) .stat-icon{background:#35d9df25}
-.games{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.game-card{
- background:linear-gradient(145deg,#192640,#0c1425 82%);
- border-color:#8297d333;
- box-shadow:0 15px 34px #02040b77;
-}
-.game-card:after{background:linear-gradient(135deg,#ffffff0c,transparent 38%,#8e70ff12)}
-.game-card:hover{border-color:#9d86ff;box-shadow:0 28px 55px #02040bbb,0 0 35px #8e70ff22}
-.art{background:#111b31}
-.art:before{background:linear-gradient(180deg,#080b1600 25%,#080d20e8 100%)}
-.game-tag{color:#b9a5ff}
-.game-body p{color:#b1bdd4}
-.guide-btn{border-color:#53658e;color:#d6def5;background:#ffffff08}
-.guide-btn:hover{border-color:#9d86ff;color:#fff;background:#382d60}
-.recent-item{background:linear-gradient(110deg,#17233a,#0c1425);border-color:#3a4b70}
-.recent-item:hover{border-color:#9d86ff}
-.recent-icon{background:#17233a}
-.recent-item a{color:#ff88a5}
-.empty{border-color:#53658e;background:#101a2d;color:#b1bdd4}
-.footer{border-top-color:#334464;color:#9eabc7}
-.footer a:hover{color:#fff}
-:where(a,button,input,select):focus-visible{outline:2px solid #74e6ed;outline-offset:3px}
-@media(max-width:1100px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){
- .sidebar{border-top-color:#435b88;background:#080e1bf2}
- .mobile-brand span{color:#8e70ff}
- .hero:before{background:linear-gradient(180deg,#080d1a55 0%,#080d1ac9 44%,#080d1af5 76%),linear-gradient(0deg,#070b16 0%,transparent 65%)}
- .stat{background:linear-gradient(145deg,#17233bee,#0c1425)}
- .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
- .art{height:155px}
- .game-body{padding:13px}
- .game-body h3{font-size:15px}
- .game-body p{font-size:10px;min-height:54px}
- .top-actions{gap:8px}
- .profile{display:none}
-}
-@media(max-width:520px){
- .games{grid-template-columns:1fr}
- .art{height:190px}
- .game-body p{min-height:0}
- .console-hero{min-height:580px}
- .stats{grid-template-columns:1fr}
- .main{padding-left:14px;padding-right:14px}
- .section-head h2{font-size:18px}
-}
-@media(prefers-reduced-motion:reduce){
- .console-screen,.console-orbit,body:before{animation:none!important}
- .game-card,.stat,.cover-image{transition:none!important}
-}
+    .cab-face { position: absolute; backface-visibility: hidden; }
 
+    /* Side walls giving realistic upright cabinet depth */
+    .cab-side-left {
+      width: 146px; height: 392px; left: 0; top: 0;
+      transform-origin: left center;
+      transform: rotateY(90deg) translateX(-73px);
+      background: linear-gradient(175deg, #1b1335 0%, #0d0919 65%, #080510 100%);
+      border: 2px solid var(--pink);
+      border-radius: 10px 6px 0 0;
+      box-shadow: inset 0 0 24px rgba(139, 92, 246, 0.35);
+    }
+    .cab-side-right {
+      width: 146px; height: 392px; right: 0; top: 0;
+      transform-origin: right center;
+      transform: rotateY(-90deg) translateX(73px);
+      background: linear-gradient(175deg, #1b1335 0%, #0d0919 65%, #080510 100%);
+      border: 2px solid var(--cyan);
+      border-radius: 6px 10px 0 0;
+      box-shadow: inset 0 0 24px rgba(6, 229, 255, 0.25);
+    }
+    .cab-side-stripe {
+      position: absolute; top: 68px; left: 18px; right: 18px; height: 8px;
+      background: linear-gradient(90deg, var(--pink), var(--violet), var(--cyan));
+      transform: skewY(-12deg); opacity: 0.85;
+    }
 
-/* RETRO ARCADE CABINET — selected visual direction */
-:root{
-  --bg:#080510;--panel:#120b20;--panel2:#1d1030;--line:#45245f;
-  --text:#fff5ff;--muted:#c0a9ca;--pink:#ff4fc8;--violet:#a45cff;
-  --cyan:#49f4ee;--lime:#c8ff6a;--accent:#ff4fc8;--accent2:#49f4ee;
-}
-body{
-  background:
-    radial-gradient(ellipse at 78% 8%,#69228b55,transparent 35%),
-    radial-gradient(ellipse at 12% 72%,#142e6855,transparent 38%),
-    linear-gradient(180deg,#090511,#05030a 75%);
-}
-body:before{
-  opacity:.25;
-  background-image:radial-gradient(1px 1px at 12% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 78% 12%,#ffc4f4 99%,transparent),radial-gradient(1px 1px at 48% 72%,#fff 99%,transparent),radial-gradient(2px 2px at 91% 61%,#55fff2 99%,transparent);
-}
-body:after{
-  content:"";position:fixed;z-index:-1;pointer-events:none;left:0;right:0;bottom:0;height:32vh;opacity:.22;
-  background-image:linear-gradient(#a74bff55 1px,transparent 1px),linear-gradient(90deg,#a74bff55 1px,transparent 1px);
-  background-size:48px 30px;
-  transform:perspective(180px) rotateX(55deg);transform-origin:bottom;
-  mask-image:linear-gradient(transparent,#000);
-}
-.sidebar{background:linear-gradient(180deg,#150b22f7,#090510f7);border-right-color:#a34bc744}
-.brand-mark{background:linear-gradient(145deg,#ff4fc8,#a45cff 58%,#49f4ee);box-shadow:0 0 25px #ff4fc855,inset 0 1px #fff9}
-.nav a:hover,.nav a.active{background:linear-gradient(100deg,#ff4fc826,#a45cff2b);border-color:#d36bff66}
-.nav .ico{color:#ff83d8}
-.side-note{background:linear-gradient(145deg,#5c1e7a,#a52b8e 70%,#1d777c);border-color:#ff8de266;box-shadow:0 12px 35px #8e2c9b44}
-.search input,.language-select,.icon-btn{background:#160d24;border-color:#75458d;color:#fff4ff}
-.search input:focus{border-color:#ff72d5;box-shadow:0 0 0 4px #ff4fc825,0 0 28px #ff4fc825}
-.hero,.console-hero{
-  min-height:560px;overflow:hidden;
-  background:radial-gradient(ellipse at 76% 45%,#40205f 0%,#1b1030 43%,#090510 78%);
-  border:1px solid #ff69d277;
-  box-shadow:0 28px 90px #000d,0 0 38px #a45cff20,inset 0 1px #fff3;
-}
-.hero:before,.console-hero:before{
-  background:linear-gradient(90deg,#090510 0%,#090510f2 32%,#10091c99 52%,#10091c15 100%),linear-gradient(0deg,#08040ee8,transparent 58%);
-}
-.hero:after,.console-hero:after{border-color:#ff91e329;box-shadow:inset 0 0 65px #ff4fc815}
-.hero-copy{max-width:440px}
-.hero h1 span{background:linear-gradient(100deg,#ff8bdc,#b477ff 48%,#62fff3);-webkit-background-clip:text;background-clip:text;color:transparent}
-.eyebrow{color:#ffe0f7;border-color:#ff72d566;background:#210f30cc}
-.eyebrow i{background:#62fff3;box-shadow:0 0 15px #62fff3}
-.hero p{color:#e1cce8}
-.hero-meta span{border:1px solid #d47cdb44;background:#170c25c9;border-radius:8px;padding:8px 10px}
-.primary,.play-btn{background:linear-gradient(105deg,#ff3fb8,#a044ed 58%,#13aaa9);border:1px solid #ffb0e8;box-shadow:0 9px 28px #ff3fb844,inset 0 1px #fff8}
-.primary:hover,.play-btn:hover{filter:brightness(1.18);box-shadow:0 12px 32px #ff3fb866}
-.console-scene{right:0;top:0;width:62%;height:100%;perspective:1500px}
-.console-halo{width:85%;height:82%;right:2%;top:7%;background:radial-gradient(ellipse,#ff4fc844 0%,#8d48ff30 43%,transparent 73%);filter:blur(25px)}
-/* Turn the existing 3D console into a full-size upright arcade cabinet. */
-.console-base{
-  z-index:2;right:8%;bottom:1%;width:82%;height:83%;
-  border-radius:25px 25px 34px 34px;
-  border:2px solid #ff80d9;
-  background:linear-gradient(145deg,#342044 0%,#1a1028 42%,#090611 100%);
-  box-shadow:0 30px 60px #000e,0 0 32px #ff4fc855,inset 0 2px 5px #fff5;
-  transform:perspective(900px) rotateY(-12deg) rotateX(2deg) rotateZ(-1deg);
-}
-.console-base:before{
-  content:"";position:absolute;left:5%;right:5%;top:2%;height:5px;border-radius:8px;
-  background:linear-gradient(90deg,#ff4fc8,#a45cff,#49f4ee);box-shadow:0 0 18px #ff4fc8;
-}
-.console-base:after{
-  content:"";position:absolute;right:8%;bottom:7%;width:42px;height:7px;border-radius:8px;
-  background:#08050d;border:1px solid #a87ac2;box-shadow:0 0 10px #49f4ee55;
-}
-.console-screen{
-  z-index:4;right:17%;top:15%;width:66%;height:44%;padding:10px;
-  border:3px solid #f6a0e3;border-radius:13px;
-  background:linear-gradient(145deg,#3b2853,#0b0714 70%);
-  box-shadow:0 14px 35px #000d,0 0 28px #ff4fc866,inset 0 2px 4px #fff8;
-  transform:perspective(900px) rotateY(-12deg) rotateX(2deg);
-  animation:retro-screen-float 6s ease-in-out infinite;
-}
-.screen-top,.screen-bottom{height:22px;color:#ffe0f8;font-size:8px;letter-spacing:1.2px}
-.screen-live{color:#8dffdc}
-.screen-live i{background:#8dffdc;box-shadow:0 0 10px #8dffdc}
-.screen-art{
-  height:calc(100% - 44px);border:1px solid #f78bd8;
-  background:linear-gradient(180deg,#17113c 0%,#65317d 48%,#f05a9c 100%);
-  box-shadow:inset 0 0 35px #10051c88;
-}
-.screen-art:after{
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:5;
-  background:repeating-linear-gradient(0deg,#08051000 0 3px,#08051033 4px 5px);
-}
-.screen-grid{background-image:linear-gradient(#ffb3e955 1px,transparent 1px),linear-gradient(90deg,#ffb3e955 1px,transparent 1px)}
-.screen-sun{background:linear-gradient(145deg,#fff1ad,#ff68b8 72%);box-shadow:0 0 45px #ff7bca}
-.screen-mountain{background:linear-gradient(135deg,#673c99,#19123e)}
-.mountain-front{background:linear-gradient(135deg,#2d1a59,#0b0921)}
-.screen-game-title{font-family:Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;letter-spacing:3px;text-shadow:0 3px 0 #7d246f,0 0 18px #ff65c5}
-.screen-game-title b{color:#9afff5}
-.console-brand{top:7%;font-size:clamp(13px,1.3vw,19px);letter-spacing:4px;color:#fff0fb;text-shadow:0 0 12px #ff55c8}
-.console-brand span{color:#80fff4;font-size:7px;letter-spacing:2px}
-.console-controls{
-  z-index:5;inset:65% 12% 9%;display:flex;justify-content:center;gap:12px;
-  padding:0 8px;align-items:center;
-}
-.dpad{display:none}
-.console-stick{width:26px;height:26px;border:3px solid #ff72d2;background:radial-gradient(circle at 35% 25%,#bd78c6,#281438 68%,#090510);box-shadow:0 0 12px #ff4fc866}
-.face-buttons{width:62px;height:54px}
-.face-buttons i{width:20px;height:20px;background:linear-gradient(145deg,#ff65c7,#7b39b6);border-color:#ffc1e8;color:#fff;box-shadow:0 0 9px #ff4fc866}
-.console-speaker{width:28px;height:5px;background:repeating-linear-gradient(90deg,#ff9bdf 0 2px,transparent 2px 5px)}
-.console-edge{border:1px solid #ff8bd8;box-shadow:inset 0 0 18px #ff4fc833}
-.console-light{bottom:4%;height:3px;background:#ff4fc8;box-shadow:0 0 20px 6px #ff4fc8}
-.light-b{background:#49f4ee;box-shadow:0 0 20px 6px #49f4ee}
-.console-orbit{border-color:#ff76d655}
-.orbit-b{border-color:#49f4ee55}
-.console-caption{color:#f3c9ee;text-shadow:0 0 12px #ff4fc8}
-.section-head h2{color:#fff3ff}
-.section-head p{color:#c0a9ca}
-.section-link,.recent-item a{color:#ff8bd8}
-.stat{background:linear-gradient(145deg,#20122f,#0e0918);border-color:#70418a;box-shadow:0 12px 32px #0009,inset 0 1px #fff1}
-.stat:after{background:#ff4fc822}
-.stat-icon{background:linear-gradient(145deg,#ff4fc83a,#49f4ee20)}
-.stat:nth-child(2) .stat-icon{background:#a45cff35}
-.stat:nth-child(3) .stat-icon{background:#49f4ee25}
-.game-card{background:linear-gradient(145deg,#21132f,#0c0815 82%);border-color:#68417e;box-shadow:0 16px 38px #000a}
-.game-card:after{background:linear-gradient(135deg,#fff1 0%,transparent 38%,#ff4fc815)}
-.game-card:hover{border-color:#ff75d7;box-shadow:0 24px 55px #000d,0 0 30px #ff4fc82b}
-.art{background:#130b20}
-.art:before{background:linear-gradient(180deg,#08051000 20%,#080510e8 100%)}
-.game-tag{color:#ff9cde}
-.game-body h3{color:#fff3ff}
-.game-body p{color:#c0a9ca}
-.guide-btn{border-color:#70418a;color:#f2d8ef}
-.recent-item{background:linear-gradient(110deg,#20132e,#0d0917);border-color:#5a3870}
-.recent-item:hover{border-color:#ff75d7}
-.recent-icon{background:#21132f}
-.empty{border-color:#75458d;background:#130b20;color:#c0a9ca}
-.footer{border-top-color:#58346e;color:#b29cbd}
-:where(a,button,input,select):focus-visible{outline:2px solid #49f4ee;outline-offset:3px}
-@keyframes retro-screen-float{0%,100%{transform:perspective(900px) rotateY(-12deg) rotateX(2deg) translateY(0)}50%{transform:perspective(900px) rotateY(-10deg) rotateX(1deg) translateY(-5px)}}
-@media(max-width:900px){
- .console-scene{right:-5%;width:66%}
- .console-base{right:4%;width:88%}
- .console-screen{right:15%;width:70%}
-}
-@media(max-width:760px){
- .hero,.console-hero{min-height:650px;padding:28px 20px 34px}
- .hero:before,.console-hero:before{background:linear-gradient(180deg,#09051022 0%,#09051044 38%,#090510ee 70%,#090510 100%)}
- .hero-copy{max-width:100%}
- .console-scene{top:0;right:0;width:100%;height:67%;opacity:1}
- .console-base{right:10%;width:80%;height:86%;bottom:0}
- .console-screen{top:15%;right:18%;width:64%;height:43%}
- .console-controls{inset:64% 12% 9%;gap:9px}
- .console-caption{right:14px;bottom:10px;font-size:6px;letter-spacing:1px}
- .games{grid-template-columns:repeat(2,minmax(0,1fr))}
- .art{height:165px}
-}
-@media(max-width:520px){
- .hero,.console-hero{min-height:620px;padding:22px 17px 34px}
- .console-scene{height:64%;width:108%;right:-4%}
- .console-base{right:9%;width:82%;height:86%}
- .console-screen{top:15%;right:18%;width:64%;height:42%;padding:7px}
- .console-brand{font-size:12px;letter-spacing:3px}
- .screen-top,.screen-bottom{font-size:6px;letter-spacing:.7px}
- .console-controls{inset:64% 10% 9%;gap:7px}
- .console-stick{width:22px;height:22px}
- .face-buttons{transform:scale(.85)}
- .games{grid-template-columns:1fr}
- .art{height:190px}
- .stats{grid-template-columns:1fr 1fr}
- .stat:last-child{display:flex}
-}
-@media(prefers-reduced-motion:reduce){.console-screen{animation:none!important}}
+    /* Front column */
+    .cab-front {
+      width: 226px; height: 392px; left: 0; top: 0;
+      transform: translateZ(73px);
+      display: flex; flex-direction: column;
+      background: #120D24;
+      border-left: 3px solid var(--pink);
+      border-right: 3px solid var(--cyan);
+      border-top: 3px solid #2d2250;
+      border-radius: 6px 6px 2px 2px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
 
-</style>
+    /* Illuminated marquee */
+    .cab-marquee {
+      margin: 8px 8px 0; height: 42px; border-radius: 4px;
+      background: linear-gradient(90deg, #ff2a85, #8b5cf6 52%, #06e5ff);
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 0 18px rgba(255, 42, 133, 0.55), inset 0 0 10px rgba(255, 255, 255, 0.35);
+      font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 0.78rem;
+      letter-spacing: 0.1em; color: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Speaker grille */
+    .cab-speakers {
+      margin: 6px 14px 4px; height: 14px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .speaker-slots {
+      width: 58px; height: 8px;
+      background: repeating-linear-gradient(90deg, #05040a 0 4px, transparent 4px 8px);
+      border-radius: 2px;
+    }
+    .speaker-led { width: 8px; height: 4px; border-radius: 2px; background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+    /* CRT Monitor bezel + live animated game screen */
+    .cab-bezel {
+      margin: 2px 10px; padding: 8px; border-radius: 6px;
+      background: #07050c; border: 2px solid #2b214a;
+      box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.9);
+      transform: rotateX(4deg);
+    }
+    .cab-screen-wrap {
+      position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden;
+      background: #040308; border: 1px solid rgba(6, 229, 255, 0.45);
+      box-shadow: 0 0 18px rgba(6, 229, 255, 0.25);
+    }
+    .cab-screen-wrap canvas { width: 100%; height: 100%; display: block; }
+    .cab-glare {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(128deg, rgba(255, 255, 255, 0.14) 0%, transparent 42%);
+    }
+
+    /* Angled physical arcade control deck */
+    .cab-deck {
+      margin: 4px -6px 0; height: 54px; padding: 0 16px;
+      background: linear-gradient(180deg, #251b45 0%, #16102b 100%);
+      border-top: 2px solid var(--cyan);
+      border-bottom: 3px solid #090612;
+      border-radius: 4px;
+      transform-origin: top center;
+      transform: rotateX(32deg) translateZ(12px);
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 10px 18px rgba(0, 0, 0, 0.6);
+    }
+    .joystick { position: relative; width: 26px; height: 26px; display: grid; place-items: center; }
+    .joy-base { width: 22px; height: 10px; border-radius: 99px; background: #08060f; border: 1px solid #4c3b7a; }
+    .joy-shaft { position: absolute; bottom: 10px; width: 4px; height: 14px; background: #cbd5e1; border-radius: 2px; }
+    .joy-ball {
+      position: absolute; bottom: 20px; width: 14px; height: 14px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ff82b8, var(--pink) 65%, #9d0b4b);
+      box-shadow: 0 0 10px rgba(255, 42, 133, 0.7);
+    }
+    .arc-buttons { display: grid; grid-template-columns: repeat(3, 12px); gap: 5px; }
+    .arc-btn { width: 12px; height: 10px; border-radius: 50%; box-shadow: 0 2px 0 rgba(0,0,0,0.8); }
+    .b-pink { background: var(--pink); }
+    .b-cyan { background: var(--cyan); }
+    .b-green { background: var(--green); }
+    .b-violet { background: var(--violet); }
+
+    /* Lower body + coin door */
+    .cab-lower {
+      flex: 1; padding: 14px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      background: linear-gradient(180deg, #100b20, #090612);
+    }
+    .coin-door {
+      width: 92px; height: 74px; border-radius: 4px; padding: 8px;
+      background: #0b0814; border: 2px solid #2b2149;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center;
+    }
+    .coin-slot {
+      height: 34px; border-radius: 3px; background: #19132b; border: 1px solid #3c2f63;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    }
+    .coin-light { width: 14px; height: 10px; border-radius: 2px; background: var(--pink); box-shadow: 0 0 8px var(--pink); font-size: 6px; color: #fff; display: grid; place-items: center; font-weight: 700; }
+    .coin-slit { width: 3px; height: 10px; background: #05040a; }
+
+    .stage-controls {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .view-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip-btn {
+      background: #17122B; border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 11px; font-size: 0.78rem; font-weight: 600; color: #C8C0DC; cursor: pointer;
+    }
+    .chip-btn.active { background: rgba(6, 229, 255, 0.14); border-color: var(--cyan); color: #fff; }
+    .demo-picker { display: flex; align-items: center; gap: 8px; }
+    .select-box {
+      background: #17122B; border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 10px; font-size: 0.82rem; color: #fff;
+    }
+
+    /* Sections */
+    .section { padding: 52px 0; border-bottom: 1px solid var(--border); }
+    .section-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 24px;
+    }
+    .section-title { font-size: clamp(1.35rem, 2.4vw, 1.85rem); font-weight: 700; color: #fff; }
+    .section-sub { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+
+    /* Recent list */
+    .recent-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+    .recent-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .recent-meta { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); }
+    .empty-box {
+      background: var(--surface); border: 1px dashed var(--border); border-radius: 12px;
+      padding: 28px; text-align: center; color: var(--muted);
+    }
+
+    /* Filter toolbar */
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 24px;
+    }
+    .search-input {
+      width: min(320px, 100%); background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 14px; font-size: 0.9rem; color: #fff;
+    }
+    .search-input:focus { outline: none; border-color: var(--cyan); }
+    .cat-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Game Library Grid */
+    .games-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .game-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .game-card:hover {
+      transform: translateY(-4px); border-color: rgba(6, 229, 255, 0.55);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(139, 92, 246, 0.2);
+    }
+    .card-cover { position: relative; aspect-ratio: 4 / 3; background: #080610; overflow: hidden; }
+    .card-cover canvas { width: 100%; height: 100%; display: block; }
+    .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; gap: 10px; }
+    .card-kicker { font-size: 0.75rem; color: var(--cyan); font-weight: 600; }
+    .card-title { font-size: 1.15rem; font-weight: 700; color: #fff; }
+    .card-desc { font-size: 0.87rem; color: #C8C0DC; flex: 1; }
+    .card-actions { display: flex; gap: 8px; padding-top: 6px; }
+    .card-actions .btn-primary { flex: 1; padding: 9px 12px; font-size: 0.85rem; }
+    .card-actions .btn-secondary { padding: 9px 12px; font-size: 0.82rem; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.88);
+      display: none; align-items: center; justify-content: center; padding: 14px; overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 820px; background: #0F0B1C; border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 16px; overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,0.8);
+    }
+    .modal-info-box { max-width: 560px; padding: 24px; }
+    .player-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 16px; background: #17112B; border-bottom: 1px solid var(--border);
+    }
+    .player-stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      padding: 10px 16px; background: #0A0814; border-bottom: 1px solid var(--border); font-size: 0.78rem;
+    }
+    .crt-stage { position: relative; background: #000; display: flex; justify-content: center; }
+    .crt-stage canvas { width: 100%; max-width: 720px; aspect-ratio: 4 / 3; display: block; }
+    .crt-overlay {
+      position: absolute; inset: 0; background: rgba(7, 6, 13, 0.88);
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px; gap: 14px;
+    }
+    .crt-overlay.open { display: flex; }
+
+    .touch-deck {
+      display: none; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 16px; background: #140F24; border-top: 1px solid var(--border); user-select: none;
+    }
+    .dpad { display: grid; grid-template-columns: repeat(3, 42px); gap: 6px; }
+    .pad-btn {
+      height: 40px; border-radius: 8px; background: #1F1836; border: 1px solid var(--border);
+      color: #fff; font-weight: 700; cursor: pointer;
+    }
+    .pad-btn:active { background: var(--cyan); color: #000; }
+    .act-btn {
+      width: 92px; height: 60px; border-radius: 999px; background: var(--pink);
+      border: none; color: #fff; font-weight: 700; cursor: pointer;
+    }
+
+    /* Form */
+    .form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-input {
+      background: #17122B; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; color: #fff;
+    }
+    .form-error { color: #ff6b9d; font-size: 0.78rem; min-height: 16px; }
+
+    /* Footer */
+    footer { padding: 28px 0; background: #07060D; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; font-size: 0.85rem; color: var(--muted); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .nav-links, .nav-cta { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .games-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats-grid .stat-free { grid-column: span 2; }
+      .stage-viewport { height: 420px; }
+      .touch-deck { display: flex; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cabinet-3d { animation: none !important; transition: none !important; }
+      * { scroll-behavior: auto !important; }
+    }
+
+    .card-cover img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .card-actions .btn-secondary { padding: 9px 12px; font-size: 0.82rem; }
+    .card-actions .btn-primary { flex: 1; padding: 9px 12px; font-size: 0.85rem; }
+    .card-actions { flex-wrap: wrap; }
+    .footer-links a { text-align: center; }
+    .nav-links a, .mobile-drawer a { text-align: inherit; }
+
+  </style>
 </head>
-<body>
-<div class="app">
-<aside class="sidebar" aria-label="Main navigation">
-  <a class="brand" href="#home"><span class="brand-mark">🎮</span><span>GAMEVERSE<small>ISFAQ GAMING HUB</small></span></a>
-  <div class="nav-label">DISCOVER</div>
-  <nav class="nav">
-    <a class="active" href="#home"><span class="ico">⌂</span>Home</a>
-    <a href="#library"><span class="ico">▦</span>Categories</a>
-    <a href="#library"><span class="ico">▣</span>Library</a>
-    <a href="#recent"><span class="ico">◷</span>Recently played</a>
-    <a href="#stats"><span class="ico">◉</span>Hub stats</a>
-  </nav>
-  <div class="side-bottom">
-    <div class="nav-label">MORE</div>
-    <nav class="nav"><a href="about.html"><span class="ico">⚙</span>About</a><a href="contact.html"><span class="ico">✉</span>Contact</a></nav>
-    <div class="side-note"><strong>Ready for a new run?</strong><p>Pick a game and jump straight into the action.</p><a href="#library">Go to library</a></div>
-  </div>
-</aside>
-<main class="main" id="home">
-  <div class="topbar">
-    <div class="mobile-brand">ISFAQ <span>GAMING HUB</span></div>
-    <label class="search"><input id="search" type="search" placeholder="Search games..." aria-label="Search games"><span>⌕</span></label>
-    <div class="top-actions"><label class="language-wrap" for="site-language"><span aria-hidden="true">文</span><select class="language-select" id="site-language" aria-label="Choose website language"><option value="bn">বাংলা</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="ar">العربية</option></select></label><div class="profile"><span class="avatar">👾</span><span><b>Guest Player</b><small>Your game library</small></span></div></div>
-  </div>
-
-  <section class="hero console-hero" aria-labelledby="featured-title">
-    <div class="console-scene" aria-hidden="true">
-      <div class="console-halo"></div>
-      <div class="console-screen">
-        <div class="screen-top"><span>ISFAQ RETRO ARCADE</span><span class="screen-live"><i></i> SYSTEM ONLINE</span></div>
-        <div class="screen-art"><div class="screen-grid"></div><div class="screen-sun"></div><div class="screen-mountain mountain-back"></div><div class="screen-mountain mountain-front"></div><div class="screen-game-title">PLAY<br><b>BEYOND</b></div><div class="screen-coordinates">GAMING HUB / 2026</div></div>
-        <div class="screen-bottom"><span>01 — PLANET CLIMB</span><span>PRESS START TO PLAY</span></div>
+<body class="arcade-grid-bg">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">IH</span>
+        <span>Isfaq Gaming Hub</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#arcade-hero" class="nav-link" data-i18n="navArcade">Arcade</a>
+        <a href="#game-library" class="nav-link" data-i18n="navLibrary">Library</a>
+        <a href="#recently-played" class="nav-link" data-i18n="navRecent">Recent</a>
+        <a href="about.html" class="nav-link" data-i18n="navAbout">About</a>
+        <a href="contact.html" class="nav-link" data-i18n="navContact">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <button type="button" id="navPlayBtn" class="btn-primary" data-i18n="playNow">Play Now</button>
       </div>
-      <div class="console-base"><div class="console-edge"></div><div class="console-brand">ISFAQ <span>ARCADE EDITION</span></div><div class="console-controls"><div class="dpad"></div><div class="console-stick"></div><div class="console-stick"></div><div class="face-buttons"><i>×</i><i>○</i><i>□</i><i>△</i></div><div class="console-speaker"></div></div></div>
-      <div class="console-light light-a"></div><div class="console-light light-b"></div>
-      <div class="console-orbit orbit-a"></div><div class="console-orbit orbit-b"></div>
+      <button type="button" id="menuToggleBtn" class="menu-toggle" aria-expanded="false">Menu</button>
     </div>
-    <div class="hero-copy"><div class="eyebrow"><i></i> YOUR PERSONAL ARCADE</div><h1 id="featured-title">LEVEL UP<br><span>YOUR PLAY</span></h1><p>One destination. A growing collection of original games. Pick your next challenge and jump straight into the action.</p><div class="hero-meta"><span><b>07</b> GAMES READY</span><span><b>100%</b> FREE TO PLAY</span></div><a class="primary play-link" data-game="planet-climb-racing" href="https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/planet-climb-racing/" target="_blank" rel="noopener noreferrer">▶ PLAY FEATURED GAME</a></div>
-    <div class="console-caption" aria-hidden="true">NEXT-GEN BROWSER GAMING <span>•</span> NO DOWNLOAD REQUIRED</div>
-  </section>
-
-  <section class="section" id="stats" aria-label="Website statistics">
-    <div class="section-head"><div><h2>Gaming Hub at a glance</h2><p>Your activity and this device's play history</p></div></div>
-    <div class="stats">
-      <div class="stat"><span class="stat-icon">🎮</span><span><b id="game-total">7</b><small>Available games</small></span></div>
-      <div class="stat"><span class="stat-icon">◷</span><span><b id="played-total">0</b><small>Games played on this device</small></span></div>
-      <div class="stat"><span class="stat-icon">∞</span><span><b>FREE</b><small>No downloads required</small></span></div>
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="#arcade-hero" class="nav-link" data-i18n="navArcade">Arcade</a>
+      <a href="#game-library" class="nav-link" data-i18n="navLibrary">Library</a>
+      <a href="#recently-played" class="nav-link" data-i18n="navRecent">Recent</a>
+      <a href="about.html" class="nav-link" data-i18n="navAbout">About</a>
+      <a href="contact.html" class="nav-link" data-i18n="navContact">Contact</a>
+      <button type="button" id="mobilePlayBtn" class="btn-primary" data-i18n="playNow">Play Now</button>
     </div>
-  </section>
+  </header>
 
-  <section class="section" id="library">
-    <div class="section-head"><div><h2>Actual games</h2><p>Choose a game and start playing</p></div><a class="section-link" href="#library">View all games ↗</a></div>
-    <div class="games" id="games">
-      <article class="game-card" data-id="obstacle-world-3d"><div class="art art-obby"><img class="cover-image" src="assets/game-covers/obstacle-world-3d.svg" alt="A thief running from a police officer across parkour platforms"><span class="art-title">OBSTACLE WORLD 3D</span></div><div class="game-body"><span class="game-tag">3D PARKOUR • POLICE PURSUIT</span><h3>Obstacle World 3D</h3><p>Run, jump and climb through an endless obstacle course while a police officer chases you. Don't get caught!</p><div class="game-actions"><a class="play-btn play-link" data-game="obstacle-world-3d" href="https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/obstacle-world-3d/" target="_blank" rel="noopener noreferrer">▶ PLAY NOW</a></div></div></article>
-      <article class="game-card" data-id="planet-climb-racing"><div class="art art-bike"><img class="cover-image" src="assets/game-covers/planet-bike.svg" alt="Planet Climb Racing on an alien planet"><span class="art-title">PLANET CLIMB RACING</span></div><div class="game-body"><span class="game-tag">BIKE RACING</span><h3>Planet Climb Racing</h3><p>Ride across eight planets, collect coins and fuel, and upgrade your motorcycles.</p><div class="game-actions"><a class="play-btn play-link" data-game="planet-climb-racing" href="https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/planet-climb-racing/" target="_blank" rel="noopener noreferrer">▶ PLAY NOW</a><a class="guide-btn" href="planet-climb-racing-guide.html" aria-label="Planet Climb Racing guide">ⓘ</a></div></div></article>
-      <article class="game-card" data-id="zombie-survival"><div class="art art-zombie"><img class="cover-image" src="assets/game-covers/zombie-survival.svg" alt="Zombie Survival battlefield"><span class="art-title">ZOMBIE SURVIVAL</span></div><div class="game-body"><span class="game-tag">SURVIVAL ACTION</span><h3>Zombie Survival</h3><p>Survive dangerous battlefields, fight zombie hordes and defeat powerful bosses.</p><div class="game-actions"><a class="play-btn play-link" data-game="zombie-survival" href="https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/zombie-survival/" target="_blank" rel="noopener noreferrer">▶ PLAY NOW</a><a class="guide-btn" href="zombie-survival-guide.html" aria-label="Zombie Survival guide">ⓘ</a></div></div></article>
-      <article class="game-card" data-id="space-shooting"><div class="art art-space"><img class="cover-image" src="assets/game-covers/space-shooting.svg" alt="Space Shooting starfighter battle"><span class="art-title">SPACE SHOOTING</span></div><div class="game-body"><span class="game-tag">SPACE SHOOTER</span><h3>Space Shooting</h3><p>Take off into space and test your reflexes in this arcade shooter.</p><div class="game-actions"><a class="play-btn play-link" data-game="space-shooting" href="https://isfaq2828-lab.github.io/Space-shooting-/" target="_blank" rel="noopener noreferrer">▶ PLAY NOW</a></div></div></article>
-      <article class="game-card" data-id="deep-space"><div class="art art-deep"><img class="cover-image" src="assets/game-covers/deep-space.svg" alt="Deep Space astronaut and ringed planet"><span class="art-title">DEEP SPACE</span></div><div class="game-body"><span class="game-tag">SPACE ADVENTURE</span><h3>Deep Space</h3><p>Launch a new journey through the stars in this browser adventure.</p><div class="game-actions"><a class="play-btn play-link" data-game="deep-space" href="https://isfaq2828-lab.github.io/Deep-Space/" target="_blank" rel="noopener noreferrer">▶ PLAY NOW</a></div></div></article>
-      <article class="game-card" data-id="voxel-frontier"><div class="art art-space"><img class="cover-image" src="assets/game-covers/voxel-frontier.svg" alt="Voxel Frontier block world with forest, mountains and water"><span class="art-title">VOXEL FRONTIER</span></div><div class="game-body"><span class="game-tag">3D SANDBOX SURVIVAL</span><h3>Voxel Frontier</h3><p>Explore a block-built world, mine resources, craft tools, build freely and survive the creatures.</p><div class="game-actions"><a class="play-btn play-link" data-game="voxel-frontier" href="https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/minecraft-adventure/" target="_blank" rel="noopener noreferrer">▶ PLAY NOW</a></div></div></article>
-      <article class="game-card" data-id="bhooter-hridoy"><div class="art art-horror"><img class="cover-image" src="assets/game-covers/bhooter-hridoy.svg" alt="Bhooter Hridoy haunted house and ghost"><span class="art-title">BHOOTER HRIDOY</span></div><div class="game-body"><span class="game-tag">3D HORROR SURVIVAL</span><h3>Bhooter Hridoy</h3><p>Explore five terrifying locations, solve mysteries, break the wooden doll and escape the ghost.</p><div class="game-actions"><a class="play-btn play-link" data-game="bhooter-hridoy" href="https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/bhooter-hridoy/" target="_blank" rel="noopener noreferrer">▶ PLAY NOW</a></div></div></article>
-      <div class="empty" id="no-results" hidden>No games found. Try another search.</div>
+  <main id="top" style="flex:1">
+    <section id="arcade-hero" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-kicker font-mono" data-i18n="heroKicker">RETRO ARCADE ROOM · INSTANT BROWSER PLAY</p>
+          <h1 class="hero-title font-display" data-i18n="heroTitle">Step Up to the Cabinet. Play Classic Arcade Worlds.</h1>
+          <p class="hero-sub" data-i18n="heroSub">Welcome to Isfaq Gaming Hub — a neon-lit arcade with seven original browser games, direct play links, and locally saved play history.</p>
+          <div class="hero-actions">
+            <button type="button" id="heroPlayBtn" class="btn-primary" data-i18n="heroPlay">Play Now</button>
+            <a href="#game-library" class="btn-secondary" data-i18n="heroBrowse">Browse Games</a>
+          </div>
+          <dl class="stats-grid">
+            <div>
+              <dt class="stat-label" data-i18n="statAvail">Available Games</dt>
+              <dd class="stat-value font-mono" id="statAvailable">7</dd>
+            </div>
+            <div>
+              <dt class="stat-label" data-i18n="statPlayed">Games Played</dt>
+              <dd class="stat-value font-mono" id="statPlayed" style="color:var(--cyan)">0</dd>
+            </div>
+            <div class="stat-free">
+              <dt class="stat-label" data-i18n="statAccess">Access</dt>
+              <dd class="stat-value font-display" style="font-size:1rem;color:var(--green)" data-i18n="statFreeVal">100% Free-to-Play</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="cabinet-stage">
+          <div class="stage-viewport">
+            <div class="stage-floor" aria-hidden="true"></div>
+            <div id="cabinet3d" class="cabinet-3d" aria-label="3D Retro Arcade Cabinet">
+              <div class="cab-face cab-side-left"><div class="cab-side-stripe"></div></div>
+              <div class="cab-face cab-side-right"><div class="cab-side-stripe"></div></div>
+              <div class="cab-face cab-front">
+                <div class="cab-marquee">ISFAQ ARCADE</div>
+                <div class="cab-speakers">
+                  <div class="speaker-slots"></div>
+                  <div class="speaker-led"></div>
+                  <div class="speaker-slots"></div>
+                </div>
+                <div class="cab-bezel">
+                  <div class="cab-screen-wrap">
+                    <canvas id="cabinetCrt" width="240" height="180"></canvas>
+                    <div class="crt-scanlines" style="position:absolute;inset:0"></div>
+                    <div class="cab-glare"></div>
+                  </div>
+                </div>
+                <div class="cab-deck">
+                  <div class="joystick">
+                    <div class="joy-base"></div>
+                    <div class="joy-shaft"></div>
+                    <div class="joy-ball"></div>
+                  </div>
+                  <div class="arc-buttons">
+                    <span class="arc-btn b-pink"></span>
+                    <span class="arc-btn b-cyan"></span>
+                    <span class="arc-btn b-green"></span>
+                    <span class="arc-btn b-violet"></span>
+                    <span class="arc-btn b-pink"></span>
+                    <span class="arc-btn b-cyan"></span>
+                  </div>
+                </div>
+                <div class="cab-lower">
+                  <div class="coin-door">
+                    <div class="coin-slot"><div class="coin-light">25¢</div><div class="coin-slit"></div></div>
+                    <div class="coin-slot"><div class="coin-light">25¢</div><div class="coin-slit"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-controls">
+            <div class="view-tabs" role="group" aria-label="Cabinet camera view">
+              <button type="button" class="chip-btn active" data-view="angle" data-i18n="viewAngle">3/4 Cabinet</button>
+              <button type="button" class="chip-btn" data-view="front" data-i18n="viewFront">Front</button>
+              <button type="button" class="chip-btn" data-view="deck" data-i18n="viewDeck">Control Deck</button>
+            </div>
+            <div class="demo-picker">
+              <select id="demoSelect" class="select-box" aria-label="CRT Demo Game"></select>
+              <button type="button" id="launchSelectedBtn" class="btn-primary" style="padding:7px 14px;font-size:0.8rem" data-i18n="playBtn">Play</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="recently-played" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title font-display" data-i18n="recentTitle">Recently Played</h2>
+            <p class="section-sub" data-i18n="recentSub">Saved locally on your device for quick return.</p>
+          </div>
+          <button type="button" id="clearHistoryBtn" class="btn-secondary" style="font-size:0.82rem;padding:8px 14px" data-i18n="clearHistory">Clear History</button>
+        </div>
+        <div id="recentContainer"></div>
+      </div>
+    </section>
+
+    <section id="game-library" class="section" style="border-bottom:none">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title font-display" data-i18n="libTitle">Arcade Cabinet Lineup</h2>
+            <p class="section-sub" data-i18n="libSub">Choose a machine, press start, and chase the high score.</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <label for="langSelect" style="font-size:0.82rem;color:var(--muted)" data-i18n="langLabel">Language</label>
+            <select id="langSelect" class="select-box" aria-label="Website language">
+              <option value="en">English</option>
+              <option value="bn">বাংলা</option>
+              <option value="hi">हिन्दी</option>
+              <option value="ur">اردو</option>
+              <option value="ar">العربية</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" id="searchInput" class="search-input" aria-label="Search games" placeholder="Search games..." />
+          <div id="categoryTabs" class="cat-tabs" role="tablist" aria-label="Game categories"></div>
+        </div>
+
+        <div id="gamesGrid" class="games-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="border-top:1px solid var(--border)">
+    <div class="container footer-inner">
+      <p>Isfaq Gaming Hub · Free Browser Retro Arcade</p>
+      <div class="footer-links">
+        <a href="about.html" class="nav-link" data-i18n="navAbout">About</a>
+        <a href="contact.html" class="nav-link" data-i18n="navContact">Contact</a>
+        <a href="privacy-policy.html" class="nav-link" data-i18n="navPrivacy">Privacy Policy</a>
+        <a href="terms.html" class="nav-link" data-i18n="navTerms">Terms</a>
+      </div>
     </div>
-  </section>
-
-  <section class="section" id="recent">
-    <div class="section-head"><div><h2>Recently played</h2><p>Your recent games are saved on this browser</p></div><button id="clear-history" type="button" class="section-link" style="background:none;border:0;cursor:pointer">Clear history</button></div>
-    <div class="recent-list" id="recent-list" aria-live="polite"><div class="empty">You have not played any games from this browser yet. Start a game and it will appear here.</div></div>
-  </section>
-
-  <footer class="footer"><span>© <span id="year"></span> Isfaq Gaming Hub · Made with ❤️ by Isfaq</span><nav aria-label="Footer"><a href="about.html">About</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></nav></footer>
-</main>
-</div>
-<script>
-(() => {
+  </footer>
+  <script>
+(function () {
   'use strict';
+
   const HISTORY_KEY = 'isfaqGamingHub.playHistory.v1';
-  // Website-wide translations. Game titles and game URLs remain unchanged.
   const LANGUAGE_KEY = 'isfaqGamingHub.language.v1';
-  const translations = {
-    bn: {
-      'Home':'হোম','Categories':'ক্যাটাগরি','Library':'গেম লাইব্রেরি','Recently played':'সাম্প্রতিক খেলা','Visitors':'ভিজিটর',
-      'DISCOVER':'আবিষ্কার করুন','MORE':'আরও','About':'আমাদের সম্পর্কে','Contact':'যোগাযোগ',
-      'Ready for a new run?':'নতুন গেম খেলতে প্রস্তুত?','Pick a game and jump straight into the action.':'একটি গেম বেছে নিন এবং খেলা শুরু করুন।','Go to library':'গেম লাইব্রেরিতে যান',
-      'Search games...':'গেম খুঁজুন...','YOUR PERSONAL ARCADE':'আপনার নিজের গেমিং জগৎ','LEVEL UP':'নিজের দক্ষতা বাড়ান','YOUR PLAY':'খেলা উপভোগ করুন',
-      'One destination. A growing collection of original games. Pick your next challenge and jump straight into the action.':'এক জায়গায় অনেক মজার গেম। পছন্দের চ্যালেঞ্জ বেছে নিয়ে খেলা শুরু করুন।',
-      '05':'০৫','07':'০৭','Hub stats':'হাব পরিসংখ্যান','GAMES READY':'টি গেম প্রস্তুত','100%':'১০০%','FREE TO PLAY':'সম্পূর্ণ ফ্রি','▶ PLAY FEATURED GAME':'▶ বিশেষ গেম খেলুন',
-      'NEXT-GEN BROWSER GAMING':'নতুন প্রজন্মের ব্রাউজার গেম','NO DOWNLOAD REQUIRED':'ডাউনলোড লাগবে না',
-      'Gaming Hub at a glance':'গেমিং হাব এক নজরে','Your activity and this device\'s play history':'আপনার কার্যকলাপ ও এই ডিভাইসের খেলার ইতিহাস',
-      'Available games':'উপলব্ধ গেম','Games played on this device':'এই ডিভাইসে খেলা গেম','Public visitor count · setup needed':'সবার ভিজিটর সংখ্যা · সেটআপ প্রয়োজন',
-      'Actual games':'গেমসমূহ','Choose a game and start playing':'একটি গেম বেছে খেলা শুরু করুন','View all games ↗':'সব গেম দেখুন ↗',
-      'BIKE RACING':'বাইক রেসিং','SURVIVAL ACTION':'বেঁচে থাকার লড়াই','SPACE SHOOTER':'মহাকাশ শুটার','SPACE ADVENTURE':'মহাকাশ অভিযান','3D HORROR SURVIVAL':'৩ডি ভৌতিক সারভাইভাল',
-      'Ride across eight planets, collect coins and fuel, and upgrade your motorcycles.':'আটটি গ্রহে বাইক চালান, কয়েন ও জ্বালানি সংগ্রহ করুন এবং বাইক উন্নত করুন।',
-      'Survive dangerous battlefields, fight zombie hordes and defeat powerful bosses.':'বিপজ্জনক এলাকায় টিকে থাকুন, জম্বিদের সঙ্গে লড়ুন এবং শক্তিশালী বসকে হারান।',
-      'Take off into space and test your reflexes in this arcade shooter.':'মহাকাশে উড়ে গিয়ে এই শুটার গেমে নিজের দক্ষতা পরীক্ষা করুন।',
-      'Launch a new journey through the stars in this browser adventure.':'এই ব্রাউজার অ্যাডভেঞ্চারে তারার পথে নতুন যাত্রা শুরু করুন।',
-      'Explore five terrifying locations, solve mysteries, break the wooden doll and escape the ghost.':'পাঁচটি ভয়ংকর জায়গা ঘুরুন, রহস্য সমাধান করুন, কাঠের পুতুল ভেঙে ভূতের হাত থেকে পালান।',
-      '▶ PLAY NOW':'▶ এখনই খেলুন','Recently played':'সাম্প্রতিক খেলা','Your recent games are saved on this browser':'আপনার সাম্প্রতিক গেম এই ব্রাউজারে সেভ থাকে',
-      'Clear history':'ইতিহাস মুছুন','You have not played any games from this browser yet. Start a game and it will appear here.':'এই ব্রাউজার থেকে এখনো কোনো গেম খেলেননি। গেম খেললে এখানে দেখা যাবে।',
-      'No games found. Try another search.':'কোনো গেম পাওয়া যায়নি। অন্য নামে খুঁজুন।','Just now':'এইমাত্র','min ago':'মিনিট আগে','hr ago':'ঘণ্টা আগে','days ago':'দিন আগে','PLAY ↗':'খেলুন ↗',
-      'Privacy Policy':'গোপনীয়তা নীতি','Terms':'শর্তাবলি'
+  const PLAY_COUNT_KEY = 'isfaqGamingHub.totalPlays.v1';
+
+  // The original seven games, their existing cover artwork, and their exact live URLs.
+  const GAMES = [
+    {id:'obstacle-world-3d',title:'Obstacle World 3D',category:'Action',tag:'3D PARKOUR · POLICE PURSUIT',desc:"Run, jump and climb through an endless obstacle course while a police officer chases you. Don't get caught!",url:'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/obstacle-world-3d/',cover:'assets/game-covers/obstacle-world-3d.svg',accent:'#06e5ff'},
+    {id:'planet-climb-racing',title:'Planet Climb Racing',category:'Racing',tag:'BIKE RACING',desc:'Ride across eight planets, collect coins and fuel, and upgrade your motorcycles.',url:'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/planet-climb-racing/',cover:'assets/game-covers/planet-bike.svg',accent:'#ff4fc8',guide:'planet-climb-racing-guide.html'},
+    {id:'zombie-survival',title:'Zombie Survival',category:'Survival',tag:'SURVIVAL ACTION',desc:'Survive dangerous battlefields, fight zombie hordes and defeat powerful bosses.',url:'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/zombie-survival/',cover:'assets/game-covers/zombie-survival.svg',accent:'#22ff88',guide:'zombie-survival-guide.html'},
+    {id:'space-shooting',title:'Space Shooting',category:'Shooter',tag:'SPACE SHOOTER',desc:'Take off into space and test your reflexes in this arcade shooter.',url:'https://isfaq2828-lab.github.io/Space-shooting-/',cover:'assets/game-covers/space-shooting.svg',accent:'#06e5ff'},
+    {id:'deep-space',title:'Deep Space',category:'Adventure',tag:'SPACE ADVENTURE',desc:'Launch a new journey through the stars in this browser adventure.',url:'https://isfaq2828-lab.github.io/Deep-Space/',cover:'assets/game-covers/deep-space.svg',accent:'#8b5cf6'},
+    {id:'voxel-frontier',title:'Voxel Frontier',category:'Sandbox',tag:'3D SANDBOX SURVIVAL',desc:'Explore a block-built world, mine resources, craft tools, build freely and survive the creatures.',url:'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/minecraft-adventure/',cover:'assets/game-covers/voxel-frontier.svg',accent:'#22ff88'},
+    {id:'bhooter-hridoy',title:'Bhooter Hridoy',category:'Horror',tag:'3D HORROR SURVIVAL',desc:'Explore five terrifying locations, solve mysteries, break the wooden doll and escape the ghost.',url:'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/bhooter-hridoy/',cover:'assets/game-covers/bhooter-hridoy.svg',accent:'#ff2a85'}
+  ];
+
+  const I18N = {
+    en: {
+      navArcade:'Arcade',navLibrary:'Library',navRecent:'Recent',navAbout:'About',navContact:'Contact',navPrivacy:'Privacy Policy',navTerms:'Terms',playNow:'Play Now',
+      heroKicker:'RETRO ARCADE ROOM · ORIGINAL BROWSER GAMES',heroTitle:'Step Up to the Cabinet. Play Your Favorite Worlds.',
+      heroSub:'Welcome to Isfaq Gaming Hub — a neon-lit arcade with seven original browser games, direct play links, and locally saved play history.',
+      heroPlay:'Play Now',heroBrowse:'Browse Games',statAvail:'Available Games',statPlayed:'Games Played',statAccess:'Access',statFreeVal:'100% Free-to-Play',
+      viewAngle:'3/4 Cabinet',viewFront:'Front',viewDeck:'Control Deck',playBtn:'Play',recentTitle:'Recently Played',
+      recentSub:'Saved locally on this device for quick return.',clearHistory:'Clear History',recentEmpty:'No games played yet. Choose any game below to start playing.',
+      libTitle:'Arcade Game Lineup',libSub:'Choose one of your original games and jump straight into it.',langLabel:'Language',
+      searchPlaceholder:'Search games...',allCat:'All',previewBtn:'Preview',noMatch:'No games match your search.',resetFilters:'Reset Filters'
     },
-    en: {},
+    bn: {
+      navArcade:'আর্কেড',navLibrary:'গেম লাইব্রেরি',navRecent:'সাম্প্রতিক',navAbout:'সম্পর্কে',navContact:'যোগাযোগ',navPrivacy:'গোপনীয়তা নীতি',navTerms:'শর্তাবলী',playNow:'এখনই খেলুন',
+      heroKicker:'রেট্রো আর্কেড · নিজের তৈরি ব্রাউজার গেম',heroTitle:'আর্কেড ক্যাবিনেটের সামনে আসুন। পছন্দের গেম খেলুন।',
+      heroSub:'ইসফাক গেমিং হাবে স্বাগতম — সাতটি অরিজিনাল ব্রাউজার গেম, কোনো ডাউনলোডের দরকার নেই, আর খেলার ইতিহাস আপনার ডিভাইসে সেভ থাকবে।',
+      heroPlay:'এখনই খেলুন',heroBrowse:'গেম দেখুন',statAvail:'মোট গেম',statPlayed:'খেলা শুরু হয়েছে',statAccess:'অ্যাক্সেস',statFreeVal:'১০০% ফ্রি',
+      viewAngle:'৩/৪ ভিউ',viewFront:'সামনে',viewDeck:'কন্ট্রোল ডেক',playBtn:'খেলুন',recentTitle:'সাম্প্রতিক খেলা',
+      recentSub:'দ্রুত ফিরে আসার জন্য এই ডিভাইসে সেভ থাকে।',clearHistory:'ইতিহাস মুছুন',recentEmpty:'এখনও কোনো গেম খেলা হয়নি। নিচ থেকে একটি গেম বেছে নিন।',
+      libTitle:'গেমের সংগ্রহ',libSub:'আপনার পছন্দের গেম বেছে সরাসরি খেলতে শুরু করুন।',langLabel:'ভাষা',
+      searchPlaceholder:'গেম খুঁজুন...',allCat:'সব',previewBtn:'প্রিভিউ',noMatch:'আপনার খোঁজার সঙ্গে কোনো গেম মেলেনি।',resetFilters:'ফিল্টার রিসেট'
+    },
     hi: {
-      'Home':'होम','Categories':'श्रेणियाँ','Library':'गेम लाइब्रेरी','Recently played':'हाल ही में खेले गए','Visitors':'आगंतुक',
-      'DISCOVER':'खोजें','MORE':'और','About':'हमारे बारे में','Contact':'संपर्क',
-      'Ready for a new run?':'नया गेम खेलने के लिए तैयार?','Pick a game and jump straight into the action.':'एक गेम चुनें और खेलना शुरू करें।','Go to library':'गेम लाइब्रेरी खोलें',
-      'Search games...':'गेम खोजें...','YOUR PERSONAL ARCADE':'आपका अपना गेमिंग ज़ोन','LEVEL UP':'अपना स्तर बढ़ाएँ','YOUR PLAY':'खेल का आनंद लें',
-      'One destination. A growing collection of original games. Pick your next challenge and jump straight into the action.':'एक ही जगह पर कई शानदार गेम। अपनी अगली चुनौती चुनें और खेलना शुरू करें।',
-      'GAMES READY':'गेम उपलब्ध','FREE TO PLAY':'बिल्कुल मुफ़्त','▶ PLAY FEATURED GAME':'▶ खास गेम खेलें','NEXT-GEN BROWSER GAMING':'नई पीढ़ी के ब्राउज़र गेम','NO DOWNLOAD REQUIRED':'डाउनलोड की ज़रूरत नहीं',
-      'Gaming Hub at a glance':'गेमिंग हब एक नज़र में','Your activity and this device\'s play history':'आपकी गतिविधि और इस डिवाइस का गेम इतिहास',
-      'Hub stats':'गेम हब आँकड़े','Available games':'उपलब्ध गेम','Games played on this device':'इस डिवाइस पर खेले गए गेम','Public visitor count · setup needed':'कुल विज़िटर · सेटअप ज़रूरी',
-      'Actual games':'गेम्स','Choose a game and start playing':'गेम चुनें और खेलना शुरू करें','View all games ↗':'सभी गेम देखें ↗',
-      'BIKE RACING':'बाइक रेसिंग','SURVIVAL ACTION':'सर्वाइवल एक्शन','SPACE SHOOTER':'स्पेस शूटर','SPACE ADVENTURE':'अंतरिक्ष रोमांच','3D HORROR SURVIVAL':'3D हॉरर सर्वाइवल',
-      'Ride across eight planets, collect coins and fuel, and upgrade your motorcycles.':'आठ ग्रहों पर बाइक चलाएँ, सिक्के और ईंधन जुटाएँ और बाइक अपग्रेड करें।',
-      'Survive dangerous battlefields, fight zombie hordes and defeat powerful bosses.':'खतरनाक मैदानों में बचें, ज़ॉम्बी से लड़ें और शक्तिशाली बॉस को हराएँ।',
-      'Take off into space and test your reflexes in this arcade shooter.':'अंतरिक्ष में जाएँ और इस शूटिंग गेम में अपनी प्रतिक्रिया जाँचें।',
-      'Launch a new journey through the stars in this browser adventure.':'इस ब्राउज़र एडवेंचर में तारों के बीच नई यात्रा शुरू करें।',
-      'Explore five terrifying locations, solve mysteries, break the wooden doll and escape the ghost.':'पाँच डरावनी जगहों की खोज करें, रहस्य सुलझाएँ, लकड़ी की गुड़िया तोड़ें और भूत से बचें।',
-      '▶ PLAY NOW':'▶ अभी खेलें','Your recent games are saved on this browser':'आपके हाल के गेम इस ब्राउज़र में सेव होते हैं','Clear history':'इतिहास मिटाएँ',
-      'You have not played any games from this browser yet. Start a game and it will appear here.':'आपने अभी तक इस ब्राउज़र पर कोई गेम नहीं खेला। गेम खेलें, वह यहाँ दिखेगा।',
-      'No games found. Try another search.':'कोई गेम नहीं मिला। दूसरी खोज करें।','Just now':'अभी','min ago':'मिनट पहले','hr ago':'घंटे पहले','days ago':'दिन पहले','PLAY ↗':'खेलें ↗','Privacy Policy':'गोपनीयता नीति','Terms':'नियम'
+      navArcade:'आर्केड',navLibrary:'गेम लाइब्रेरी',navRecent:'हाल के गेम',navAbout:'परिचय',navContact:'संपर्क',navPrivacy:'गोपनीयता नीति',navTerms:'नियम',playNow:'अभी खेलें',
+      heroKicker:'रेट्रो आर्केड · ओरिजिनल ब्राउज़र गेम',heroTitle:'आर्केड कैबिनेट के पास आएँ। अपने पसंदीदा गेम खेलें।',
+      heroSub:'Isfaq Gaming Hub में आपका स्वागत है — सात ओरिजिनल ब्राउज़र गेम, बिना डाउनलोड और आपके डिवाइस में सेव प्ले हिस्ट्री।',
+      heroPlay:'अभी खेलें',heroBrowse:'गेम देखें',statAvail:'उपलब्ध गेम',statPlayed:'कुल खेल',statAccess:'एक्सेस',statFreeVal:'100% मुफ़्त',
+      viewAngle:'3/4 कैबिनेट',viewFront:'सामने',viewDeck:'कंट्रोल डेक',playBtn:'खेलें',recentTitle:'हाल ही में खेले गए',
+      recentSub:'इस डिवाइस पर सेव किए गए।',clearHistory:'हिस्ट्री साफ़ करें',recentEmpty:'अभी तक कोई गेम नहीं खेला गया। नीचे से एक गेम चुनें।',
+      libTitle:'गेम लाइनअप',libSub:'अपना गेम चुनें और सीधे खेलना शुरू करें।',langLabel:'भाषा',
+      searchPlaceholder:'गेम खोजें...',allCat:'सभी',previewBtn:'प्रीव्यू',noMatch:'कोई गेम नहीं मिला।',resetFilters:'फ़िल्टर रीसेट करें'
     },
     ur: {
-      'Home':'ہوم','Categories':'اقسام','Library':'گیم لائبریری','Recently played':'حال ہی میں کھیلے گئے','Visitors':'ملاحظہ کرنے والے',
-      'DISCOVER':'دریافت کریں','MORE':'مزید','About':'تعارف','Contact':'رابطہ',
-      'Ready for a new run?':'نیا گیم کھیلنے کے لیے تیار؟','Pick a game and jump straight into the action.':'ایک گیم منتخب کریں اور کھیلنا شروع کریں۔','Go to library':'گیم لائبریری کھولیں',
-      'Search games...':'گیم تلاش کریں...','YOUR PERSONAL ARCADE':'آپ کی اپنی گیمنگ دنیا','LEVEL UP':'اپنی مہارت بڑھائیں','YOUR PLAY':'کھیل کا لطف اٹھائیں',
-      'One destination. A growing collection of original games. Pick your next challenge and jump straight into the action.':'ایک جگہ پر بہت سے دلچسپ گیمز۔ اپنا اگلا چیلنج منتخب کریں اور کھیل شروع کریں۔',
-      'GAMES READY':'گیمز تیار','FREE TO PLAY':'بالکل مفت','▶ PLAY FEATURED GAME':'▶ نمایاں گیم کھیلیں','NEXT-GEN BROWSER GAMING':'نئی نسل کے براؤزر گیمز','NO DOWNLOAD REQUIRED':'ڈاؤن لوڈ کی ضرورت نہیں',
-      'Gaming Hub at a glance':'گیمنگ ہب ایک نظر میں','Your activity and this device\'s play history':'آپ کی سرگرمی اور اس ڈیوائس کی گیم ہسٹری',
-      'Hub stats':'گیمنگ ہب کے اعدادوشمار','Available games':'دستیاب گیمز','Games played on this device':'اس ڈیوائس پر کھیلے گئے گیمز','Public visitor count · setup needed':'کل وزیٹرز · سیٹ اپ درکار',
-      'Actual games':'گیمز','Choose a game and start playing':'گیم منتخب کریں اور کھیل شروع کریں','View all games ↗':'تمام گیمز دیکھیں ↗',
-      'BIKE RACING':'بائیک ریسنگ','SURVIVAL ACTION':'سروائیول ایکشن','SPACE SHOOTER':'اسپیس شوٹر','SPACE ADVENTURE':'خلائی مہم','3D HORROR SURVIVAL':'3D ہارر سروائیول',
-      'Ride across eight planets, collect coins and fuel, and upgrade your motorcycles.':'آٹھ سیاروں پر بائیک چلائیں، سکے اور ایندھن جمع کریں اور بائیک اپ گریڈ کریں۔',
-      'Survive dangerous battlefields, fight zombie hordes and defeat powerful bosses.':'خطرناک میدانوں میں زندہ رہیں، زومبیوں سے لڑیں اور طاقتور باس کو شکست دیں۔',
-      'Take off into space and test your reflexes in this arcade shooter.':'خلا میں جائیں اور اس شوٹنگ گیم میں اپنی صلاحیت آزمائیں۔',
-      'Launch a new journey through the stars in this browser adventure.':'اس براؤزر ایڈونچر میں ستاروں کے درمیان نیا سفر شروع کریں۔',
-      'Explore five terrifying locations, solve mysteries, break the wooden doll and escape the ghost.':'پانچ خوفناک مقامات دیکھیں، راز حل کریں، لکڑی کی گڑیا توڑیں اور بھوت سے بچیں۔',
-      '▶ PLAY NOW':'▶ ابھی کھیلیں','Your recent games are saved on this browser':'آپ کے حالیہ گیمز اس براؤزر میں محفوظ ہوتے ہیں','Clear history':'ہسٹری صاف کریں',
-      'You have not played any games from this browser yet. Start a game and it will appear here.':'آپ نے ابھی اس براؤزر میں کوئی گیم نہیں کھیلا۔ گیم کھیلیں، یہاں نظر آئے گا۔',
-      'No games found. Try another search.':'کوئی گیم نہیں ملا۔ دوبارہ تلاش کریں۔','Just now':'ابھی','min ago':'منٹ پہلے','hr ago':'گھنٹے پہلے','days ago':'دن پہلے','PLAY ↗':'کھیلیں ↗','Privacy Policy':'رازداری کی پالیسی','Terms':'شرائط'
+      navArcade:'آرکیڈ',navLibrary:'گیم لائبریری',navRecent:'حالیہ گیمز',navAbout:'تعارف',navContact:'رابطہ',navPrivacy:'رازداری کی پالیسی',navTerms:'شرائط',playNow:'ابھی کھیلیں',
+      heroKicker:'ریٹرو آرکیڈ · اصل براؤزر گیمز',heroTitle:'آرکیڈ کیبنٹ کے پاس آئیں۔ اپنے پسندیدہ گیمز کھیلیں۔',
+      heroSub:'Isfaq Gaming Hub میں خوش آمدید — سات اصل براؤزر گیمز، بغیر ڈاؤن لوڈ، اور آپ کے آلے میں محفوظ پلے ہسٹری۔',
+      heroPlay:'ابھی کھیلیں',heroBrowse:'گیمز دیکھیں',statAvail:'دستیاب گیمز',statPlayed:'کھیلے گئے گیمز',statAccess:'رسائی',statFreeVal:'100% مفت',
+      viewAngle:'3/4 کیبنٹ',viewFront:'سامنے',viewDeck:'کنٹرول ڈیک',playBtn:'کھیلیں',recentTitle:'حالیہ کھیلے گئے',
+      recentSub:'اس آلے پر محفوظ رہتے ہیں۔',clearHistory:'ہسٹری صاف کریں',recentEmpty:'ابھی کوئی گیم نہیں کھیلا گیا۔ نیچے سے ایک گیم منتخب کریں۔',
+      libTitle:'گیمز کی فہرست',libSub:'اپنا گیم منتخب کریں اور براہ راست کھیلیں۔',langLabel:'زبان',
+      searchPlaceholder:'گیم تلاش کریں...',allCat:'تمام',previewBtn:'پری ویو',noMatch:'کوئی گیم نہیں ملا۔',resetFilters:'فلٹر ری سیٹ کریں'
     },
     ar: {
-      'Home':'الرئيسية','Categories':'الفئات','Library':'مكتبة الألعاب','Recently played':'لُعبت مؤخراً','Visitors':'الزوار',
-      'DISCOVER':'اكتشف','MORE':'المزيد','About':'حول الموقع','Contact':'اتصل بنا',
-      'Ready for a new run?':'هل أنت مستعد للعب؟','Pick a game and jump straight into the action.':'اختر لعبة وابدأ اللعب مباشرة.','Go to library':'انتقل إلى المكتبة',
-      'Search games...':'ابحث عن الألعاب...','YOUR PERSONAL ARCADE':'منصة ألعابك الخاصة','LEVEL UP':'ارفع مستواك','YOUR PLAY':'استمتع باللعب',
-      'One destination. A growing collection of original games. Pick your next challenge and jump straight into the action.':'مكان واحد يضم مجموعة متنامية من الألعاب الأصلية. اختر تحديك التالي وابدأ اللعب.',
-      'GAMES READY':'ألعاب جاهزة','FREE TO PLAY':'مجانية تماماً','▶ PLAY FEATURED GAME':'▶ العب اللعبة المميزة','NEXT-GEN BROWSER GAMING':'ألعاب متصفح من الجيل الجديد','NO DOWNLOAD REQUIRED':'لا حاجة للتنزيل',
-      'Gaming Hub at a glance':'نظرة عامة على مركز الألعاب','Your activity and this device\'s play history':'نشاطك وسجل اللعب على هذا الجهاز',
-      'Hub stats':'إحصاءات مركز الألعاب','Available games':'الألعاب المتاحة','Games played on this device':'الألعاب التي لُعبت على هذا الجهاز','Public visitor count · setup needed':'عدد الزوار · يتطلب الإعداد',
-      'Actual games':'الألعاب','Choose a game and start playing':'اختر لعبة وابدأ اللعب','View all games ↗':'عرض كل الألعاب ↗',
-      'BIKE RACING':'سباق الدراجات','SURVIVAL ACTION':'أكشن البقاء','SPACE SHOOTER':'مطلق نار فضائي','SPACE ADVENTURE':'مغامرة فضائية','3D HORROR SURVIVAL':'رعب وبقاء ثلاثي الأبعاد',
-      'Ride across eight planets, collect coins and fuel, and upgrade your motorcycles.':'قد عبر ثمانية كواكب، واجمع العملات والوقود وطوّر دراجتك.',
-      'Survive dangerous battlefields, fight zombie hordes and defeat powerful bosses.':'ابقَ على قيد الحياة في ساحات خطرة، وقاتل جحافل الزومبي وانتصر على الزعماء.',
-      'Take off into space and test your reflexes in this arcade shooter.':'انطلق إلى الفضاء واختبر سرعة استجابتك في لعبة التصويب.',
-      'Launch a new journey through the stars in this browser adventure.':'ابدأ رحلة جديدة بين النجوم في مغامرة المتصفح هذه.',
-      'Explore five terrifying locations, solve mysteries, break the wooden doll and escape the ghost.':'استكشف خمسة أماكن مرعبة، وحل الألغاز، وحطّم الدمية الخشبية واهرب من الشبح.',
-      '▶ PLAY NOW':'▶ العب الآن','Your recent games are saved on this browser':'يُحفظ سجل ألعابك الأخيرة في هذا المتصفح','Clear history':'مسح السجل',
-      'You have not played any games from this browser yet. Start a game and it will appear here.':'لم تلعب أي لعبة من هذا المتصفح بعد. ابدأ اللعب وستظهر هنا.',
-      'No games found. Try another search.':'لم يتم العثور على ألعاب. جرّب بحثاً آخر.','Just now':'الآن','min ago':'دقيقة مضت','hr ago':'ساعة مضت','days ago':'أيام مضت','PLAY ↗':'العب ↗','Privacy Policy':'سياسة الخصوصية','Terms':'الشروط'
+      navArcade:'الأركيد',navLibrary:'مكتبة الألعاب',navRecent:'الأخيرة',navAbout:'حول الموقع',navContact:'اتصل بنا',navPrivacy:'سياسة الخصوصية',navTerms:'الشروط',playNow:'العب الآن',
+      heroKicker:'ألعاب أركيد · ألعاب متصفح أصلية',heroTitle:'اقترب من جهاز الأركيد والعب عوالمك المفضلة.',
+      heroSub:'مرحباً بك في Isfaq Gaming Hub — سبع ألعاب متصفح أصلية، دون تنزيل، مع حفظ سجل اللعب على جهازك.',
+      heroPlay:'العب الآن',heroBrowse:'تصفح الألعاب',statAvail:'الألعاب المتاحة',statPlayed:'مرات اللعب',statAccess:'الوصول',statFreeVal:'مجانية 100%',
+      viewAngle:'زاوية 3/4',viewFront:'الأمام',viewDeck:'لوحة التحكم',playBtn:'العب',recentTitle:'الألعاب الأخيرة',
+      recentSub:'يتم حفظها على هذا الجهاز للعودة إليها بسرعة.',clearHistory:'مسح السجل',recentEmpty:'لم تلعب أي لعبة بعد. اختر لعبة من الأسفل للبدء.',
+      libTitle:'مجموعة الألعاب',libSub:'اختر لعبتك الأصلية وابدأ اللعب مباشرة.',langLabel:'اللغة',
+      searchPlaceholder:'ابحث عن الألعاب...',allCat:'الكل',previewBtn:'معاينة',noMatch:'لم يتم العثور على ألعاب مطابقة.',resetFilters:'إعادة ضبط التصفية'
     }
   };
-  const languageSelect = document.querySelector('#site-language');
-  const originalTextNodes = new WeakMap();
-  function t(value) { return (translations[currentLanguage] && translations[currentLanguage][value]) || value; }
+
+  const $ = (selector, root=document) => root.querySelector(selector);
+  const storage = {
+    get(key, fallback=null) {
+      try { const value = localStorage.getItem(key); return value === null ? fallback : value; }
+      catch { return fallback; }
+    },
+    set(key, value) {
+      try { localStorage.setItem(key, value); return true; } catch { return false; }
+    },
+    remove(key) { try { localStorage.removeItem(key); } catch {} }
+  };
+
   let currentLanguage = 'en';
-  function applyLanguage(language) {
-    currentLanguage = translations[language] ? language : 'en';
+  let previewGameId = GAMES[0].id;
+  let totalPlays = Math.max(0, Number.parseInt(storage.get(PLAY_COUNT_KEY, '0'), 10) || 0);
+  let searchQuery = '';
+  let activeCategory = 'All';
+  let history = [];
+
+  const t = key => (I18N[currentLanguage] && I18N[currentLanguage][key]) || I18N.en[key] || key;
+
+  function readHistory() {
+    try {
+      const saved = JSON.parse(storage.get(HISTORY_KEY, '[]'));
+      if (!Array.isArray(saved)) return [];
+      return saved
+        .filter(item => item && GAMES.some(game => game.id === item.id) && Number.isFinite(item.playedAt))
+        .sort((a, b) => b.playedAt - a.playedAt)
+        .slice(0, 20);
+    } catch { return []; }
+  }
+
+  function saveHistory() {
+    storage.set(HISTORY_KEY, JSON.stringify(history.slice(0, 20)));
+  }
+
+  function formatPlayedAt(timestamp) {
+    try {
+      return new Intl.DateTimeFormat(currentLanguage, {dateStyle:'medium',timeStyle:'short'}).format(new Date(timestamp));
+    } catch { return new Date(timestamp).toLocaleString(); }
+  }
+
+  function recordPlay(gameId) {
+    if (!GAMES.some(game => game.id === gameId)) return;
+    history = readHistory().filter(item => item.id !== gameId);
+    history.unshift({id:gameId,playedAt:Date.now()});
+    history = history.slice(0, 20);
+    saveHistory();
+    totalPlays += 1;
+    storage.set(PLAY_COUNT_KEY, String(totalPlays));
+    renderRecent();
+    $('#statPlayed').textContent = String(totalPlays);
+  }
+
+  function openGame(gameId) {
+    const game = GAMES.find(item => item.id === gameId) || GAMES[0];
+    if (!game || !game.url) return;
+    recordPlay(game.id);
+    window.open(game.url, '_blank', 'noopener,noreferrer');
+  }
+
+  function applyTranslations() {
     const rtl = currentLanguage === 'ar' || currentLanguage === 'ur';
     document.documentElement.lang = currentLanguage;
     document.documentElement.dir = rtl ? 'rtl' : 'ltr';
-    languageSelect.value = currentLanguage;
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    let node;
-    while ((node = walker.nextNode())) {
-      const raw = node.nodeValue;
-      if (!originalTextNodes.has(node)) originalTextNodes.set(node, raw.trim());
-      const original = originalTextNodes.get(node);
-      if (!original) continue;
-      const translated = t(original);
-      const leading = raw.match(/^\\s*/)?.[0] || '';
-      const trailing = raw.match(/\\s*$/)?.[0] || '';
-      node.nodeValue = leading + translated + trailing;
-    }
-    $('#search').placeholder = t('Search games...');
-    $('#search').setAttribute('aria-label', t('Search games...'));
-    $('#no-results').textContent = t('No games found. Try another search.');
-    document.title = currentLanguage === 'bn' ? 'ইসফাক গেমিং হাব — ফ্রি ব্রাউজার গেম খেলুন' : 'Isfaq Gaming Hub — Play Free Browser Games';
-    try { localStorage.setItem(LANGUAGE_KEY, currentLanguage); } catch {}
-    renderHistory();
+    document.querySelectorAll('[data-i18n]').forEach(element => {
+      const key = element.getAttribute('data-i18n');
+      if (t(key)) element.textContent = t(key);
+    });
+    $('#searchInput').placeholder = t('searchPlaceholder');
+    $('#langSelect').value = currentLanguage;
+    $('#statAvailable').textContent = String(GAMES.length);
+    $('#statPlayed').textContent = String(totalPlays);
   }
-  languageSelect.addEventListener('change', () => applyLanguage(languageSelect.value));
 
-  const games = {
-    'planet-climb-racing': {name:'Planet Climb Racing',url:'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/planet-climb-racing/',image:'assets/game-covers/planet-bike.svg'},
-    'zombie-survival': {name:'Zombie Survival',url:'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/zombie-survival/',image:'assets/game-covers/zombie-survival.svg'},
-    'space-shooting': {name:'Space Shooting',url:'https://isfaq2828-lab.github.io/Space-shooting-/',image:'assets/game-covers/space-shooting.svg'},
-    'deep-space': {name:'Deep Space',url:'https://isfaq2828-lab.github.io/Deep-Space/',image:'assets/game-covers/deep-space.svg'},
-    'voxel-frontier': {name:'Voxel Frontier',url:'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/minecraft-adventure/',image:'assets/game-covers/voxel-frontier.svg'},
-    'bhooter-hridoy': {name:'Bhooter Hridoy',url:'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/bhooter-hridoy/',image:'assets/game-covers/bhooter-hridoy.svg'},
-    'obstacle-world-3d': {name:'Obstacle World 3D',url:'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/obstacle-world-3d/',image:'assets/game-covers/obstacle-world-3d.svg'}
-  };
-  const $ = (selector, root=document) => root.querySelector(selector);
-  const readHistory = () => {
-    try {
-      const value = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
-      return Array.isArray(value) ? value.filter(item => item && games[item.id] && Number.isFinite(item.playedAt)) : [];
-    } catch { return []; }
-  };
-  const saveHistory = history => {
-    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0,20))); }
-    catch (error) { console.warn('Could not save local play history:', error); }
-  };
-  const relativeTime = timestamp => {
-    const diff = Math.max(0, Date.now() - timestamp);
-    if (diff < 60000) return t('Just now');
-    if (diff < 3600000) return `${Math.floor(diff/60000)} ${t('min ago')}`;
-    if (diff < 86400000) return `${Math.floor(diff/3600000)} ${t('hr ago')}`;
-    if (diff < 604800000) return `${Math.floor(diff/86400000)} ${t('days ago')}`;
-    return new Date(timestamp).toLocaleDateString();
-  };
-  function renderHistory() {
-    const history = readHistory();
-    const list = $('#recent-list');
-    $('#played-total').textContent = String(history.length);
-    list.replaceChildren();
+  function renderRecent() {
+    const container = $('#recentContainer');
+    container.replaceChildren();
     if (!history.length) {
-      const empty = document.createElement('div'); empty.className='empty';
-      empty.textContent=t('You have not played any games from this browser yet. Start a game and it will appear here.');
-      list.append(empty); return;
+      const empty = document.createElement('div');
+      empty.className = 'empty-box';
+      empty.textContent = t('recentEmpty');
+      container.append(empty);
+      return;
     }
-    history.slice(0,6).forEach(item => {
-      const game = games[item.id];
-      const row = document.createElement('article'); row.className='recent-item';
-      const icon = document.createElement('span'); icon.className='recent-icon'; const cover=document.createElement('img'); cover.className='recent-cover'; cover.src=game.image; cover.alt=''; icon.append(cover);
-      const meta = document.createElement('span'); meta.className='recent-meta';
-      const title = document.createElement('b'); title.textContent=game.name;
-      const time = document.createElement('small'); time.textContent=relativeTime(item.playedAt);
-      meta.append(title,time);
-      const link = document.createElement('a'); link.href=game.url; link.target='_blank'; link.rel='noopener noreferrer'; link.textContent=t('PLAY ↗');
-      link.addEventListener('click', () => recordPlay(item.id));
-      row.append(icon,meta,link); list.append(row);
+
+    const grid = document.createElement('div');
+    grid.className = 'recent-grid';
+    history.slice(0, 6).forEach(item => {
+      const game = GAMES.find(entry => entry.id === item.id);
+      if (!game) return;
+      const card = document.createElement('article');
+      card.className = 'recent-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'recent-meta';
+      const category = document.createElement('span');
+      category.textContent = game.category;
+      const playedAt = document.createElement('span');
+      playedAt.className = 'font-mono';
+      playedAt.textContent = formatPlayedAt(item.playedAt);
+      meta.append(category, playedAt);
+
+      const title = document.createElement('h3');
+      title.className = 'font-display';
+      title.style.color = '#fff';
+      title.textContent = game.title;
+
+      const actions = document.createElement('div');
+      actions.style.cssText = 'display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted)';
+      const hint = document.createElement('span');
+      hint.textContent = t('recentTitle');
+
+      const link = document.createElement('a');
+      link.className = 'btn-primary';
+      link.href = game.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = t('playBtn');
+      link.addEventListener('click', () => recordPlay(game.id));
+
+      actions.append(hint, link);
+      card.append(meta, title, actions);
+      grid.append(card);
+    });
+    container.append(grid);
+  }
+
+  const cabinetCanvas = $('#cabinetCrt');
+  const cabinetContext = cabinetCanvas.getContext('2d');
+  const cabinetImages = new Map();
+
+  GAMES.forEach(game => {
+    const image = new Image();
+    image.decoding = 'async';
+    image.src = game.cover;
+    cabinetImages.set(game.id, image);
+  });
+
+  function setPreview(gameId) {
+    if (!GAMES.some(game => game.id === gameId)) return;
+    previewGameId = gameId;
+    $('#demoSelect').value = gameId;
+    drawCabinetFrame();
+  }
+
+  let cabinetPhase = 0;
+  function drawCabinetFrame() {
+    cabinetPhase += 0.02;
+    const width = cabinetCanvas.width;
+    const height = cabinetCanvas.height;
+    const game = GAMES.find(entry => entry.id === previewGameId) || GAMES[0];
+    const image = cabinetImages.get(game.id);
+
+    cabinetContext.fillStyle = '#07040d';
+    cabinetContext.fillRect(0, 0, width, height);
+    if (image && image.complete && image.naturalWidth > 0) {
+      const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+      const drawWidth = image.naturalWidth * scale;
+      const drawHeight = image.naturalHeight * scale;
+      cabinetContext.drawImage(image, (width - drawWidth) / 2 + Math.sin(cabinetPhase) * 2, (height - drawHeight) / 2, drawWidth, drawHeight);
+      cabinetContext.fillStyle = 'rgba(4,2,9,.48)';
+      cabinetContext.fillRect(0, 0, width, height);
+    }
+    cabinetContext.fillStyle = 'rgba(5,3,10,.72)';
+    cabinetContext.fillRect(0, 0, width, 25);
+    cabinetContext.fillStyle = '#fff';
+    cabinetContext.font = '700 13px "Chakra Petch", sans-serif';
+    cabinetContext.fillText(game.title.toUpperCase(), 9, 17);
+    cabinetContext.fillStyle = game.accent || '#49f4ee';
+    cabinetContext.fillRect(0, height - 4, width, 4);
+    cabinetContext.fillStyle = '#fff';
+    cabinetContext.font = '700 9px "JetBrains Mono", monospace';
+    cabinetContext.fillText('SELECT · PLAY · ENJOY', 9, height - 12);
+  }
+
+  function drawCabinetDemo() {
+    drawCabinetFrame();
+    requestAnimationFrame(drawCabinetDemo);
+  }
+
+  function renderLibrary() {
+    const tabs = $('#categoryTabs');
+    tabs.replaceChildren();
+    const categories = ['All', ...new Set(GAMES.map(game => game.category))];
+    categories.forEach(category => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'chip-btn' + (activeCategory === category ? ' active' : '');
+      button.textContent = category === 'All' ? t('allCat') : category;
+      button.setAttribute('aria-pressed', String(activeCategory === category));
+      button.addEventListener('click', () => { activeCategory = category; renderLibrary(); });
+      tabs.append(button);
+    });
+
+    const grid = $('#gamesGrid');
+    grid.replaceChildren();
+    const query = searchQuery.trim().toLocaleLowerCase();
+    const filtered = GAMES.filter(game => {
+      const categoryMatches = activeCategory === 'All' || game.category === activeCategory;
+      const searchable = `${game.title} ${game.category} ${game.tag} ${game.desc}`.toLocaleLowerCase();
+      return categoryMatches && (!query || searchable.includes(query));
+    });
+
+    if (!filtered.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-box';
+      empty.style.gridColumn = '1 / -1';
+      const message = document.createElement('p');
+      message.style.marginBottom = '12px';
+      message.textContent = t('noMatch');
+      const reset = document.createElement('button');
+      reset.type = 'button';
+      reset.className = 'btn-secondary';
+      reset.textContent = t('resetFilters');
+      reset.addEventListener('click', () => {
+        searchQuery = '';
+        activeCategory = 'All';
+        $('#searchInput').value = '';
+        renderLibrary();
+      });
+      empty.append(message, reset);
+      grid.append(empty);
+      return;
+    }
+
+    filtered.forEach(game => {
+      const card = document.createElement('article');
+      card.className = 'game-card';
+
+      const cover = document.createElement('div');
+      cover.className = 'card-cover';
+      const image = document.createElement('img');
+      image.src = game.cover;
+      image.alt = `${game.title} game cover`;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      cover.append(image);
+
+      const body = document.createElement('div');
+      body.className = 'card-body';
+      const kicker = document.createElement('div');
+      kicker.className = 'card-kicker';
+      kicker.textContent = game.tag;
+      const title = document.createElement('h3');
+      title.className = 'card-title font-display';
+      title.textContent = game.title;
+      const description = document.createElement('p');
+      description.className = 'card-desc';
+      description.textContent = game.desc;
+
+      const actions = document.createElement('div');
+      actions.className = 'card-actions';
+      const play = document.createElement('a');
+      play.className = 'btn-primary';
+      play.href = game.url;
+      play.target = '_blank';
+      play.rel = 'noopener noreferrer';
+      play.textContent = t('playBtn');
+      play.addEventListener('click', () => recordPlay(game.id));
+      actions.append(play);
+
+      const preview = document.createElement('button');
+      preview.type = 'button';
+      preview.className = 'btn-secondary';
+      preview.textContent = t('previewBtn');
+      preview.addEventListener('click', () => {
+        setPreview(game.id);
+        $('#arcade-hero').scrollIntoView({behavior:'smooth',block:'start'});
+      });
+      actions.append(preview);
+
+      if (game.guide) {
+        const guide = document.createElement('a');
+        guide.className = 'btn-secondary';
+        guide.href = game.guide;
+        guide.textContent = 'Guide';
+        guide.setAttribute('aria-label', `${game.title} guide`);
+        actions.append(guide);
+      }
+
+      body.append(kicker, title, description, actions);
+      card.append(cover, body);
+      grid.append(card);
     });
   }
-  function recordPlay(id) {
-    if (!games[id]) return;
-    const next = readHistory().filter(item => item.id !== id);
-    next.unshift({id,playedAt:Date.now()}); saveHistory(next); renderHistory();
-  }
-  document.querySelectorAll('.play-link').forEach(link => {
-    link.addEventListener('click', () => recordPlay(link.dataset.game));
-  });
-  $('#clear-history').addEventListener('click', () => {
-    try { localStorage.removeItem(HISTORY_KEY); } catch {}
-    renderHistory();
-  });
-  $('#search').addEventListener('input', event => {
-    const query = event.target.value.trim().toLocaleLowerCase(); let visible=0;
-    document.querySelectorAll('.game-card').forEach(card => {
-      const match = card.textContent.toLocaleLowerCase().includes(query);
-      card.hidden = !match; if (match) visible++;
+
+  function initialize() {
+    const savedLanguage = storage.get(LANGUAGE_KEY, 'en');
+    currentLanguage = I18N[savedLanguage] ? savedLanguage : 'en';
+    history = readHistory();
+    // Preserve the previous homepage's visible play-history count on existing devices.
+    totalPlays = Math.max(totalPlays, history.length);
+    storage.set(PLAY_COUNT_KEY, String(totalPlays));
+
+    GAMES.forEach(game => {
+      const option = document.createElement('option');
+      option.value = game.id;
+      option.textContent = game.title;
+      $('#demoSelect').append(option);
     });
-    $('#no-results').hidden = visible !== 0;
-  });
-  $('#game-total').textContent = String(Object.keys(games).length);
-  $('#year').textContent = String(new Date().getFullYear());
-  let savedLanguage = 'en';
-  try { savedLanguage = localStorage.getItem(LANGUAGE_KEY) || 'en'; } catch {}
-  applyLanguage(savedLanguage);
-  renderHistory();
-})();
-</script>
-</body>
-</html>
+    $('#demoSelect').value = previewGameId;
+    $('#demoSelect').addEventListener('change', event => setPreview(event.target.value));
+
+    document.querySelectorAll('[data-view]').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('[data-view]').forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+        const cabinet = $('#cabinet3d');
+        cabinet.classList.remove('view-front', 'view-deck');
+        if (button.dataset.view === 'front') cabinet.classList.add('view-front');
+        if (button.dataset.view === 'deck') cabinet.classList.add('view-deck');
+      });
+    });
+
+    $('#menuToggleBtn').addEventListener('click', () => {
+      const drawer = $('#mobileDrawer');
+      const opened = drawer.classList.toggle('open');
+      $('#menuToggleBtn').setAttribute('aria-expanded', String(opened));
+    });
+
+    $('#mobileDrawer').querySelectorAll('a').forEach(link => {
