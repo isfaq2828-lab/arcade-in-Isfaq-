@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050806">
+<meta name="theme-color" content="#080b16">
 <title>Isfaq Gaming Hub — Play Free Browser Games</title>
 <meta name="description" content="Discover and play free browser games created by Isfaq. Explore bike racing, zombie survival, space shooters and more.">
 <meta name="robots" content="index,follow">
@@ -205,6 +205,150 @@ body:before{opacity:.17;background-image:radial-gradient(1px 1px at 12% 18%,#d6f
 .language-select:focus{border-color:#82d68b;box-shadow:0 0 0 3px #43a85d33}
 @media(max-width:760px){.language-wrap{gap:4px}.language-select{height:38px;max-width:104px;padding:0 20px 0 7px;font-size:11px}}
 
+
+/* 2026 visual refresh: console-first arcade, preserving the existing page and features */
+:root{
+ color-scheme:dark;
+ --bg:#080b16;--panel:#11182a;--panel2:#17223a;--line:#293754;
+ --text:#f4f6ff;--muted:#a6b1c9;--pink:#ff557d;--violet:#8e70ff;
+ --cyan:#57e4e6;--lime:#c8ff75;--accent:#8e70ff;--accent2:#35cbd2;
+ --shadow:0 24px 70px #000b;
+}
+html{scroll-padding-top:22px}
+body{
+ background:
+  radial-gradient(ellipse at 82% -12%,#46307866,transparent 35%),
+  radial-gradient(ellipse at 0 66%,#07505a40,transparent 36%),
+  #080b16;
+}
+body:before{opacity:.24}
+.sidebar{
+ background:linear-gradient(180deg,#10172af7,#080d19f7);
+ border-right-color:#879eff24;
+ box-shadow:12px 0 45px #02040c88;
+}
+.brand-mark{background:linear-gradient(145deg,#ff557d,#8e70ff 58%,#35d9df);box-shadow:0 8px 28px #8e70ff55,inset 0 1px #ffffff99}
+.nav-label{color:#8290ad}
+.nav a{color:#b9c5df}
+.nav a:hover,.nav a.active{background:linear-gradient(100deg,#ff557d18,#8e70ff26);border-color:#9c85ff55;color:#fff}
+.nav .ico{color:#8edff0}
+.side-note{background:linear-gradient(145deg,#8e70ff,#4c69d8 72%,#24aeb9);border-color:#c3b4ff55;box-shadow:0 16px 36px #6553d944}
+.search input{background:#111a2dcc;border-color:#8fa9ff30}
+.search input:focus{border-color:#9c85ff;box-shadow:0 0 0 4px #8e70ff22,0 0 28px #8e70ff20}
+.search span{color:#c4cfff}
+.language-select{background:#111a2d;border-color:#58668c;color:#f4f6ff}
+.language-select:focus{border-color:#9c85ff;box-shadow:0 0 0 3px #8e70ff33}
+.avatar{background:linear-gradient(145deg,#35d9df,#8e70ff);box-shadow:0 7px 22px #35d9df33}
+.hero,.console-hero{
+ background:radial-gradient(ellipse at 78% 45%,#294d70 0%,#192748 39%,#0a1020 76%);
+ border-color:#8e9eff55;
+ box-shadow:0 34px 100px #02040cbb,inset 0 1px #ffffff22;
+}
+.hero:before,.console-hero:before{
+ background:linear-gradient(90deg,#080d1a 0%,#080d1af2 31%,#080d1a9c 52%,#080d1a0d 100%),linear-gradient(0deg,#070b16e8,transparent 58%);
+}
+.hero:after,.console-hero:after{border-color:#b9c7ff22;box-shadow:inset 0 0 70px #8e70ff12}
+.hero h1 span{
+ background:linear-gradient(100deg,#d2c8ff 0%,#8e70ff 48%,#57e4e6 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;
+}
+.eyebrow{color:#e1e8ff;border-color:#7384c655;background:#101b32bb}
+.eyebrow i{background:var(--lime);box-shadow:0 0 14px var(--lime)}
+.hero p{color:#c6d1e8}
+.hero-meta{color:#aebbd7}
+.hero-meta b{color:#f4f6ff}
+.primary,.play-btn{
+ color:#fff;border:1px solid #c1b4ff77;
+ background:linear-gradient(105deg,#ff557d,#8e70ff 58%,#328fd1);
+ box-shadow:0 10px 28px #8e70ff40,inset 0 1px #ffffff66;
+}
+.primary:hover,.play-btn:hover{filter:brightness(1.13);box-shadow:0 12px 30px #8e70ff55}
+.console-halo{background:radial-gradient(ellipse,#4c83ff3d 0%,#a15cff22 42%,transparent 72%)}
+.console-screen{
+ border-color:#91e7f0;background:linear-gradient(145deg,#233d64,#0b1429 60%,#080e1b);
+ box-shadow:0 28px 65px #000c,0 0 42px #57dfe633,inset 0 2px 3px #fff8;
+}
+.screen-top,.screen-bottom{color:#d1e7ff}
+.screen-live{color:#9ff6ec}.screen-live i{background:#7dffe7;box-shadow:0 0 10px #7dffe7}
+.screen-art{border-color:#6ecbd8;background:linear-gradient(180deg,#122b4a 0%,#3c4c8c 48%,#8b4e9b 100%)}
+.screen-grid{background-image:linear-gradient(#c4eaff38 1px,transparent 1px),linear-gradient(90deg,#c4eaff38 1px,transparent 1px)}
+.screen-sun{background:#ff7198;box-shadow:0 0 40px #ff719877}
+.console-base{background:linear-gradient(145deg,#27334f,#0a1020 70%);border-color:#6375a3;box-shadow:0 26px 48px #000b,inset 0 1px #ffffff33}
+.console-edge{background:linear-gradient(90deg,#ff557d,#8e70ff,#35d9df)}
+.console-brand{color:#e9edff}.console-brand span{color:#aab8df}
+.console-controls{border-color:#52638b}
+.dpad,.console-stick{background:#1b2743;border-color:#7184b2}
+.face-buttons i{background:#765de0;color:#fff}
+.console-speaker{background:repeating-linear-gradient(90deg,#7f91bd 0 2px,transparent 2px 5px)}
+.console-light{background:#57e4e6;box-shadow:0 0 20px #57e4e6}
+.light-b{background:#ff6e9a;box-shadow:0 0 18px 5px #ff6e9a}
+.console-orbit{border-color:#79d9ee55}
+.orbit-b{border-color:#b89aff44}
+.console-caption{color:#b6c8eb}
+.section-head h2{color:#f4f6ff}
+.section-head p{color:var(--muted)}
+.section-link{color:#c0aaff}
+.stats{gap:16px}
+.stat{
+ background:linear-gradient(145deg,#17233bee,#0c1425);
+ border-color:#8297d333;
+ box-shadow:0 10px 30px #02040b66,inset 0 1px #ffffff0d;
+}
+.stat:after{background:#8e70ff20}
+.stat:hover{border-color:#9d86ff}
+.stat-icon{background:linear-gradient(145deg,#8e70ff40,#35d9df20)}
+.stat:nth-child(2) .stat-icon{background:#ff557d25}
+.stat:nth-child(3) .stat-icon{background:#35d9df25}
+.games{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.game-card{
+ background:linear-gradient(145deg,#192640,#0c1425 82%);
+ border-color:#8297d333;
+ box-shadow:0 15px 34px #02040b77;
+}
+.game-card:after{background:linear-gradient(135deg,#ffffff0c,transparent 38%,#8e70ff12)}
+.game-card:hover{border-color:#9d86ff;box-shadow:0 28px 55px #02040bbb,0 0 35px #8e70ff22}
+.art{background:#111b31}
+.art:before{background:linear-gradient(180deg,#080b1600 25%,#080d20e8 100%)}
+.game-tag{color:#b9a5ff}
+.game-body p{color:#b1bdd4}
+.guide-btn{border-color:#53658e;color:#d6def5;background:#ffffff08}
+.guide-btn:hover{border-color:#9d86ff;color:#fff;background:#382d60}
+.recent-item{background:linear-gradient(110deg,#17233a,#0c1425);border-color:#3a4b70}
+.recent-item:hover{border-color:#9d86ff}
+.recent-icon{background:#17233a}
+.recent-item a{color:#ff88a5}
+.empty{border-color:#53658e;background:#101a2d;color:#b1bdd4}
+.footer{border-top-color:#334464;color:#9eabc7}
+.footer a:hover{color:#fff}
+:where(a,button,input,select):focus-visible{outline:2px solid #74e6ed;outline-offset:3px}
+@media(max-width:1100px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .sidebar{border-top-color:#435b88;background:#080e1bf2}
+ .mobile-brand span{color:#8e70ff}
+ .hero:before{background:linear-gradient(180deg,#080d1a55 0%,#080d1ac9 44%,#080d1af5 76%),linear-gradient(0deg,#070b16 0%,transparent 65%)}
+ .stat{background:linear-gradient(145deg,#17233bee,#0c1425)}
+ .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .art{height:155px}
+ .game-body{padding:13px}
+ .game-body h3{font-size:15px}
+ .game-body p{font-size:10px;min-height:54px}
+ .top-actions{gap:8px}
+ .profile{display:none}
+}
+@media(max-width:520px){
+ .games{grid-template-columns:1fr}
+ .art{height:190px}
+ .game-body p{min-height:0}
+ .console-hero{min-height:580px}
+ .stats{grid-template-columns:1fr}
+ .main{padding-left:14px;padding-right:14px}
+ .section-head h2{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ .console-screen,.console-orbit,body:before{animation:none!important}
+ .game-card,.stat,.cover-image{transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -217,7 +361,7 @@ body:before{opacity:.17;background-image:radial-gradient(1px 1px at 12% 18%,#d6f
     <a href="#library"><span class="ico">▦</span>Categories</a>
     <a href="#library"><span class="ico">▣</span>Library</a>
     <a href="#recent"><span class="ico">◷</span>Recently played</a>
-    <a href="#stats"><span class="ico">◉</span>Visitors</a>
+    <a href="#stats"><span class="ico">◉</span>Hub stats</a>
   </nav>
   <div class="side-bottom">
     <div class="nav-label">MORE</div>
@@ -229,7 +373,7 @@ body:before{opacity:.17;background-image:radial-gradient(1px 1px at 12% 18%,#d6f
   <div class="topbar">
     <div class="mobile-brand">ISFAQ <span>GAMING HUB</span></div>
     <label class="search"><input id="search" type="search" placeholder="Search games..." aria-label="Search games"><span>⌕</span></label>
-    <div class="top-actions"><label class="language-wrap" for="site-language"><span aria-hidden="true">文</span><select class="language-select" id="site-language" aria-label="Choose website language"><option value="bn">বাংলা</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="ar">العربية</option></select></label><div class="icon-btn" aria-hidden="true">✉</div><div class="icon-btn" aria-hidden="true">♧</div><div class="profile"><span class="avatar">👾</span><span><b>Guest Player</b><small>Your game library</small></span></div></div>
+    <div class="top-actions"><label class="language-wrap" for="site-language"><span aria-hidden="true">文</span><select class="language-select" id="site-language" aria-label="Choose website language"><option value="bn">বাংলা</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="ar">العربية</option></select></label><div class="profile"><span class="avatar">👾</span><span><b>Guest Player</b><small>Your game library</small></span></div></div>
   </div>
 
   <section class="hero console-hero" aria-labelledby="featured-title">
@@ -244,16 +388,16 @@ body:before{opacity:.17;background-image:radial-gradient(1px 1px at 12% 18%,#d6f
       <div class="console-light light-a"></div><div class="console-light light-b"></div>
       <div class="console-orbit orbit-a"></div><div class="console-orbit orbit-b"></div>
     </div>
-    <div class="hero-copy"><div class="eyebrow"><i></i> YOUR PERSONAL ARCADE</div><h1 id="featured-title">LEVEL UP<br><span>YOUR PLAY</span></h1><p>One destination. A growing collection of original games. Pick your next challenge and jump straight into the action.</p><div class="hero-meta"><span><b>05</b> GAMES READY</span><span><b>100%</b> FREE TO PLAY</span></div><a class="primary play-link" data-game="planet-climb-racing" href="https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/planet-climb-racing/" target="_blank" rel="noopener noreferrer">▶ PLAY FEATURED GAME</a></div>
+    <div class="hero-copy"><div class="eyebrow"><i></i> YOUR PERSONAL ARCADE</div><h1 id="featured-title">LEVEL UP<br><span>YOUR PLAY</span></h1><p>One destination. A growing collection of original games. Pick your next challenge and jump straight into the action.</p><div class="hero-meta"><span><b>07</b> GAMES READY</span><span><b>100%</b> FREE TO PLAY</span></div><a class="primary play-link" data-game="planet-climb-racing" href="https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/planet-climb-racing/" target="_blank" rel="noopener noreferrer">▶ PLAY FEATURED GAME</a></div>
     <div class="console-caption" aria-hidden="true">NEXT-GEN BROWSER GAMING <span>•</span> NO DOWNLOAD REQUIRED</div>
   </section>
 
   <section class="section" id="stats" aria-label="Website statistics">
     <div class="section-head"><div><h2>Gaming Hub at a glance</h2><p>Your activity and this device's play history</p></div></div>
     <div class="stats">
-      <div class="stat"><span class="stat-icon">🎮</span><span><b id="game-total">4</b><small>Available games</small></span></div>
+      <div class="stat"><span class="stat-icon">🎮</span><span><b id="game-total">7</b><small>Available games</small></span></div>
       <div class="stat"><span class="stat-icon">◷</span><span><b id="played-total">0</b><small>Games played on this device</small></span></div>
-      <div class="stat"><span class="stat-icon">🌐</span><span><b>—</b><small>Public visitor count · setup needed</small></span></div>
+      <div class="stat"><span class="stat-icon">∞</span><span><b>FREE</b><small>No downloads required</small></span></div>
     </div>
   </section>
 
@@ -265,7 +409,8 @@ body:before{opacity:.17;background-image:radial-gradient(1px 1px at 12% 18%,#d6f
       <article class="game-card" data-id="zombie-survival"><div class="art art-zombie"><img class="cover-image" src="assets/game-covers/zombie-survival.svg" alt="Zombie Survival battlefield"><span class="art-title">ZOMBIE SURVIVAL</span></div><div class="game-body"><span class="game-tag">SURVIVAL ACTION</span><h3>Zombie Survival</h3><p>Survive dangerous battlefields, fight zombie hordes and defeat powerful bosses.</p><div class="game-actions"><a class="play-btn play-link" data-game="zombie-survival" href="https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/zombie-survival/" target="_blank" rel="noopener noreferrer">▶ PLAY NOW</a><a class="guide-btn" href="zombie-survival-guide.html" aria-label="Zombie Survival guide">ⓘ</a></div></div></article>
       <article class="game-card" data-id="space-shooting"><div class="art art-space"><img class="cover-image" src="assets/game-covers/space-shooting.svg" alt="Space Shooting starfighter battle"><span class="art-title">SPACE SHOOTING</span></div><div class="game-body"><span class="game-tag">SPACE SHOOTER</span><h3>Space Shooting</h3><p>Take off into space and test your reflexes in this arcade shooter.</p><div class="game-actions"><a class="play-btn play-link" data-game="space-shooting" href="https://isfaq2828-lab.github.io/Space-shooting-/" target="_blank" rel="noopener noreferrer">▶ PLAY NOW</a></div></div></article>
       <article class="game-card" data-id="deep-space"><div class="art art-deep"><img class="cover-image" src="assets/game-covers/deep-space.svg" alt="Deep Space astronaut and ringed planet"><span class="art-title">DEEP SPACE</span></div><div class="game-body"><span class="game-tag">SPACE ADVENTURE</span><h3>Deep Space</h3><p>Launch a new journey through the stars in this browser adventure.</p><div class="game-actions"><a class="play-btn play-link" data-game="deep-space" href="https://isfaq2828-lab.github.io/Deep-Space/" target="_blank" rel="noopener noreferrer">▶ PLAY NOW</a></div></div></article>
-      <article class="game-card" data-id="voxel-frontier"><div class="art art-space"><img class="cover-image" src="assets/game-covers/voxel-frontier.svg" alt="Voxel Frontier block world with forest, mountains and water"><span class="art-title">VOXEL FRONTIER</span></div><div class="game-body"><span class="game-tag">3D SANDBOX SURVIVAL</span><h3>Voxel Frontier</h3><p>Explore a block-built world, mine resources, craft tools, build freely and survive the creatures.</p><div class="game-actions"><a class="play-btn play-link" data-game="voxel-frontier" href="https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/minecraft-adventure/" target="_blank" rel="noopener noreferrer">▶ PLAY NOW</a></div></div></article>\n      <article class="game-card" data-id="bhooter-hridoy"><div class="art art-horror"><img class="cover-image" src="assets/game-covers/bhooter-hridoy.svg" alt="Bhooter Hridoy haunted house and ghost"><span class="art-title">BHOOTER HRIDOY</span></div><div class="game-body"><span class="game-tag">3D HORROR SURVIVAL</span><h3>Bhooter Hridoy</h3><p>Explore five terrifying locations, solve mysteries, break the wooden doll and escape the ghost.</p><div class="game-actions"><a class="play-btn play-link" data-game="bhooter-hridoy" href="https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/bhooter-hridoy/" target="_blank" rel="noopener noreferrer">▶ PLAY NOW</a></div></div></article>
+      <article class="game-card" data-id="voxel-frontier"><div class="art art-space"><img class="cover-image" src="assets/game-covers/voxel-frontier.svg" alt="Voxel Frontier block world with forest, mountains and water"><span class="art-title">VOXEL FRONTIER</span></div><div class="game-body"><span class="game-tag">3D SANDBOX SURVIVAL</span><h3>Voxel Frontier</h3><p>Explore a block-built world, mine resources, craft tools, build freely and survive the creatures.</p><div class="game-actions"><a class="play-btn play-link" data-game="voxel-frontier" href="https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/minecraft-adventure/" target="_blank" rel="noopener noreferrer">▶ PLAY NOW</a></div></div></article>
+      <article class="game-card" data-id="bhooter-hridoy"><div class="art art-horror"><img class="cover-image" src="assets/game-covers/bhooter-hridoy.svg" alt="Bhooter Hridoy haunted house and ghost"><span class="art-title">BHOOTER HRIDOY</span></div><div class="game-body"><span class="game-tag">3D HORROR SURVIVAL</span><h3>Bhooter Hridoy</h3><p>Explore five terrifying locations, solve mysteries, break the wooden doll and escape the ghost.</p><div class="game-actions"><a class="play-btn play-link" data-game="bhooter-hridoy" href="https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/bhooter-hridoy/" target="_blank" rel="noopener noreferrer">▶ PLAY NOW</a></div></div></article>
       <div class="empty" id="no-results" hidden>No games found. Try another search.</div>
     </div>
   </section>
@@ -291,7 +436,7 @@ body:before{opacity:.17;background-image:radial-gradient(1px 1px at 12% 18%,#d6f
       'Ready for a new run?':'নতুন গেম খেলতে প্রস্তুত?','Pick a game and jump straight into the action.':'একটি গেম বেছে নিন এবং খেলা শুরু করুন।','Go to library':'গেম লাইব্রেরিতে যান',
       'Search games...':'গেম খুঁজুন...','YOUR PERSONAL ARCADE':'আপনার নিজের গেমিং জগৎ','LEVEL UP':'নিজের দক্ষতা বাড়ান','YOUR PLAY':'খেলা উপভোগ করুন',
       'One destination. A growing collection of original games. Pick your next challenge and jump straight into the action.':'এক জায়গায় অনেক মজার গেম। পছন্দের চ্যালেঞ্জ বেছে নিয়ে খেলা শুরু করুন।',
-      '05':'০৫','GAMES READY':'টি গেম প্রস্তুত','100%':'১০০%','FREE TO PLAY':'সম্পূর্ণ ফ্রি','▶ PLAY FEATURED GAME':'▶ বিশেষ গেম খেলুন',
+      '05':'০৫','07':'০৭','Hub stats':'হাব পরিসংখ্যান','GAMES READY':'টি গেম প্রস্তুত','100%':'১০০%','FREE TO PLAY':'সম্পূর্ণ ফ্রি','▶ PLAY FEATURED GAME':'▶ বিশেষ গেম খেলুন',
       'NEXT-GEN BROWSER GAMING':'নতুন প্রজন্মের ব্রাউজার গেম','NO DOWNLOAD REQUIRED':'ডাউনলোড লাগবে না',
       'Gaming Hub at a glance':'গেমিং হাব এক নজরে','Your activity and this device\'s play history':'আপনার কার্যকলাপ ও এই ডিভাইসের খেলার ইতিহাস',
       'Available games':'উপলব্ধ গেম','Games played on this device':'এই ডিভাইসে খেলা গেম','Public visitor count · setup needed':'সবার ভিজিটর সংখ্যা · সেটআপ প্রয়োজন',
@@ -316,7 +461,7 @@ body:before{opacity:.17;background-image:radial-gradient(1px 1px at 12% 18%,#d6f
       'One destination. A growing collection of original games. Pick your next challenge and jump straight into the action.':'एक ही जगह पर कई शानदार गेम। अपनी अगली चुनौती चुनें और खेलना शुरू करें।',
       'GAMES READY':'गेम उपलब्ध','FREE TO PLAY':'बिल्कुल मुफ़्त','▶ PLAY FEATURED GAME':'▶ खास गेम खेलें','NEXT-GEN BROWSER GAMING':'नई पीढ़ी के ब्राउज़र गेम','NO DOWNLOAD REQUIRED':'डाउनलोड की ज़रूरत नहीं',
       'Gaming Hub at a glance':'गेमिंग हब एक नज़र में','Your activity and this device\'s play history':'आपकी गतिविधि और इस डिवाइस का गेम इतिहास',
-      'Available games':'उपलब्ध गेम','Games played on this device':'इस डिवाइस पर खेले गए गेम','Public visitor count · setup needed':'कुल विज़िटर · सेटअप ज़रूरी',
+      'Hub stats':'गेम हब आँकड़े','Available games':'उपलब्ध गेम','Games played on this device':'इस डिवाइस पर खेले गए गेम','Public visitor count · setup needed':'कुल विज़िटर · सेटअप ज़रूरी',
       'Actual games':'गेम्स','Choose a game and start playing':'गेम चुनें और खेलना शुरू करें','View all games ↗':'सभी गेम देखें ↗',
       'BIKE RACING':'बाइक रेसिंग','SURVIVAL ACTION':'सर्वाइवल एक्शन','SPACE SHOOTER':'स्पेस शूटर','SPACE ADVENTURE':'अंतरिक्ष रोमांच','3D HORROR SURVIVAL':'3D हॉरर सर्वाइवल',
       'Ride across eight planets, collect coins and fuel, and upgrade your motorcycles.':'आठ ग्रहों पर बाइक चलाएँ, सिक्के और ईंधन जुटाएँ और बाइक अपग्रेड करें।',
@@ -336,7 +481,7 @@ body:before{opacity:.17;background-image:radial-gradient(1px 1px at 12% 18%,#d6f
       'One destination. A growing collection of original games. Pick your next challenge and jump straight into the action.':'ایک جگہ پر بہت سے دلچسپ گیمز۔ اپنا اگلا چیلنج منتخب کریں اور کھیل شروع کریں۔',
       'GAMES READY':'گیمز تیار','FREE TO PLAY':'بالکل مفت','▶ PLAY FEATURED GAME':'▶ نمایاں گیم کھیلیں','NEXT-GEN BROWSER GAMING':'نئی نسل کے براؤزر گیمز','NO DOWNLOAD REQUIRED':'ڈاؤن لوڈ کی ضرورت نہیں',
       'Gaming Hub at a glance':'گیمنگ ہب ایک نظر میں','Your activity and this device\'s play history':'آپ کی سرگرمی اور اس ڈیوائس کی گیم ہسٹری',
-      'Available games':'دستیاب گیمز','Games played on this device':'اس ڈیوائس پر کھیلے گئے گیمز','Public visitor count · setup needed':'کل وزیٹرز · سیٹ اپ درکار',
+      'Hub stats':'گیمنگ ہب کے اعدادوشمار','Available games':'دستیاب گیمز','Games played on this device':'اس ڈیوائس پر کھیلے گئے گیمز','Public visitor count · setup needed':'کل وزیٹرز · سیٹ اپ درکار',
       'Actual games':'گیمز','Choose a game and start playing':'گیم منتخب کریں اور کھیل شروع کریں','View all games ↗':'تمام گیمز دیکھیں ↗',
       'BIKE RACING':'بائیک ریسنگ','SURVIVAL ACTION':'سروائیول ایکشن','SPACE SHOOTER':'اسپیس شوٹر','SPACE ADVENTURE':'خلائی مہم','3D HORROR SURVIVAL':'3D ہارر سروائیول',
       'Ride across eight planets, collect coins and fuel, and upgrade your motorcycles.':'آٹھ سیاروں پر بائیک چلائیں، سکے اور ایندھن جمع کریں اور بائیک اپ گریڈ کریں۔',
@@ -356,7 +501,7 @@ body:before{opacity:.17;background-image:radial-gradient(1px 1px at 12% 18%,#d6f
       'One destination. A growing collection of original games. Pick your next challenge and jump straight into the action.':'مكان واحد يضم مجموعة متنامية من الألعاب الأصلية. اختر تحديك التالي وابدأ اللعب.',
       'GAMES READY':'ألعاب جاهزة','FREE TO PLAY':'مجانية تماماً','▶ PLAY FEATURED GAME':'▶ العب اللعبة المميزة','NEXT-GEN BROWSER GAMING':'ألعاب متصفح من الجيل الجديد','NO DOWNLOAD REQUIRED':'لا حاجة للتنزيل',
       'Gaming Hub at a glance':'نظرة عامة على مركز الألعاب','Your activity and this device\'s play history':'نشاطك وسجل اللعب على هذا الجهاز',
-      'Available games':'الألعاب المتاحة','Games played on this device':'الألعاب التي لُعبت على هذا الجهاز','Public visitor count · setup needed':'عدد الزوار · يتطلب الإعداد',
+      'Hub stats':'إحصاءات مركز الألعاب','Available games':'الألعاب المتاحة','Games played on this device':'الألعاب التي لُعبت على هذا الجهاز','Public visitor count · setup needed':'عدد الزوار · يتطلب الإعداد',
       'Actual games':'الألعاب','Choose a game and start playing':'اختر لعبة وابدأ اللعب','View all games ↗':'عرض كل الألعاب ↗',
       'BIKE RACING':'سباق الدراجات','SURVIVAL ACTION':'أكشن البقاء','SPACE SHOOTER':'مطلق نار فضائي','SPACE ADVENTURE':'مغامرة فضائية','3D HORROR SURVIVAL':'رعب وبقاء ثلاثي الأبعاد',
       'Ride across eight planets, collect coins and fuel, and upgrade your motorcycles.':'قد عبر ثمانية كواكب، واجمع العملات والوقود وطوّر دراجتك.',
@@ -405,7 +550,8 @@ body:before{opacity:.17;background-image:radial-gradient(1px 1px at 12% 18%,#d6f
     'zombie-survival': {name:'Zombie Survival',url:'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/zombie-survival/',image:'assets/game-covers/zombie-survival.svg'},
     'space-shooting': {name:'Space Shooting',url:'https://isfaq2828-lab.github.io/Space-shooting-/',image:'assets/game-covers/space-shooting.svg'},
     'deep-space': {name:'Deep Space',url:'https://isfaq2828-lab.github.io/Deep-Space/',image:'assets/game-covers/deep-space.svg'},
-    'voxel-frontier': {name:'Voxel Frontier',url:'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/minecraft-adventure/',image:'assets/game-covers/voxel-frontier.svg'},\n    'bhooter-hridoy': {name:'Bhooter Hridoy',url:'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/bhooter-hridoy/',image:'assets/game-covers/bhooter-hridoy.svg'},
+    'voxel-frontier': {name:'Voxel Frontier',url:'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/minecraft-adventure/',image:'assets/game-covers/voxel-frontier.svg'},
+    'bhooter-hridoy': {name:'Bhooter Hridoy',url:'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/bhooter-hridoy/',image:'assets/game-covers/bhooter-hridoy.svg'},
     'obstacle-world-3d': {name:'Obstacle World 3D',url:'https://isfaq2828-lab.github.io/arcade-in-Isfaq-/games/obstacle-world-3d/',image:'assets/game-covers/obstacle-world-3d.svg'}
   };
   const $ = (selector, root=document) => root.querySelector(selector);
