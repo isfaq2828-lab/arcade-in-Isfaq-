@@ -943,7 +943,7 @@
 
       @media (min-width: 1024px) {
         .about-contact-grid {
-          grid-template-columns: 1fr 1fr;
+          grid-template-columns: 1fr;
           gap: 48px;
         }
       }
@@ -1610,64 +1610,7 @@
             </p>
           </div>
 
-          <div id="contact" class="contact-card">
-            <h2 class="section-title" style="font-size:1.5rem;" data-i18n="contact.title">
-              Contact the Arcade
-            </h2>
-            <p class="section-subtitle" data-i18n="contact.subtitle">
-              Have game feedback, bug reports, or cabinet suggestions? Send a note below.
-            </p>
 
-            <form id="contact-form" class="form-stack" novalidate>
-              <div class="form-row-2">
-                <div>
-                  <label for="contact-name" class="field-label" data-i18n="contact.nameLabel">
-                    Your Name
-                  </label>
-                  <input id="contact-name" type="text" class="field-control" autocomplete="name" maxlength="100" required />
-                </div>
-                <div>
-                  <label for="contact-email" class="field-label" data-i18n="contact.emailLabel">
-                    Email Address
-                  </label>
-                  <input id="contact-email" type="email" class="field-control" autocomplete="email" maxlength="254" required />
-                </div>
-              </div>
-              <div>
-                <label for="contact-message" class="field-label" data-i18n="contact.messageLabel">
-                  Message
-                </label>
-                <textarea id="contact-message" rows="3" class="field-control" minlength="5" maxlength="2000" required></textarea>
-              </div>
-              <p class="form-error" id="contact-error" style="display:none;"></p>
-              <div>
-                <button type="submit" class="btn-primary" data-i18n="contact.submit">
-                  Send Message
-                </button>
-              </div>
-            </form>
-
-            <div id="contact-success" class="form-success" style="display:none;">
-              <p style="font-weight:700;color:var(--accent-cyan);margin-bottom:6px;" data-i18n="contact.sentTitle">
-                Message Prepared
-              </p>
-              <p style="font-size:0.875rem;color:var(--text-muted);margin-bottom:14px;" data-i18n="contact.sentDesc">
-                Thanks for reaching out! Your message has been logged locally and you can also open it
-                directly in your mail app.
-              </p>
-              <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                <a id="contact-mailto" href="mailto:isfaq1121@gmail.com" class="btn-cyan" data-i18n="contact.openMail">
-                  Open in Email App
-                </a>
-                <button type="button" id="contact-reset-btn" class="btn-secondary" data-i18n="contact.sendAnother">
-                  Send Another Note
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
 
     <footer class="site-footer">
       <div class="container footer-inner">
@@ -2656,39 +2599,6 @@
             mobileMenuBtn.setAttribute('aria-expanded', 'false');
           }),
         );
-
-        // Contact Form
-        const contactForm = document.getElementById('contact-form');
-        const contactError = document.getElementById('contact-error');
-        const contactSuccess = document.getElementById('contact-success');
-        const contactMailto = document.getElementById('contact-mailto');
-        contactForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const nameInput = document.getElementById('contact-name');
-          const emailInput = document.getElementById('contact-email');
-          const messageInput = document.getElementById('contact-message');
-          const name = nameInput.value.trim();
-          const email = emailInput.value.trim();
-          const msg = messageInput.value.trim();
-          if (!name || !emailInput.checkValidity() || msg.length < 5) {
-            contactError.textContent = t('contact.errorValidation');
-            contactError.style.display = 'block';
-            return;
-          }
-          contactError.style.display = 'none';
-          contactMailto.href =
-            'mailto:isfaq1121@gmail.com?subject=' +
-            encodeURIComponent('Isfaq Gaming Hub Feedback from ' + name) +
-            '&body=' +
-            encodeURIComponent(msg + '\n\nReply-to: ' + email);
-          contactForm.style.display = 'none';
-          contactSuccess.style.display = 'block';
-        });
-        document.getElementById('contact-reset-btn').addEventListener('click', () => {
-          contactForm.reset();
-          contactSuccess.style.display = 'none';
-          contactForm.style.display = 'flex';
-        });
 
         // Legal Modal
         const legalModal = document.getElementById('legal-modal');
