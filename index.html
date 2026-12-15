@@ -1245,6 +1245,12 @@
           transition-duration: 0.01ms !important;
         }
       }
+      /* Only the original seven full games remain in the public library. */
+      #library,
+      #game-modal {
+        display: none !important;
+      }
+
     </style>
   </head>
   <body>
@@ -1253,7 +1259,7 @@
         <a href="#top" class="brand-wordmark" data-i18n="brand.name">Isfaq Gaming Hub</a>
 
         <nav class="nav-links" aria-label="Primary navigation">
-          <a href="#library" data-i18n="nav.library">Library</a>
+          <a href="#original-games" data-i18n="nav.library">Library</a>
           <a class="nav-original-link" href="#original-games" data-i18n="nav.originalGames">Original Games</a>
           <a href="#recent" data-i18n="nav.recent">Recent</a>
           <a href="#about" data-i18n="nav.about">About</a>
@@ -1262,7 +1268,7 @@
 
         <div class="header-actions">
           <button type="button" class="btn-primary" id="header-play-btn" data-i18n="nav.playNow">
-            Play Now
+            View Games
           </button>
           <button
             type="button"
@@ -1277,9 +1283,8 @@
       </div>
 
       <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
-        <a href="#library" data-i18n="nav.library">Library</a>
-        <a href="#original-games" data-i18n="nav.originalGames">Original Games</a>
-        <a href="#recent" data-i18n="nav.recent">Recent</a>
+        <a href="#original-games" data-i18n="nav.library">Library</a>
+                <a href="#recent" data-i18n="nav.recent">Recent</a>
         <a href="#about" data-i18n="nav.about">About</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
@@ -1300,10 +1305,10 @@
 
             <div class="hero-cta-row">
               <button type="button" class="btn-primary" id="hero-play-btn" data-i18n="hero.ctaPrimary">
-                Play Now
+                View Games
               </button>
-              <a href="#library" class="btn-secondary" data-i18n="hero.ctaSecondary">
-                Browse Cabinets
+              <a href="#original-games" class="btn-secondary" data-i18n="hero.ctaSecondary">
+                Browse Games
               </a>
               <div class="lang-picker">
                 <label for="lang-select" style="font-size:12px;color:#00f5d4;font-weight:700;">
@@ -1321,7 +1326,7 @@
             <dl class="hero-metrics">
               <div>
                 <dt data-i18n="stats.availableLabel">Games Available</dt>
-                <dd class="mono-num" id="stat-available">13</dd>
+                <dd class="mono-num" id="stat-available">7</dd>
               </div>
               <div>
                 <dt data-i18n="stats.playedLabel">Games Played</dt>
@@ -1363,7 +1368,7 @@
 
             <div class="cabinet-top-action">
               <button type="button" class="btn-cyan" id="cabinet-launch-btn" data-i18n="cabinet.launchScreen">
-                Launch Featured Game
+                Explore Games
               </button>
             </div>
 
@@ -1803,13 +1808,13 @@
             'nav.about': 'About',
             'nav.contact': 'Contact',
             'nav.originalGames': 'Original Games',
-            'nav.playNow': 'Play Now',
+            'nav.playNow': 'View Games',
             'hero.kicker': 'Retro Arcade Collection',
             'hero.title': 'Insert Coin. Command the Neon Floor.',
             'hero.subtitle':
-              'Explore the flagship 3D arcade cabinet, play six instant arcade classics, or launch seven original browser games.',
-            'hero.ctaPrimary': 'Play Now',
-            'hero.ctaSecondary': 'Browse Cabinets',
+              'Explore the flagship 3D arcade cabinet and browse seven original browser games.',
+            'hero.ctaPrimary': 'View Games',
+            'hero.ctaSecondary': 'Browse Games',
             'stats.availableLabel': 'Games Available',
             'stats.playedLabel': 'Games Played',
             'stats.freeLabel': 'Access',
@@ -1825,7 +1830,7 @@
             'cabinet.turntable': 'Spin',
             'cabinet.hideControls': 'Hide Controls',
             'cabinet.showControls': 'Cabinet Controls',
-            'cabinet.launchScreen': 'Launch Featured Game',
+            'cabinet.launchScreen': 'Explore Games',
             'recent.title': 'Recently Played',
             'recent.subtitle': 'Your local cabinet sessions and personal bests stored on this device.',
             'recent.emptyTitle': 'No sessions logged yet',
@@ -1916,9 +1921,9 @@
             'hero.kicker': 'রেট্রো আর্কেড কালেকশন',
             'hero.title': 'কয়েন দিন। নিয়ন আর্কেড জয় করুন।',
             'hero.subtitle':
-              'থ্রিডি আর্কেড ক্যাবিনেট দেখুন, ছয়টি ক্লাসিক আর্কেড গেম খেলুন এবং সাতটি অরিজিনাল ব্রাউজার গেম চালু করুন।',
-            'hero.ctaPrimary': 'এখনই খেলুন',
-            'hero.ctaSecondary': 'সব গেম দেখুন',
+              'থ্রিডি আর্কেড ক্যাবিনেট দেখুন এবং সাতটি অরিজিনাল ব্রাউজার গেম ঘুরে দেখুন।',
+            'hero.ctaPrimary': 'গেম দেখুন',
+            'hero.ctaSecondary': 'গেমগুলো দেখুন',
             'stats.availableLabel': 'মোট গেম',
             'stats.playedLabel': 'খেলা হয়েছে',
             'stats.freeLabel': 'প্রবেশাধিকার',
@@ -1934,11 +1939,11 @@
             'cabinet.turntable': 'ঘোরান',
             'cabinet.hideControls': 'কন্ট্রোল লুকান',
             'cabinet.showControls': 'ক্যাবিনেট কন্ট্রোল',
-            'cabinet.launchScreen': 'গেম চালু করুন',
+            'cabinet.launchScreen': 'গেম দেখুন',
             'recent.title': 'সম্প্রতি খেলা গেমস',
             'recent.subtitle': 'আপনার ডিভাইসে সংরক্ষিত সাম্প্রতিক সেশন এবং সর্বোচ্চ স্কোর।',
             'recent.emptyTitle': 'এখনো কোনো গেম খেলা হয়নি',
-            'recent.emptyDesc': 'প্লে হিস্ট্রি এবং হাই স্কোর সংরক্ষণ শুরু করতে নিচের যেকোনো গেম চালু করুন।',
+            'recent.emptyDesc': 'প্লে হিস্ট্রি এবং হাই স্কোর সংরক্ষণ শুরু করতে নিচের যেকোনো গেম দেখুন।',
             'recent.clear': 'হিস্ট্রি মুছুন',
             'recent.best': 'সর্বোচ্চ',
             'recent.plays': 'খেলা',
@@ -2018,12 +2023,12 @@
             'nav.about': 'Acerca de',
             'nav.contact': 'Contacto',
             'nav.originalGames': 'Juegos Originales',
-            'nav.playNow': 'Jugar Ahora',
+            'nav.playNow': 'Ver Juegos',
             'hero.kicker': 'Colección Arcade Retro',
             'hero.title': 'Inserta Moneda. Domina el Salón Neón.',
-            'hero.subtitle': 'Explora la cabina arcade 3D, juega seis clásicos instantáneos y abre siete juegos originales del navegador.',
-            'hero.ctaPrimary': 'Jugar Ahora',
-            'hero.ctaSecondary': 'Ver Cabinas',
+            'hero.subtitle': 'Explora la cabina arcade 3D y descubre siete juegos originales del navegador.',
+            'hero.ctaPrimary': 'Ver Juegos',
+            'hero.ctaSecondary': 'Ver Juegos',
             'stats.availableLabel': 'Juegos Disponibles',
             'stats.playedLabel': 'Partidas Jugadas',
             'stats.freeLabel': 'Acceso',
@@ -2039,7 +2044,7 @@
             'cabinet.turntable': 'Girar',
             'cabinet.hideControls': 'Ocultar Controles',
             'cabinet.showControls': 'Controles 3D',
-            'cabinet.launchScreen': 'Abrir Juego Destacado',
+            'cabinet.launchScreen': 'Ver Juegos',
             'recent.title': 'Jugados Recientemente',
             'recent.subtitle': 'Tus sesiones locales y mejores puntuaciones guardadas en este dispositivo.',
             'recent.emptyTitle': 'Aún no hay partidas registradas',
@@ -2123,12 +2128,12 @@
             'nav.about': '概要',
             'nav.contact': 'お問い合わせ',
             'nav.originalGames': 'オリジナルゲーム',
-            'nav.playNow': '今すぐプレイ',
+            'nav.playNow': 'ゲームを見る',
             'hero.kicker': 'レトロアーケードコレクション',
             'hero.title': 'コインを投入。ネオンの聖地へ。',
-            'hero.subtitle': '3Dアーケード筐体を楽しみ、6つのクラシックゲームと7つのオリジナルブラウザーゲームをプレイしよう。',
-            'hero.ctaPrimary': '今すぐプレイ',
-            'hero.ctaSecondary': '筐体を見る',
+            'hero.subtitle': '3Dアーケード筐体を楽しみ、7つのオリジナルブラウザーゲームを見てみよう。',
+            'hero.ctaPrimary': 'ゲームを見る',
+            'hero.ctaSecondary': 'ゲーム一覧を見る',
             'stats.availableLabel': '収録ゲーム',
             'stats.playedLabel': 'プレイ回数',
             'stats.freeLabel': '料金',
@@ -2144,7 +2149,7 @@
             'cabinet.turntable': '回転',
             'cabinet.hideControls': '操作を隠す',
             'cabinet.showControls': '筐体操作',
-            'cabinet.launchScreen': '注目ゲームを起動',
+            'cabinet.launchScreen': 'ゲームを見る',
             'recent.title': '最近のプレイ',
             'recent.subtitle': 'この端末に保存されたプレイ履歴とハイスコアです。',
             'recent.emptyTitle': 'プレイ履歴はまだありません',
@@ -2223,62 +2228,7 @@
           },
         };
 
-        const GAMES = [
-          {
-            id: 'neon-invaders',
-            category: 'shooter',
-            code: 'CAB-01',
-            players: '1P Arcade',
-            controls: 'A/D or Arrows · Space Fire',
-            titleKey: 'game.neonInvaders.title',
-            descKey: 'game.neonInvaders.desc',
-          },
-          {
-            id: 'cyber-snake',
-            category: 'classic',
-            code: 'CAB-02',
-            players: '1P Grid',
-            controls: 'WASD or Arrow Keys',
-            titleKey: 'game.cyberSnake.title',
-            descKey: 'game.cyberSnake.desc',
-          },
-          {
-            id: 'starbreak-arkanoid',
-            category: 'classic',
-            code: 'CAB-03',
-            players: '1P Breaker',
-            controls: 'Mouse / A-D / Arrows',
-            titleKey: 'game.starbreak.title',
-            descKey: 'game.starbreak.desc',
-          },
-          {
-            id: 'astro-dodge',
-            category: 'action',
-            code: 'CAB-04',
-            players: '1P Survival',
-            controls: 'WASD / Arrows · Space Dash',
-            titleKey: 'game.astroDodge.title',
-            descKey: 'game.astroDodge.desc',
-          },
-          {
-            id: 'pixel-pong',
-            category: 'sports',
-            code: 'CAB-05',
-            players: '1P vs AI',
-            controls: 'W/S or Up/Down or Mouse',
-            titleKey: 'game.pixelPong.title',
-            descKey: 'game.pixelPong.desc',
-          },
-          {
-            id: 'circuit-maze',
-            category: 'action',
-            code: 'CAB-06',
-            players: '1P Maze',
-            controls: 'WASD or Arrow Keys',
-            titleKey: 'game.circuitMaze.title',
-            descKey: 'game.circuitMaze.desc',
-          },
-        ];
+        const GAMES = [];
 
         const ORIGINAL_GAMES = [
           { id: 'obstacle-world-3d', title: 'Obstacle World 3D', category: 'Action', players: '3D Parkour', url: 'games/obstacle-world-3d/', cover: 'assets/game-covers/obstacle-world-3d.svg' },
@@ -2289,7 +2239,7 @@
           { id: 'voxel-frontier', title: 'Voxel Frontier', category: 'Sandbox', players: '3D Sandbox', url: 'games/minecraft-adventure/', cover: 'assets/game-covers/voxel-frontier.svg' },
           { id: 'bhooter-hridoy', title: 'Bhooter Hridoy', category: 'Horror', players: '3D Horror', url: 'games/bhooter-hridoy/', cover: 'assets/game-covers/bhooter-hridoy.svg' },
         ];
-        const ALL_GAMES = GAMES.concat(ORIGINAL_GAMES);
+        const ALL_GAMES = ORIGINAL_GAMES;
 
         function makeCoverArt(gameId) {
           const c = document.createElement('canvas');
@@ -2507,7 +2457,7 @@
               '<h3 style="font-size:1.125rem;color:#fff;margin-bottom:4px;">' + t('recent.emptyTitle') + '</h3>' +
               '<p style="font-size:0.875rem;color:var(--text-muted);">' + t('recent.emptyDesc') + '</p>' +
               '</div>' +
-              '<a href="#library" class="btn-cyan">' + t('hero.ctaSecondary') + '</a>' +
+              '<a href="#original-games" class="btn-cyan">' + t('hero.ctaSecondary') + '</a>' +
               '</div>';
             return;
           }
@@ -3349,9 +3299,9 @@
           gameModal.classList.remove('open');
         }
 
-        document.getElementById('header-play-btn').addEventListener('click', () => launchGame('neon-invaders'));
-        document.getElementById('hero-play-btn').addEventListener('click', () => launchGame('neon-invaders'));
-        document.getElementById('cabinet-launch-btn').addEventListener('click', () => launchGame('neon-invaders'));
+        document.getElementById('header-play-btn').addEventListener('click', () => document.getElementById('original-games').scrollIntoView({ behavior: 'smooth' }));
+        document.getElementById('hero-play-btn').addEventListener('click', () => document.getElementById('original-games').scrollIntoView({ behavior: 'smooth' }));
+        document.getElementById('cabinet-launch-btn').addEventListener('click', () => document.getElementById('original-games').scrollIntoView({ behavior: 'smooth' }));
         document.getElementById('btn-exit').addEventListener('click', closeGameModal);
         document.getElementById('overlay-exit-btn').addEventListener('click', closeGameModal);
         document.getElementById('btn-restart').addEventListener('click', startRun);
